@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة إدارة شركة الفارس | AL FARES ADMIN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    @font-face {
+      font-family: 'Thmanyah-Bold';
+      src: url('https://cdn.jsdelivr.net/gh/morhafali5r-hub/M.F.L@main/MORHAF-Fonts/thmanyah-family/thmanyahserifdisplay-Bold.otf') format('opentype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Window';
+      src: url('https://cdn.jsdelivr.net/gh/morhafali5r-hub/M.F.L@main/MORHAF-Fonts/ghadim/Ghadim.ttf') format('truetype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Gali';
+      src: url('https://cdn.jsdelivr.net/gh/morhafali5r-hub/M.F.L@main/MORHAF-Fonts/gali/Gali.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    :root {
+      --bg-void: #0F0204;
+      --bg-burgundy: #2B060C;
+      --bg-crimson: #4A0E17;
+
+      --gold-primary: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dark: #AA7C11;
+
+      --text-white: #FFFFFF;
+      --text-champagne: #E8D5B5;
+      --text-muted: rgba(232, 213, 181, 0.68);
+
+      --danger: #ff5c72;
+      --success: #34d399;
+
+      --glass-surface: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(43, 6, 12, 0.38) 44%,
+        rgba(15, 2, 4, 0.58) 100%
+      );
+      --glass-border: rgba(212, 175, 55, 0.25);
+      --glass-border-hover: rgba(243, 229, 171, 0.56);
+      --glass-bevel:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.2),
+        inset 0 -1px 0.5px rgba(212, 175, 55, 0.15);
+
+      --font-display: 'Thmanyah-Bold', 'Cairo', serif;
+      --font-sub: 'Window', 'Cairo', sans-serif;
+      --font-body: 'Gali', 'Cairo', system-ui, sans-serif;
+      --font-num: 'Gali', 'Cairo', sans-serif;
+      --font-en: 'Cinzel', Georgia, serif;
+
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      color: var(--text-white);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #120205; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--gold-dark), var(--gold-primary), var(--gold-light));
+      border-radius: 999px;
+    }
+    * { scrollbar-width: thin; scrollbar-color: var(--gold-primary) #120205; }
+
+    #fluid-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ambient-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(212, 175, 55, 0.055), transparent 44%),
+        radial-gradient(circle at 80% 82%, rgba(74, 14, 23, 0.38), transparent 56%),
+        linear-gradient(180deg, rgba(15, 2, 4, 0.35) 0%, transparent 25%, rgba(15, 2, 4, 0.72) 100%);
+    }
+
+    .liquid-glass {
+      position: relative;
+      background: var(--glass-surface);
+      backdrop-filter: blur(28px) saturate(200%) contrast(104%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%) contrast(104%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-bevel), 0 22px 54px rgba(0, 0, 0, 0.52);
+      transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 15%), rgba(243, 229, 171, 0.13), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .liquid-glass:hover::before { opacity: 1; }
+    .liquid-glass:hover { border-color: var(--glass-border-hover); }
+
+    .font-en { font-family: var(--font-en); letter-spacing: 0.22em; }
+    .font-num { font-family: var(--font-num); font-variant-numeric: lining-nums; }
+    .gold-text {
+      background: linear-gradient(120deg, var(--gold-dark), var(--gold-primary) 35%, var(--gold-light) 55%, var(--gold-primary) 80%, var(--gold-dark));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sub);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.28s var(--ease);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.5; cursor: wait; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary), var(--gold-light));
+      color: #150205;
+      border-color: rgba(243, 229, 171, 0.65);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
+    .btn-gold:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+
+    .btn-glass {
+      background: rgba(43, 6, 12, 0.48);
+      border-color: rgba(212, 175, 55, 0.34);
+      color: var(--gold-light);
+    }
+    .btn-glass:hover:not(:disabled) { background: rgba(74, 14, 23, 0.72); border-color: var(--gold-light); color: #fff; }
+
+    .btn-danger {
+      background: rgba(255, 92, 114, 0.14);
+      border-color: rgba(255, 92, 114, 0.42);
+      color: #ff99a8;
+    }
+    .btn-danger:hover:not(:disabled) { background: rgba(255, 92, 114, 0.3); color: #fff; }
+
+    .btn-sm { padding: 7px 14px; font-size: 0.8rem; }
+
+    /* Form Controls */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-family: var(--font-sub);
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .inp, select.inp, textarea.inp {
+      width: 100%;
+      padding: 11px 15px;
+      border-radius: 13px;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      background: rgba(12, 2, 4, 0.62);
+      color: var(--text-white);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    textarea.inp { min-height: 88px; resize: vertical; line-height: 1.75; }
+    .inp:focus { border-color: var(--gold-light); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14); }
+    select.inp option { background: #190307; color: #fff; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    /* ==================== LOGIN CURTAIN ==================== */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 40%, rgba(74, 14, 23, 0.78), rgba(15, 2, 4, 0.97) 72%);
+      backdrop-filter: blur(36px);
+      -webkit-backdrop-filter: blur(36px);
+      transition: opacity 0.6s var(--ease), visibility 0.6s ease;
+    }
+    #login-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 42px 32px;
+      border-radius: var(--radius-xl);
+      text-align: center;
+    }
+    .login-crest {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.16), rgba(15, 2, 4, 0.8));
+    }
+    .login-title { font-family: var(--font-display); font-size: 1.65rem; margin: 6px 0 4px; }
+    .login-sub { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 24px; }
+    .login-error {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--danger);
+      min-height: 22px;
+    }
+
+    /* ==================== ADMIN SHELL ==================== */
+    #admin-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 20px 80px;
+      display: none;
+    }
+    #admin-shell.visible { display: block; }
+
+    /* Top Header Capsule */
+    .admin-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 22px;
+      border-radius: 24px;
+      margin-bottom: 22px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(15, 2, 4, 0.72);
+    }
+    .brand-h1 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.2; }
+    .brand-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* Navigation Tabs */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 125px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-champagne);
+      font-family: var(--font-sub);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+    .tab-btn:hover { background: rgba(212, 175, 55, 0.08); color: #fff; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary), var(--gold-light));
+      color: #150205;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+    }
+    .tab-count {
+      font-family: var(--font-num);
+      font-size: 0.74rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(15, 2, 4, 0.35);
+      color: inherit;
+    }
+
+    /* Section Panels */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .panel-title { font-family: var(--font-display); font-size: 1.65rem; }
+    .panel-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .item-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .item-card-img {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      background: rgba(12, 2, 4, 0.8);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .item-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .item-card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .item-card-title { font-family: var(--font-sub); font-size: 1.12rem; color: #fff; }
+    .item-card-meta { font-size: 0.8rem; color: var(--gold-primary); display: flex; justify-content: space-between; gap: 8px; }
+    .item-card-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.65; flex: 1; }
+    .item-card-footer {
+      display: flex;
+      gap: 8px;
+      padding-top: 12px;
+      margin-top: 6px;
+      border-top: 1px solid rgba(212, 175, 55, 0.14);
+    }
+    .item-card-footer .btn { flex: 1; }
+
+    /* Upload Dropzone (Google Drive) */
+    .upload-zone {
+      position: relative;
+      border: 1.5px dashed rgba(212, 175, 55, 0.42);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      background: rgba(15, 2, 4, 0.46);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .upload-zone:hover { border-color: var(--gold-light); background: rgba(74, 14, 23, 0.35); }
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .upload-progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(212, 175, 55, 0.16);
+      border-radius: 999px;
+      margin-top: 10px;
+      overflow: hidden;
+      display: none;
+    }
+    .upload-progress-track.active { display: block; }
+    .upload-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-primary), var(--gold-light));
+      transition: width 0.2s ease;
+    }
+
+    /* Shipping Admin Layout */
+    .shipping-admin-bar {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill-item {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      background: rgba(15, 2, 4, 0.45);
+      color: var(--text-champagne);
+      font-family: var(--font-sub);
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pill-item.active {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
+      color: #150205;
+      border-color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    /* Settings Cards */
+    .settings-section {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 18px;
+    }
+    .settings-section h3 {
+      font-family: var(--font-sub);
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr auto;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(10, 1, 3, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .modal-backdrop.open { opacity: 1; visibility: visible; }
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(43, 6, 12, 0.88), rgba(15, 2, 4, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.78);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+    .modal-head h3 { font-family: var(--font-display); font-size: 1.35rem; color: var(--gold-light); }
+    .modal-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      background: rgba(15, 2, 4, 0.7);
+      color: var(--gold-light);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    /* Media Picker Strip */
+    .media-picker-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 0 4px;
+    }
+    .media-thumb {
+      width: 62px;
+      height: 62px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .media-thumb:hover { transform: scale(1.06); border-color: var(--gold-light); }
+
+    /* Toast */
+    #toast-wrap {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: rgba(20, 3, 6, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      font-family: var(--font-sub);
+      font-size: 0.88rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      animation: toastIn 0.3s var(--ease);
+    }
+    .toast.error { border-color: var(--danger); color: #ff99a8; }
+    .toast.success { border-color: var(--success); color: #a7f3d0; }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 980px) {
+      .cards-grid, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .cards-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .spec-row { grid-template-columns: 1fr 1fr auto; }
+      .admin-topbar { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fluid-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+  <div id="toast-wrap"></div>
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <div id="login-screen">
+    <div class="login-card liquid-glass">
+      <div class="login-crest">
+        <svg viewBox="0 0 64 64" width="50" height="50" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="26" stroke="#D4AF37" stroke-width="1"/>
+          <text x="32" y="38.5" text-anchor="middle" fill="#F3E5AB" font-family="Cinzel, Georgia, serif" font-size="20" font-weight="600" letter-spacing="2">AF</text>
+        </svg>
+      </div>
+      <div class="font-en gold-text" style="font-size:1.45rem;font-weight:700;">AL FARES</div>
+      <h1 class="login-title">لوحـــة إدارة المعـــرض</h1>
+      <p class="login-sub">أدخل كلمة مرور الإدارة للتحكم الكامل بالساعات والمحتوى وفروع الشحن</p>
+
+      <form id="login-form">
+        <div class="field" style="text-align:right;">
+          <label for="admin-pass-input">كلمة مرور الإدارة</label>
+          <input id="admin-pass-input" type="password" class="inp" placeholder="••••••••" autocomplete="current-password" required>
+        </div>
+        <button id="login-submit-btn" type="submit" class="btn btn-gold" style="width:100%;padding:13px;">
+          دخول لوحة التحكم
+        </button>
+      </form>
+      <div id="login-error" class="login-error"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN ADMIN WORKSPACE ==================== -->
+  <div id="admin-shell">
+    <header class="admin-topbar liquid-glass">
+      <div class="brand-group">
+        <div class="brand-badge">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="13" stroke="#D4AF37" stroke-width="1"/>
+            <text x="16" y="20" text-anchor="middle" fill="#F3E5AB" font-family="Cinzel, Georgia, serif" font-size="10.5" font-weight="600">AF</text>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-h1 gold-text">إدارة شركـــة الفـــارس</h1>
+          <div class="brand-status">
+            <span class="status-dot"></span>
+            <span id="worker-status-text">متصل بـ Cloudflare KV</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-seed-default" type="button" class="btn btn-glass btn-sm">تهيئة البيانات الافتراضية</button>
+        <button id="btn-save-all" type="button" class="btn btn-gold btn-sm">حفظ جميع التعديلات</button>
+        <button id="btn-export-json" type="button" class="btn btn-glass btn-sm">نسخة احتياطية</button>
+        <button id="btn-logout" type="button" class="btn btn-danger btn-sm">خروج</button>
+      </div>
+    </header>
+
+    <nav class="admin-tabs liquid-glass" id="admin-tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="products">المنتجات <span class="tab-count" id="cnt-products">0</span></button>
+      <button type="button" class="tab-btn" data-tab="news">أخبار وتوعية <span class="tab-count" id="cnt-news">0</span></button>
+      <button type="button" class="tab-btn" data-tab="reviews">آراء العملاء <span class="tab-count" id="cnt-reviews">0</span></button>
+      <button type="button" class="tab-btn" data-tab="shipping">فروع الشحن <span class="tab-count" id="cnt-shipping">0</span></button>
+      <button type="button" class="tab-btn" data-tab="settings">الإعدادات والنصوص</button>
+      <button type="button" class="tab-btn" data-tab="media">مكتبة الصور <span class="tab-count" id="cnt-media">0</span></button>
+    </nav>
+
+    <!-- 1. PRODUCTS TAB -->
+    <section id="tab-products" class="tab-panel active">
+      <div class="panel-header">
+        <h2 class="panel-title gold-text">إدارة الســـاعات والمنتجـــات</h2>
+        <div class="panel-actions">
+          <button id="btn-add-product" type="button" class="btn btn-gold">+ إضافة ساعة جديدة</button>
+          <button id="btn-save-products" type="button" class="btn btn-glass">حفظ المنتجات</button>
+        </div>
+      </div>
+      <div id="products-list" class="cards-grid"></div>
+    </section>
+
+    <!-- 2. NEWS TAB -->
+    <section id="tab-news" class="tab-panel">
+      <div class="panel-header">
+        <h2 class="panel-title gold-text">أخبـــار وتوعيـــة</h2>
+        <div class="panel-actions">
+          <button id="btn-add-news" type="button" class="btn btn-gold">+ إضافة مقال جديد</button>
+          <button id="btn-save-news" type="button" class="btn btn-glass">حفظ المقالات</button>
+        </div>
+      </div>
+      <div id="news-list" class="cards-grid"></div>
+    </section>
+
+    <!-- 3. REVIEWS TAB -->
+    <section id="tab-reviews" class="tab-panel">
+      <div class="panel-header">
+        <h2 class="panel-title gold-text">آراء العمـــلاء</h2>
+        <div class="panel-actions">
+          <button id="btn-add-review" type="button" class="btn btn-gold">+ إضافة تقييم جديد</button>
+          <button id="btn-save-reviews" type="button" class="btn btn-glass">حفظ الآراء</button>
+        </div>
+      </div>
+      <div id="reviews-list" class="cards-grid"></div>
+    </section>
+
+    <!-- 4. SHIPPING TAB -->
+    <section id="tab-shipping" class="tab-panel">
+      <div class="panel-header">
+        <h2 class="panel-title gold-text">شركـــات وفـــروع الشحـــن</h2>
+        <div class="panel-actions">
+          <button id="btn-add-carrier" type="button" class="btn btn-glass">+ شركة شحن</button>
+          <button id="btn-add-gov" type="button" class="btn btn-glass">+ محافظة</button>
+          <button id="btn-add-branch" type="button" class="btn btn-gold">+ إضافة فرع</button>
+          <button id="btn-save-shipping" type="button" class="btn btn-gold">حفظ دليل الشحن</button>
+        </div>
+      </div>
+
+      <div class="shipping-admin-bar liquid-glass">
+        <div style="flex:1;min-width:220px;">
+          <div style="font-size:0.78rem;color:var(--gold-primary);margin-bottom:6px;">اختر شركة الشحن</div>
+          <div id="carrier-pills" class="pill-row" style="margin-bottom:0;"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="btn-rename-carrier" type="button" class="btn btn-glass btn-sm">تعديل اسم الشركة</button>
+          <button id="btn-delete-carrier" type="button" class="btn btn-danger btn-sm">حذف الشركة</button>
+        </div>
+      </div>
+
+      <div class="shipping-admin-bar liquid-glass" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <span style="font-size:0.82rem;color:var(--gold-light);">المحافظات التابعة لهذه الشركة:</span>
+          <input id="branch-filter-input" type="search" class="inp" style="max-width:280px;padding:8px 14px;" placeholder="بحث سريع في الفروع...">
+        </div>
+        <div id="gov-pills" class="pill-row" style="margin-bottom:0;"></div>
+      </div>
+
+      <div id="branches-list" class="cards-grid"></div>
+    </section>
+
+    <!-- 5. SETTINGS & TEXTS TAB -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="panel-header">
+        <h2 class="panel-title gold-text">إعـــدادات ونصـــوص المعـــرض</h2>
+        <div class="panel-actions">
+          <button id="btn-save-settings" type="button" class="btn btn-gold">حفظ الإعدادات والنصوص</button>
+        </div>
+      </div>
+
+      <div class="settings-section liquid-glass">
+        <h3>الهوية والشعار والتواصل</h3>
+        <div class="grid-2">
+          <div class="field">
+            <label>الاسم العربي الرئيسي</label>
+            <input id="set-brand-ar" class="inp" type="text">
+          </div>
+          <div class="field">
+            <label>الاسم الإنجليزي</label>
+            <input id="set-brand-en" class="inp" type="text" dir="ltr">
+          </div>
+          <div class="field">
+            <label>حساب إنستغرام</label>
+            <input id="set-ig-handle" class="inp" type="text" dir="ltr">
+          </div>
+          <div class="field">
+            <label>رابط إنستغرام</label>
+            <input id="set-ig-url" class="inp" type="url" dir="ltr">
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:8px;">
+          <div class="field">
+            <label>رابط الشعار الرسمي (Logo URL)</label>
+            <input id="set-logo-url" class="inp" type="url" dir="ltr" placeholder="اتركه فارغاً لاستخدام مونوغرام AF">
+            <div class="upload-zone" style="margin-top:10px;padding:12px;">
+              <span id="logo-upload-lbl" style="font-size:0.84rem;color:var(--gold-light);">رفع صورة الشعار مباشرة إلى Google Drive</span>
+              <input id="logo-upload-inp" type="file" accept="image/*">
+              <div id="logo-upload-prog" class="upload-progress-track"><div class="upload-progress-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>اسم المقطوعة الموسيقية</label>
+            <input id="set-track-title" class="inp" type="text" placeholder="Gallery Jazz">
+            <label style="margin-top:10px;">رابط ملف صوتي MP3 مخصص (اختياري)</label>
+            <input id="set-audio-url" class="inp" type="url" dir="ltr" placeholder="اتركه فارغاً لتشغيل Gallery Jazz المدمجة">
+            <div class="upload-zone" style="margin-top:10px;padding:12px;">
+              <span id="audio-upload-lbl" style="font-size:0.84rem;color:var(--gold-light);">أو ارفع ملف MP3 إلى Google Drive</span>
+              <input id="audio-upload-inp" type="file" accept="audio/*">
+              <div id="audio-upload-prog" class="upload-progress-track"><div class="upload-progress-fill"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section liquid-glass">
+        <h3>نصوص الواجهة الرئيسية (Hero &amp; الثقة)</h3>
+        <div class="grid-2">
+          <div class="field">
+            <label>الشارة العلوية في الهيرو</label>
+            <input id="set-hero-pill" class="inp" type="text">
+          </div>
+          <div class="field">
+            <label>العنوان الرئيسي (Tagline)</label>
+            <input id="set-hero-tagline" class="inp" type="text">
+          </div>
+        </div>
+        <div class="field">
+          <label>الوصف أسفل العنوان الرئيسي</label>
+          <textarea id="set-hero-desc" class="inp"></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>نص بطاقة «تجهيز طلباتكم»</label>
+            <textarea id="set-trust-prep" class="inp"></textarea>
+          </div>
+          <div class="field">
+            <label>نص بطاقة «لماذا نحن !»</label>
+            <textarea id="set-trust-why" class="inp"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section liquid-glass">
+        <h3>حكايات ونصائح شاشة التحميل (كل سطر = نصيحة تظهر كل 10 ثوانٍ)</h3>
+        <div class="field">
+          <textarea id="set-trivia" class="inp" style="min-height:160px;"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MEDIA LIBRARY TAB -->
+    <section id="tab-media" class="tab-panel">
+      <div class="panel-header">
+        <h2 class="panel-title gold-text">مكتبـــة الصـــور (Google Drive)</h2>
+        <div class="panel-actions">
+          <button id="btn-refresh-media" type="button" class="btn btn-glass">تحديث المكتبة</button>
+        </div>
+      </div>
+
+      <div class="settings-section liquid-glass">
+        <div class="upload-zone" id="media-dropzone" style="padding:32px 20px;">
+          <div style="font-family:var(--font-sub);font-size:1.1rem;color:var(--gold-light);margin-bottom:6px;">اسحب صورة هنا أو انقر للرفع إلى Google Drive</div>
+          <div id="media-upload-status" style="font-size:0.84rem;color:var(--text-muted);">يتم تحويل الصورة تلقائياً إلى رابط مباشر وحفظها في المكتبة لاستخدامها مع أي منتج</div>
+          <input id="media-upload-input" type="file" accept="image/*">
+          <div id="media-upload-prog" class="upload-progress-track"><div class="upload-progress-fill"></div></div>
+        </div>
+      </div>
+
+      <div id="media-grid" class="cards-grid"></div>
+    </section>
+  </div>
+
+  <!-- ==================== UNIVERSAL EDITOR MODAL ==================== -->
+  <div id="editor-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="editor-modal-title">تحرير</h3>
+        <button id="editor-modal-close" class="modal-x" type="button" aria-label="إغلاق">&times;</button>
+      </div>
+      <div id="editor-modal-body"></div>
+      <div class="modal-foot">
+        <button id="editor-modal-cancel" type="button" class="btn btn-glass">إلغاء</button>
+        <button id="editor-modal-save" type="button" class="btn btn-gold">حفظ التغييرات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM MODAL ==================== -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:420px;text-align:center;">
+      <h3 id="confirm-title" style="font-family:var(--font-display);font-size:1.35rem;color:var(--gold-light);margin-bottom:10px;">تأكيد الإجراء</h3>
+      <p id="confirm-msg" style="color:var(--text-champagne);font-size:0.92rem;margin-bottom:22px;"></p>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button id="confirm-cancel" type="button" class="btn btn-glass">تراجع</button>
+        <button id="confirm-ok" type="button" class="btn btn-danger">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CONFIGURATION (CONNECTED TO YOUR CLOUDFLARE WORKER & GOOGLE DRIVE)
+       ========================================================================= */
+    const WORKER_BASE = "https://alfares.morhaf-ali-5r.workers.dev";
+
+    // Same Google Drive chunked upload & public link pipeline from QR4-light.html
+    const STORAGE_CONFIG = {
+      scriptUrl: "https://script.google.com/macros/s/AKfycbwD3Qw4gJfeq_PU7Uay2LsrDZB4y9JxzLuPJ8BCOyevw26v0wAE3VLJorMc_QzTzT2r/exec",
+      proxyUrl: "https://lingering-flower-db63.morhaf-ali-5r.workers.dev/",
+      secret: ""
+    };
+
+    const SEED_DATA = {
+      settings: {
+        brandNameAr: "شركـــة الفـــارس",
+        brandNameEn: "AL FARES",
+        instagramHandle: "@al.fares_company",
+        instagramUrl: "https://instagram.com/al.fares_company",
+        brandLogoUrl: "",
+        trackTitle: "Gallery Jazz",
+        audioUrl: "",
+        heroPill: "ساعات مختارة بعناية — سوريا",
+        heroTagline: "فخامـــة الوقـــت... بأفضل قيمـــة مقابل السعـــر",
+        heroDesc: "تشكيلة منتقاة تجمع بين نقاء التصميم ودقة التفاصيل، مع تغليف هدايا راقٍ وشحن موثوق يصل إلى جميع المحافظات السورية.",
+        trustPrep: "يخضع كل طلب لفحص دقيق للماكينة، الزجاج، والسوار قبل التغليف، ثم يُجهز داخل علبة فاخرة مبطنة ومؤمّنة بالكامل لتصل ساعتك بحالة العرض المثالية سواء للاستخدام الشخصي أو كهدية راقية.",
+        trustWhy: "نلتزم بالشفافية الكاملة في عرض المواصفات والصور الواقعية، ونحرص على تقديم أعلى مستوى خامة مقابل السعر مع متابعة مباشرة منذ لحظة الطلب وحتى استلامك من أقرب فرع شحن.",
+        trivia: [
+          "أول ساعة معصم في التاريخ صُنعت عام 1810 خصيصاً لملكة نابولي، لتبدأ بعدها رحلة الأناقة المحمولة على المعصم.",
+          "تضم الساعة الميكانيكية الفاخرة أكثر من 130 قطعة معدنية دقيقة تتناغم معاً بأجزاء من المليمتر دون الحاجة لبطارية.",
+          "الزجاج الياقوتي (Sapphire Crystal) يحتل المرتبة التاسعة على مقياس موهس للصلابة، ولا يخدشه تقريباً سوى الألماس.",
+          "نصيحة للعناية: رش عطرك دائماً قبل ارتداء ساعتك بدقيقتين للحفاظ على بريق الطلاء الذهبي ومرونة السوار الجلدي.",
+          "عقارب الساعة في الصور الترويجية تُضبط عادةً على 10:10 لأنها تشكّل إطاراً متوازناً يبرز جمال الميناء والاسم.",
+          "اختيار مقاس الساعة المثالي يعتمد على محيط معصمك: مقاسات 38 إلى 41 ملم تمنح حضوراً كلاسيكياً متزناً يناسب معظم الأذواق."
+        ]
+      },
+      products: [
+        {
+          id: "af-royal-chrono",
+          ref: "AF-901",
+          name: "رويال كرونوجراف",
+          nameEn: "ROYAL CHRONOGRAPH",
+          category: "فاخر",
+          price: "$185",
+          image: "",
+          description: "تحفة كرونوجراف بميناء عنابي عميق متدرج وعقارب ذهبية مصقولة.",
+          specs: { "المقاس": "41 ملم", "الماكينة": "كرونوجراف ياباني عالي الدقة", "الزجاج": "ياقوتي مقاوم للخدش (Sapphire)", "السوار": "جلد طبيعي فاخر بلون الماهوغني", "مقاومة الماء": "5 ATM (50 متر)" }
+        },
+        {
+          id: "af-imperial-skeleton",
+          ref: "AF-908",
+          name: "إمبيريال سكيليتون",
+          nameEn: "IMPERIAL SKELETON",
+          category: "فاخر",
+          price: "$220",
+          image: "",
+          description: "ساعة أوتوماتيك هيكلية تكشف عن تروس الحركة الذهبية بدقة متناهية.",
+          specs: { "المقاس": "42 ملم", "الماكينة": "أوتوماتيك ميكانيكي مفتوح", "الزجاج": "كريستال مقاوم للخدش أمامي وخلفي", "السوار": "ستانلس ستيل 316L ذهبي وفضي", "مقاومة الماء": "5 ATM (50 متر)" }
+        },
+        {
+          id: "af-heritage-classic",
+          ref: "AF-402",
+          name: "هيريتيج كلاسيك",
+          nameEn: "HERITAGE CLASSIC",
+          category: "كلاسيك",
+          price: "$135",
+          image: "",
+          description: "تصميم كلاسيكي فائق النحافة بميناء شامبانيا دافئ ومؤشرات ذهبية رشيقة.",
+          specs: { "المقاس": "39 ملم", "الماكينة": "كوارتز سويسري فائق النحافة", "الزجاج": "مقوى بطبقة مضادة للانعكاس", "السوار": "جلد بنقشة تمساح بلون إسبريسو", "مقاومة الماء": "3 ATM" }
+        }
+      ],
+      news: [
+        {
+          id: "care-guide",
+          number: "01",
+          tag: "دليل العناية",
+          readTime: "3 دقائق قراءة",
+          title: "كيف تحافظ على ساعتك وكأنها جديدة؟",
+          excerpt: "خطوات بسيطة وعملية لحماية الطلاء الذهبي والجلد الطبيعي والزجاج.",
+          paragraphs: [
+            "الساعة الفاخرة ليست مجرد أداة لمعرفة الوقت، بل قطعة استثمارية تعكس ذوقك الشخصي.",
+            "احرص دائماً على مسح هيكل الساعة والسوار بقطعة قماش مايكروفايبر ناعمة بعد كل استخدام."
+          ],
+          tips: [
+            "تجنب رش العطور أو المعقمات مباشرة على الساعة.",
+            "احفظ ساعتك داخل علبتها المبطنة بعيداً عن المجالات المغناطيسية القوية.",
+            "تأكد من إحكام إغلاق التاج دائماً بعد ضبط الوقت."
+          ]
+        },
+        {
+          id: "real-vs-fake",
+          number: "02",
+          tag: "دليل الأصالة",
+          readTime: "4 دقائق قراءة",
+          title: "الفرق بين الساعة الأصلية والتقليد (Real vs Fake)",
+          excerpt: "أهم 5 مؤشرات بصرية وميكانيكية تكشف جودة التصنيع الحقيقية.",
+          paragraphs: [
+            "مع انتشار النسخ التجارية الرديئة، يصبح من الضروري معرفة الفروقات الجوهرية في جودة التشطيب والوزن وحركة العقارب."
+          ],
+          tips: [
+            "دقة الميناء والخطوط وتطابق المؤشرات.",
+            "الوزن وتوازن المعدن (316L Stainless Steel).",
+            "انسيابية حركة العقارب وجودة القفل والنقش الخلفي."
+          ]
+        },
+        {
+          id: "new-season",
+          number: "03",
+          tag: "إصدارات الموسم",
+          readTime: "2 دقيقة قراءة",
+          title: "تشكيلة الموسم الجديد",
+          excerpt: "نظرة حصرية على اندماج الميناء العنابي العميق مع الذهب المعدني الساتاني.",
+          paragraphs: [
+            "يحمل الموسم الجديد لغة تصميمية جريئة تمزج بين دفء اللون العنابي الملكي ولمعان الذهب المعدني المصقول."
+          ],
+          tips: [
+            "توسيع خيارات الميناء العنابي والأسود المطفي.",
+            "توفر علب هدايا فاخرة مرفقة مع تجهيز الطلبات."
+          ]
+        }
+      ],
+      reviews: [
+        { name: "أحمد السالم", city: "دمشق", rating: 5, text: "الساعة على الواقع أجمل من الصور بكثير، التغليف مرتب جداً ووصلتني لفرع الحمرا بسرعة." },
+        { name: "كريم حلبية", city: "حلب", rating: 5, text: "تعامل راقٍ ومصداقية عالية، وصلت الساعة لفرع الفرقان مغلفة كهدية فخمة." },
+        { name: "نور الدين العلي", city: "حمص", rating: 5, text: "طلبت موديل الكرونوغراف العنابي، الوزن والخامة ممتازين جداً." }
+      ],
+      shipping: {
+        "carriers": [
+          {
+            "company": "شركة الكرم للشحن (المنطقة الشرقية)",
+            "governorates": {
+              "الرقة": [
+                { "branch": "فرع الرقة التوسعية", "address": "خلف بناية الجميلي، مقابل صيدلية ريم إسماعيل علي، المحل دليفري أبشر", "hours": "11 صباحاً - 6 مساءً", "phone": "963985708491" },
+                { "branch": "فرع الطبقة", "address": "الشارع الرئيسي، مقابل حلويات ومعجنات النور", "hours": "9 صباحاً - 6 مساءً", "phone": "0983199187" },
+                { "branch": "فرع المنصورة", "address": "الطريق العام، جانب كهرباء الواصل للتجارة العامة", "hours": "9 صباحاً - 5 مساءً", "phone": "0980143167" }
+              ],
+              "دير الزور": [
+                { "branch": "فرع الميادين", "address": "الشارع العام، مقابل سفريات فرح (التوصيل دليفري ضمن الميادين فقط)", "hours": "8:30 صباحاً - 5 مساءً", "phone": "0996617125" },
+                { "branch": "فرع الدير", "address": "حي الجورة، شارع الوادي، نهاية الحارة المقابلة لصيدلية الآسيل", "hours": "9 صباحاً - 3 ظهراً", "phone": "0930749867" }
+              ],
+              "الحسكة": [
+                { "branch": "فرع الحسكة", "address": "ساحة الحرية، مقابل بنك التمويل الدولي، بناية المسلط", "hours": "", "phone": "0962457340" },
+                { "branch": "فرع القامشلي", "address": "الشارع العام، غرب دوار عفرين بـ 50 متر، شركة براكو كرم للشحن", "hours": "", "phone": "0984487359" }
+              ]
+            }
+          },
+          {
+            "company": "شركة مسارات للشحن (باقي المحافظات)",
+            "governorates": {
+              "دمشق وريفها": [
+                { "branch": "الفرع الأول - صناعة كراج الست", "address": "قسم الوارد: تقاطع الكراج جانب الماللي | قسم الصادر: دخلة نادي النضال", "phone": "0989555831" },
+                { "branch": "الفرع الثاني - برامكة", "address": "دخلة حلويات شامية، جانب نقليات باشوري (صادر + وارد طرود بريدية)", "phone": "" },
+                { "branch": "الفرع الرابع - الحمرا", "address": "شارع الحمرا، مقابل مول لاميرادا (صادر + طرود بريدية)", "phone": "0989555834" },
+                { "branch": "الفرع الخامس - جرمانا", "address": "مقابل مفرق القريات الضيق على الشارع العام", "phone": "0989555836" },
+                { "branch": "الفرع السادس - نهر عيشة", "address": "خلف التاون سنتر، شارع المصانع", "phone": "0989555839" },
+                { "branch": "الفرع السابع - أشرفية صحنايا", "address": "مقابل المستوصف", "phone": "0989555854" },
+                { "branch": "الفرع الثامن - عربين", "address": "ساحة الهرم، مقابل الهرم المالي", "phone": "0989555724" },
+                { "branch": "الفرع التاسع - عدرا الصناعية", "address": "جانب شركة الهرم للحوالات المالية", "phone": "0989555915" },
+                { "branch": "الفرع العاشر - يبرود", "address": "مقابل جامع أبو بكر الصديق", "phone": "0989555856" },
+                { "branch": "الفرع الحادي عشر - الكسوة", "address": "مقابل الكازية العسكرية", "phone": "0989555858" },
+                { "branch": "الفرع الثاني عشر - القطيفة", "address": "محمصة ومجمع السلطان، جانب الهرم للحوالات المالية", "phone": "0989555882" },
+                { "branch": "الفرع الثالث عشر - معربا", "address": "حي الشرق، مقابل منتزه الخال", "phone": "0989555780" }
+              ],
+              "حلب": [
+                { "branch": "الفرع الأول - القوتلي", "address": "جانب عبارة الكهرباء", "phone": "0989555816" },
+                { "branch": "الفرع الثاني - الفرقان", "address": "جانب إشارات الشرطة", "phone": "0989555818" },
+                { "branch": "الفرع الثالث - بستان الباشا", "address": "جانب مشفى الحميات", "phone": "0989555821" },
+                { "branch": "الفرع الرابع - السليمانية", "address": "جانب كازية تتان", "phone": "0989555807" },
+                { "branch": "الفرع الخامس - بستان كل آب", "address": "شارع الكوكتيلات", "phone": "0989555825" },
+                { "branch": "الفرع السادس - الصالحين", "address": "جانب المقبرة", "phone": "0989555811" }
+              ],
+              "حمص": [
+                { "branch": "الفرع الأول - الصناعة", "address": "المدخل الأول، خلف الدفاع المدني، مقابل القدسي للزيت", "phone": "0989555881" },
+                { "branch": "الفرع الثاني - الدبلان", "address": "غرب جامع الدروبي، دخلة مطعم أبو العز", "phone": "0989555877" },
+                { "branch": "الفرع الثالث - شين", "address": "جانب مكتب الهرم للحوالات المالية", "phone": "0989555895" },
+                { "branch": "الفرع الرابع - عين العجوز", "address": "الطريق العام، جانب مجوهرات الراشد", "phone": "0989555890" },
+                { "branch": "الفرع الخامس - الرستن", "address": "الطريق العام", "phone": "0989555779" },
+                { "branch": "الفرع السادس - مرمريتا", "address": "الطريق العام، جانب الهرم المالي", "phone": "0989555787" }
+              ],
+              "حماة": [
+                { "branch": "الفرع الأول - الحاضر", "address": "خلف الهجرة والجوازات", "phone": "0989555870" },
+                { "branch": "الفرع الثاني - مغيلة", "address": "خلف نادي السيف", "phone": "0989555778" },
+                { "branch": "الفرع الثالث - السقيلبية", "address": "جنوب الكراج", "phone": "0989555898" },
+                { "branch": "الفرع الرابع - محردة", "address": "جانب الهرم المالي", "phone": "0989555892" },
+                { "branch": "الفرع الخامس - مصياف", "address": "شارع شتيوي سيفو، مقابل بناء الأسمر", "phone": "0989555891" },
+                { "branch": "الفرع السادس - سلحب", "address": "شارع البلدية، جانب بالة ياسر", "phone": "0939823498" },
+                { "branch": "الفرع السابع - السلمية", "address": "الكراج الجنوبي", "phone": "0989555830" }
+              ],
+              "اللاذقية": [
+                { "branch": "الفرع الأول - الريجة", "address": "خلف كراج البرلمان، مقابل رافي للحديد", "phone": "0989555886" },
+                { "branch": "الفرع الثاني - المنطقة الصناعية", "address": "طريق المخفر، ليزر تك", "phone": "0989555866" },
+                { "branch": "الفرع الثالث - الزراعة", "address": "شارع الهجرة والجوازات، مقابل/خلف مبنى الريجة", "phone": "0989555867" },
+                { "branch": "الفرع الرابع - جبلة الصناعية", "address": "جانب مسجد علي بن أبي طالب", "phone": "0988555863" },
+                { "branch": "الفرع الخامس - جبلة الكراج القديم", "address": "مقابل الباب الغربي", "phone": "0989555885" },
+                { "branch": "الفرع السادس - القرداحة", "address": "طريق الفرن الآلي، قبل دوار المتحلق", "phone": "0989555826" }
+              ],
+              "طرطوس": [
+                { "branch": "الفرع الأول - الصناعة", "address": "جنب المخفر", "phone": "0989555859" },
+                { "branch": "الفرع الثاني - شارع الثورة", "address": "مقابل السورية للتجارة", "phone": "0989555857" },
+                { "branch": "الفرع الثالث - مفرق الصفصافة", "address": "جانب معصرة الخليل", "phone": "0989555878" },
+                { "branch": "الفرع الرابع - خراب مرقية", "address": "أوتستراد طرطوس بانياس، جانب الهرم المالي", "phone": "0989555879" },
+                { "branch": "الفرع الخامس - دريكيش", "address": "شارع المحكمة، قرب الهرم المالي", "phone": "0989555897" },
+                { "branch": "الفرع السادس - صافيتا", "address": "الشارع الرئيسي، جانب المستوصف", "phone": "0989555896" },
+                { "branch": "الفرع السابع - بانياس", "address": "الكراج الجديد", "phone": "0989555884" }
+              ],
+              "إدلب": [
+                { "branch": "الفرع الأول - إدلب", "address": "جانب الجامع الكبير، مقابل المجمع التربوي، خلف الأمن الجنائي", "phone": "0989555871" },
+                { "branch": "الفرع الثاني - سرمدا", "address": "طريق باب الهوى القديم، مقابل مكتبة الفداء", "phone": "0989555872" }
+              ],
+              "درعا": [
+                { "branch": "الفرع الأول - الصنمين", "address": "طريق دمشق درعا القديم", "phone": "0989555806" },
+                { "branch": "الفرع الثاني - المنطقة الصناعية", "address": "الشارع الرئيسي", "phone": "0989555887" }
+              ]
+            }
+          }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       2. STATE & HELPERS
+       ========================================================================= */
+    const state = {
+      adminKey: "",
+      data: structuredClone(SEED_DATA),
+      media: [],
+      selectedCarrierIdx: 0,
+      selectedGov: "",
+      branchSearch: "",
+      activeModalSave: null,
+      confirmAction: null
+    };
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function showToast(msg, type = "info") {
+      const wrap = document.getElementById("toast-wrap");
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("تم نسخ الرابط", "success")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("تم نسخ الرابط", "success"); } catch (_e) {}
+      ta.remove();
+    }
+
+    /* =========================================================================
+       3. FLUID BURGUNDY CANVAS BACKGROUND (IDENTICAL TO SHOWROOM)
+       ========================================================================= */
+    function initFluidCanvas() {
+      const canvas = document.getElementById("fluid-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pointer = { x: 0.5, y: 0.35, tx: 0.5, ty: 0.35 };
+
+      function resize() {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener("resize", resize);
+      window.addEventListener("pointermove", (e) => {
+        pointer.tx = e.clientX / Math.max(w, 1);
+        pointer.ty = e.clientY / Math.max(h, 1);
+      }, { passive: true });
+      resize();
+
+      function drawWave(t, yRatio, amp, freq, spd, cTop, cBot) {
+        const yBase = h * yRatio;
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        const step = Math.max(24, Math.floor(w / 42));
+        for (let x = 0; x <= w + step; x += step) {
+          const nx = x / Math.max(w, 1);
+          const y = yBase + Math.sin(nx * freq + t * spd) * amp + Math.cos(nx * freq * 1.6 - t * spd * 0.7) * amp * 0.4;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        const g = ctx.createLinearGradient(0, yBase - amp, 0, h);
+        g.addColorStop(0, cTop);
+        g.addColorStop(1, cBot);
+        ctx.fillStyle = g;
+        ctx.fill();
+      }
+
+      function frame(now) {
+        const t = now * 0.00045;
+        pointer.x += (pointer.tx - pointer.x) * 0.04;
+        pointer.y += (pointer.ty - pointer.y) * 0.04;
+
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, "#0F0204");
+        bg.addColorStop(0.5, "#1D0307");
+        bg.addColorStop(1, "#0F0204");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const gOrb = ctx.createRadialGradient(w * pointer.x, h * pointer.y, 0, w * pointer.x, h * pointer.y, Math.min(w, h) * 0.36);
+        gOrb.addColorStop(0, "rgba(212, 175, 55, 0.09)");
+        gOrb.addColorStop(1, "rgba(212, 175, 55, 0)");
+        ctx.fillStyle = gOrb;
+        ctx.beginPath();
+        ctx.arc(w * pointer.x, h * pointer.y, Math.min(w, h) * 0.36, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawWave(t, 0.62, 34, 3.0, 0.8, "rgba(74, 14, 23, 0.32)", "rgba(15, 2, 4, 0.08)");
+        drawWave(t + 2.1, 0.78, 28, 3.7, -0.65, "rgba(43, 6, 12, 0.52)", "rgba(15, 2, 4, 0.78)");
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function bindGlassHover() {
+      document.querySelectorAll(".liquid-glass").forEach((el) => {
+        if (el.dataset.gb) return;
+        el.dataset.gb = "1";
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          el.style.setProperty("--my", `${e.clientY - r.top}px`);
+        });
+      });
+    }
+
+    /* =========================================================================
+       4. GOOGLE DRIVE UPLOAD PIPELINE (EXACT SAME AS QR4-light.html)
+       ========================================================================= */
+    async function uploadToGoogleDrive(file, onProgress) {
+      const p1 = {
+        action: "getUploadUrl",
+        fileName: file.name,
+        mimeType: file.type || "application/octet-stream"
+      };
+      if (STORAGE_CONFIG.secret) p1.secret = STORAGE_CONFIG.secret;
+
+      const r1 = await fetch(STORAGE_CONFIG.scriptUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(p1),
+        redirect: "follow"
+      });
+      const d1 = await r1.json();
+      if (!d1.uploadUrl) throw new Error(d1.error || "فشل إنشاء جلسة الرفع");
+
+      const uploadUrl = d1.uploadUrl;
+      const chunkSize = 20 * 1024 * 1024;
+      let start = 0;
+      let fileId = null;
+
+      while (start < file.size) {
+        const end = Math.min(start + chunkSize, file.size);
+        const chunk = file.slice(start, end);
+        const res = await new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open("PUT", STORAGE_CONFIG.proxyUrl, true);
+          xhr.setRequestHeader("Upload-Url", uploadUrl);
+          xhr.setRequestHeader("Content-Range", `bytes ${start}-${end - 1}/${file.size}`);
+          xhr.upload.onprogress = (ev) => {
+            if (ev.lengthComputable && onProgress) {
+              onProgress(Math.round(((start + ev.loaded) / file.size) * 100));
+            }
+          };
+          xhr.onload = () => {
+            if (xhr.status === 308) resolve({ done: false });
+            else if (xhr.status === 200 || xhr.status === 201) {
+              try { fileId = JSON.parse(xhr.responseText).id || null; } catch (_e) {}
+              resolve({ done: true });
+            } else {
+              reject(new Error(`خطأ أثناء الرفع (${xhr.status})`));
+            }
+          };
+          xhr.onerror = () => reject(new Error("تعذر الاتصال بخادم الرفع"));
+          xhr.send(chunk);
+        });
+        start = end;
+        if (res.done) break;
+      }
+
+      if (!fileId) throw new Error("لم يتم استلام معرف الملف من Drive");
+
+      const p2 = { action: "getPublicLink", fileId };
+      if (STORAGE_CONFIG.secret) p2.secret = STORAGE_CONFIG.secret;
+      const r2 = await fetch(STORAGE_CONFIG.scriptUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(p2),
+        redirect: "follow"
+      });
+      const d2 = await r2.json();
+      if (!d2.viewLink && !d2.directLink) throw new Error(d2.error || "فشل استخراج الرابط العام");
+
+      // Reliable direct image rendering URL + download link
+      const directImgUrl = d2.directLink || `https://lh3.googleusercontent.com/d/${fileId}`;
+      const downloadUrl = `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`;
+      const mediaObj = {
+        id: fileId,
+        name: d2.name || file.name,
+        url: directImgUrl,
+        download: downloadUrl,
+        size: d2.size || file.size
+      };
+
+      // Log into Cloudflare KV Media Library automatically
+      try {
+        await apiRequest("/api/admin/media", "POST", mediaObj);
+        await fetchMediaLibrary();
+      } catch (_e) {}
+
+      return mediaObj;
+    }
+
+    /* =========================================================================
+       5. CLOUDFLARE WORKER API CLIENT
+       ========================================================================= */
+    async function apiRequest(path, method = "GET", body = null) {
+      const headers = { Accept: "application/json" };
+      if (state.adminKey) headers["X-Admin-Key"] = state.adminKey;
+      if (body !== null) headers["Content-Type"] = "application/json";
+
+      const res = await fetch(`${WORKER_BASE}${path}`, {
+        method,
+        headers,
+        body: body !== null ? JSON.stringify(body) : undefined
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function fetchAllFromWorker() {
+      try {
+        const live = await apiRequest("/api/all", "GET");
+        if (live && typeof live === "object") {
+          if (Array.isArray(live.products)) state.data.products = live.products;
+          if (Array.isArray(live.news)) state.data.news = live.news;
+          if (Array.isArray(live.reviews)) state.data.reviews = live.reviews;
+          if (live.shipping && Array.isArray(live.shipping.carriers)) state.data.shipping = live.shipping;
+          if (live.settings && typeof live.settings === "object") {
+            state.data.settings = { ...SEED_DATA.settings, ...live.settings };
+          }
+        }
+        document.getElementById("worker-status-text").textContent = "متصل بـ Cloudflare KV (بيانات حيّة)";
+      } catch (err) {
+        document.getElementById("worker-status-text").textContent = "تعذر الجلب — يتم عرض النسخة الافتراضية";
+        showToast("لم يتم العثور على بيانات محفوظة بعد، يمكنك الضغط على «تهيئة البيانات الافتراضية»", "info");
+      }
+      await fetchMediaLibrary();
+      renderAll();
+    }
+
+    async function fetchMediaLibrary() {
+      try {
+        const res = await apiRequest("/api/admin/media", "GET");
+        state.media = Array.isArray(res.items) ? res.items : [];
+      } catch (_e) {
+        state.media = [];
+      }
+      renderMedia();
+      updateCounts();
+    }
+
+    async function saveSection(section, btnEl) {
+      const orig = btnEl ? btnEl.textContent : "";
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = "جاري الحفظ..."; }
+      try {
+        if (section === "settings") collectSettingsFromDOM();
+        const payload = section === "all" ? state.data : state.data[section];
+        await apiRequest(`/api/admin/${section}`, "PUT", payload);
+        showToast("تم الحفظ بنجاح على Cloudflare KV", "success");
+      } catch (err) {
+        showToast(`فشل الحفظ: ${err.message}`, "error");
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = orig; }
+      }
+    }
+
+    /* =========================================================================
+       6. MODALS (EDITOR & CONFIRM)
+       ========================================================================= */
+    function openEditorModal(title, bodyHtml, onSave) {
+      document.getElementById("editor-modal-title").textContent = title;
+      document.getElementById("editor-modal-body").innerHTML = bodyHtml;
+      state.activeModalSave = onSave;
+      document.getElementById("editor-modal").classList.add("open");
+    }
+
+    function closeEditorModal() {
+      document.getElementById("editor-modal").classList.remove("open");
+      state.activeModalSave = null;
+    }
+
+    function askConfirm(title, msg, onConfirm) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-msg").textContent = msg;
+      state.confirmAction = onConfirm;
+      document.getElementById("confirm-modal").classList.add("open");
+    }
+
+    function closeConfirm() {
+      document.getElementById("confirm-modal").classList.remove("open");
+      state.confirmAction = null;
+    }
+
+    /* =========================================================================
+       7. RENDERERS FOR ALL 6 TABS
+       ========================================================================= */
+    function updateCounts() {
+      document.getElementById("cnt-products").textContent = (state.data.products || []).length;
+      document.getElementById("cnt-news").textContent = (state.data.news || []).length;
+      document.getElementById("cnt-reviews").textContent = (state.data.reviews || []).length;
+      const carriers = (state.data.shipping && state.data.shipping.carriers) || [];
+      const totalBranches = carriers.reduce((sum, c) => sum + Object.values(c.governorates || {}).reduce((s, arr) => s + arr.length, 0), 0);
+      document.getElementById("cnt-shipping").textContent = totalBranches;
+      document.getElementById("cnt-media").textContent = state.media.length;
+    }
+
+    function renderProducts() {
+      const wrap = document.getElementById("products-list");
+      const list = state.data.products || [];
+      if (!list.length) {
+        wrap.innerHTML = `<div class="settings-section liquid-glass" style="grid-column:1/-1;text-align:center;">لا توجد ساعات بعد — اضغط «+ إضافة ساعة جديدة»</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map((p, idx) => `
+        <article class="item-card liquid-glass">
+          <div class="item-card-img">
+            ${p.image
+              ? `<img src="${esc(p.image)}" alt="${esc(p.name)}">`
+              : `<span style="font-size:0.82rem;color:var(--text-muted);">بدون صورة — اضغط تعديل لرفع صورة</span>`}
+          </div>
+          <div class="item-card-body">
+            <div class="item-card-meta">
+              <span>${esc(p.category)}</span>
+              <span class="font-num">${esc(p.ref)} • ${esc(p.price)}</span>
+            </div>
+            <h3 class="item-card-title">${esc(p.name)}</h3>
+            <p class="item-card-desc">${esc(p.description || "")}</p>
+            <div class="item-card-footer">
+              <button type="button" class="btn btn-glass btn-sm" data-edit-product="${idx}">تعديل</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-product="${idx}">حذف</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+      bindGlassHover();
+    }
+
+    function openProductEditor(idx = -1) {
+      const isNew = idx < 0;
+      const item = isNew
+        ? { id: `af-${Date.now()}`, ref: "AF-100", name: "", nameEn: "", category: "فاخر", price: "$150", image: "", description: "", specs: { "المقاس": "41 ملم", "الماكينة": "أوتوماتيك", "الزجاج": "ياقوتي مقاوم للخدش", "السوار": "ستانلس ستيل", "مقاومة الماء": "5 ATM" } }
+        : structuredClone(state.data.products[idx]);
+
+      const specsEntries = Object.entries(item.specs || {});
+      const mediaStrip = state.media.length
+        ? `<div style="margin-top:8px;"><div style="font-size:0.75rem;color:var(--text-muted);">أو اختر من مكتبة Drive:</div><div class="media-picker-strip">${state.media.slice(0, 12).map((m) => `<img class="media-thumb" src="${esc(m.url)}" data-pick-img="${esc(m.url)}" title="${esc(m.name)}">`).join("")}</div></div>`
+        : "";
+
+      const body = `
+        <div class="grid-2">
+          <div class="field"><label>اسم الساعة (عربي)</label><input id="ep-name" class="inp" value="${esc(item.name)}"></div>
+          <div class="field"><label>الاسم الإنجليزي</label><input id="ep-nameEn" class="inp" dir="ltr" value="${esc(item.nameEn)}"></div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>التصنيف</label>
+            <select id="ep-cat" class="inp">
+              <option value="فاخر" ${item.category === "فاخر" ? "selected" : ""}>فاخر</option>
+              <option value="كلاسيك" ${item.category === "كلاسيك" ? "selected" : ""}>كلاسيك</option>
+              <option value="رياضي" ${item.category === "رياضي" ? "selected" : ""}>رياضي</option>
+            </select>
+          </div>
+          <div class="field"><label>السعر</label><input id="ep-price" class="inp font-num" dir="ltr" value="${esc(item.price)}"></div>
+          <div class="field"><label>الرمز (Ref)</label><input id="ep-ref" class="inp font-num" dir="ltr" value="${esc(item.ref)}"></div>
+        </div>
+        <div class="field">
+          <label>صورة الساعة (رابط مباشر أو رفع فوري إلى Google Drive)</label>
+          <input id="ep-img" class="inp" dir="ltr" value="${esc(item.image)}" placeholder="https://...">
+          <div class="upload-zone" style="margin-top:8px;padding:12px;">
+            <span id="ep-up-lbl" style="font-size:0.82rem;color:var(--gold-light);">اضغط هنا لرفع صورة الساعة إلى Google Drive وتحويلها لرابط</span>
+            <input id="ep-up-inp" type="file" accept="image/*">
+            <div id="ep-up-prog" class="upload-progress-track"><div class="upload-progress-fill"></div></div>
+          </div>
+          ${mediaStrip}
+        </div>
+        <div class="field"><label>الوصف</label><textarea id="ep-desc" class="inp">${esc(item.description)}</textarea></div>
+        <div class="field">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <label style="margin:0;">المواصفات التقنية</label>
+            <button type="button" id="ep-add-spec" class="btn btn-glass btn-sm">+ مواصفة</button>
+          </div>
+          <div id="ep-specs-wrap">
+            ${specsEntries.map(([k, v]) => `
+              <div class="spec-row">
+                <input class="inp ep-sk" placeholder="الخاصية" value="${esc(k)}">
+                <input class="inp ep-sv" placeholder="القيمة" value="${esc(v)}">
+                <button type="button" class="btn btn-danger btn-sm ep-sdel">&times;</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      openEditorModal(isNew ? "إضافة ساعة جديدة" : `تعديل: ${item.name}`, body, () => {
+        const specs = {};
+        document.querySelectorAll("#ep-specs-wrap .spec-row").forEach((row) => {
+          const k = row.querySelector(".ep-sk").value.trim();
+          const v = row.querySelector(".ep-sv").value.trim();
+          if (k) specs[k] = v;
+        });
+        const updated = {
+          id: item.id || `af-${Date.now()}`,
+          ref: document.getElementById("ep-ref").value.trim() || "AF-000",
+          name: document.getElementById("ep-name").value.trim() || "ساعة جديدة",
+          nameEn: document.getElementById("ep-nameEn").value.trim(),
+          category: document.getElementById("ep-cat").value,
+          price: document.getElementById("ep-price").value.trim(),
+          image: document.getElementById("ep-img").value.trim(),
+          description: document.getElementById("ep-desc").value.trim(),
+          specs
+        };
+        if (isNew) state.data.products.unshift(updated);
+        else state.data.products[idx] = updated;
+        renderProducts();
+        updateCounts();
+        closeEditorModal();
+        showToast("تم التحديث محلياً — اضغط «حفظ المنتجات» لنشره على الموقع", "info");
+      });
+
+      // Bind Drive upload inside product modal
+      const upInp = document.getElementById("ep-up-inp");
+      upInp.addEventListener("change", async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const lbl = document.getElementById("ep-up-lbl");
+        const prog = document.getElementById("ep-up-prog");
+        const fill = prog.querySelector(".upload-progress-fill");
+        lbl.textContent = "جاري الرفع إلى Google Drive...";
+        prog.classList.add("active");
+        try {
+          const res = await uploadToGoogleDrive(f, (pct) => { fill.style.width = `${pct}%`; });
+          document.getElementById("ep-img").value = res.url;
+          lbl.textContent = `تم الرفع بنجاح: ${res.name}`;
+          showToast("تم رفع الصورة وتحويلها لرابط مباشر", "success");
+        } catch (err) {
+          lbl.textContent = `فشل الرفع: ${err.message}`;
+          showToast(err.message, "error");
+        } finally {
+          setTimeout(() => prog.classList.remove("active"), 700);
+        }
+      });
+
+      document.querySelectorAll("[data-pick-img]").forEach((img) => {
+        img.addEventListener("click", () => {
+          document.getElementById("ep-img").value = img.dataset.pickImg;
+          showToast("تم اختيار الصورة من المكتبة", "success");
+        });
+      });
+
+      document.getElementById("ep-add-spec").addEventListener("click", () => {
+        const row = document.createElement("div");
+        row.className = "spec-row";
+        row.innerHTML = `<input class="inp ep-sk" placeholder="الخاصية"><input class="inp ep-sv" placeholder="القيمة"><button type="button" class="btn btn-danger btn-sm ep-sdel">&times;</button>`;
+        document.getElementById("ep-specs-wrap").appendChild(row);
+      });
+
+      document.getElementById("ep-specs-wrap").addEventListener("click", (e) => {
+        if (e.target.classList.contains("ep-sdel")) e.target.closest(".spec-row").remove();
+      });
+    }
+
+    function renderNews() {
+      const wrap = document.getElementById("news-list");
+      const list = state.data.news || [];
+      wrap.innerHTML = list.map((n, idx) => `
+        <article class="item-card liquid-glass">
+          <div class="item-card-body">
+            <div class="item-card-meta">
+              <span>${esc(n.tag)}</span>
+              <span class="font-num">${esc(n.number)} • ${esc(n.readTime)}</span>
+            </div>
+            <h3 class="item-card-title">${esc(n.title)}</h3>
+            <p class="item-card-desc">${esc(n.excerpt)}</p>
+            <div class="item-card-footer">
+              <button type="button" class="btn btn-glass btn-sm" data-edit-news="${idx}">تعديل</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-news="${idx}">حذف</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+      bindGlassHover();
+    }
+
+    function openNewsEditor(idx = -1) {
+      const isNew = idx < 0;
+      const item = isNew
+        ? { id: `art-${Date.now()}`, number: String((state.data.news.length + 1)).padStart(2, "0"), tag: "دليل العناية", readTime: "3 دقائق قراءة", title: "", excerpt: "", paragraphs: [""], tips: [""] }
+        : structuredClone(state.data.news[idx]);
+
+      const body = `
+        <div class="grid-3">
+          <div class="field"><label>الرقم</label><input id="en-num" class="inp font-num" value="${esc(item.number)}"></div>
+          <div class="field"><label>التصنيف / الشارة</label><input id="en-tag" class="inp" value="${esc(item.tag)}"></div>
+          <div class="field"><label>مدة القراءة</label><input id="en-rt" class="inp" value="${esc(item.readTime)}"></div>
+        </div>
+        <div class="field"><label>عنوان المقال</label><input id="en-title" class="inp" value="${esc(item.title)}"></div>
+        <div class="field"><label>الملخص القصير</label><textarea id="en-exc" class="inp" style="min-height:68px;">${esc(item.excerpt)}</textarea></div>
+        <div class="field"><label>فقرات المقال (كل سطر = فقرة)</label><textarea id="en-paras" class="inp" style="min-height:110px;">${esc((item.paragraphs || []).join("\n"))}</textarea></div>
+        <div class="field"><label>النصائح / النقاط المميزة (كل سطر = نقطة)</label><textarea id="en-tips" class="inp" style="min-height:110px;">${esc((item.tips || []).join("\n"))}</textarea></div>
+      `;
+
+      openEditorModal(isNew ? "إضافة مقال جديد" : "تعديل المقال", body, () => {
+        const updated = {
+          id: item.id,
+          number: document.getElementById("en-num").value.trim() || "01",
+          tag: document.getElementById("en-tag").value.trim(),
+          readTime: document.getElementById("en-rt").value.trim(),
+          title: document.getElementById("en-title").value.trim() || "مقال جديد",
+          excerpt: document.getElementById("en-exc").value.trim(),
+          paragraphs: document.getElementById("en-paras").value.split("\n").map((x) => x.trim()).filter(Boolean),
+          tips: document.getElementById("en-tips").value.split("\n").map((x) => x.trim()).filter(Boolean)
+        };
+        if (isNew) state.data.news.push(updated);
+        else state.data.news[idx] = updated;
+        renderNews();
+        updateCounts();
+        closeEditorModal();
+        showToast("تم تحديث المقال محلياً — اضغط «حفظ المقالات»", "info");
+      });
+    }
+
+    function renderReviews() {
+      const wrap = document.getElementById("reviews-list");
+      const list = state.data.reviews || [];
+      wrap.innerHTML = list.map((r, idx) => `
+        <article class="item-card liquid-glass">
+          <div class="item-card-body">
+            <div class="item-card-meta">
+              <span>${"★".repeat(r.rating || 5)}</span>
+              <span>${esc(r.city)}</span>
+            </div>
+            <h3 class="item-card-title">${esc(r.name)}</h3>
+            <p class="item-card-desc">«${esc(r.text)}»</p>
+            <div class="item-card-footer">
+              <button type="button" class="btn btn-glass btn-sm" data-edit-review="${idx}">تعديل</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-review="${idx}">حذف</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+      bindGlassHover();
+    }
+
+    function openReviewEditor(idx = -1) {
+      const isNew = idx < 0;
+      const item = isNew ? { name: "", city: "دمشق", rating: 5, text: "" } : structuredClone(state.data.reviews[idx]);
+      const body = `
+        <div class="grid-3">
+          <div class="field"><label>اسم العميل</label><input id="er-name" class="inp" value="${esc(item.name)}"></div>
+          <div class="field"><label>المدينة</label><input id="er-city" class="inp" value="${esc(item.city)}"></div>
+          <div class="field"><label>التقييم (1-5)</label><input id="er-rate" class="inp font-num" type="number" min="1" max="5" value="${esc(item.rating)}"></div>
+        </div>
+        <div class="field"><label>نص التقييم</label><textarea id="er-text" class="inp">${esc(item.text)}</textarea></div>
+      `;
+      openEditorModal(isNew ? "إضافة رأي عميل" : "تعديل رأي العميل", body, () => {
+        const updated = {
+          name: document.getElementById("er-name").value.trim() || "عميل",
+          city: document.getElementById("er-city").value.trim(),
+          rating: Math.min(5, Math.max(1, parseInt(document.getElementById("er-rate").value, 10) || 5)),
+          text: document.getElementById("er-text").value.trim()
+        };
+        if (isNew) state.data.reviews.unshift(updated);
+        else state.data.reviews[idx] = updated;
+        renderReviews();
+        updateCounts();
+        closeEditorModal();
+        showToast("تم تحديث الآراء محلياً — اضغط «حفظ الآراء»", "info");
+      });
+    }
+
+    function renderShipping() {
+      const carriers = (state.data.shipping && state.data.shipping.carriers) || [];
+      if (state.selectedCarrierIdx >= carriers.length) state.selectedCarrierIdx = 0;
+
+      const carrierPills = document.getElementById("carrier-pills");
+      carrierPills.innerHTML = carriers.map((c, i) => `
+        <button type="button" class="pill-item ${i === state.selectedCarrierIdx ? "active" : ""}" data-carrier-idx="${i}">${esc(c.company)}</button>
+      `).join("");
+
+      const activeCarrier = carriers[state.selectedCarrierIdx];
+      const govPills = document.getElementById("gov-pills");
+      const branchesWrap = document.getElementById("branches-list");
+
+      if (!activeCarrier) {
+        govPills.innerHTML = "";
+        branchesWrap.innerHTML = `<div class="settings-section liquid-glass" style="grid-column:1/-1;text-align:center;">لا توجد شركات شحن بعد</div>`;
+        return;
+      }
+
+      const govNames = Object.keys(activeCarrier.governorates || {});
+      if (!govNames.includes(state.selectedGov)) state.selectedGov = govNames[0] || "";
+
+      govPills.innerHTML = govNames.map((g) => `
+        <button type="button" class="pill-item ${g === state.selectedGov ? "active" : ""}" data-gov-name="${esc(g)}">${esc(g)} (${activeCarrier.governorates[g].length})</button>
+      `).join("");
+
+      const branches = (activeCarrier.governorates && activeCarrier.governorates[state.selectedGov]) || [];
+      const q = state.branchSearch.trim().toLowerCase();
+      const filtered = branches
+        .map((b, originalIdx) => ({ ...b, originalIdx }))
+        .filter((b) => !q || (b.branch || "").toLowerCase().includes(q) || (b.address || "").toLowerCase().includes(q) || (b.phone || "").includes(q));
+
+      if (!filtered.length) {
+        branchesWrap.innerHTML = `<div class="settings-section liquid-glass" style="grid-column:1/-1;text-align:center;">لا توجد فروع مطابقة في هذه المحافظة</div>`;
+        return;
+      }
+
+      branchesWrap.innerHTML = filtered.map((b) => `
+        <article class="item-card liquid-glass">
+          <div class="item-card-body">
+            <div class="item-card-meta">
+              <span>${esc(state.selectedGov)}</span>
+              <span class="font-num" dir="ltr">${esc(b.phone || "بدون هاتف")}</span>
+            </div>
+            <h3 class="item-card-title">${esc(b.branch)}</h3>
+            <p class="item-card-desc">${esc(b.address)}${b.hours ? `<br><span style="color:var(--gold-light);">الدوام: ${esc(b.hours)}</span>` : ""}</p>
+            <div class="item-card-footer">
+              <button type="button" class="btn btn-glass btn-sm" data-edit-branch="${b.originalIdx}">تعديل</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-branch="${b.originalIdx}">حذف</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+      bindGlassHover();
+    }
+
+    function openBranchEditor(branchIdx = -1) {
+      const carrier = state.data.shipping.carriers[state.selectedCarrierIdx];
+      if (!carrier || !state.selectedGov) {
+        showToast("أضف شركة شحن ومحافظة أولاً", "error");
+        return;
+      }
+      const list = carrier.governorates[state.selectedGov];
+      const isNew = branchIdx < 0;
+      const item = isNew ? { branch: "", address: "", hours: "", phone: "" } : structuredClone(list[branchIdx]);
+      const body = `
+        <div class="field"><label>اسم الفرع</label><input id="eb-name" class="inp" value="${esc(item.branch)}"></div>
+        <div class="field"><label>العنوان التفصيلي</label><textarea id="eb-addr" class="inp">${esc(item.address)}</textarea></div>
+        <div class="grid-2">
+          <div class="field"><label>ساعات الدوام (اختياري)</label><input id="eb-hours" class="inp" value="${esc(item.hours || "")}"></div>
+          <div class="field"><label>رقم الهاتف (اختياري)</label><input id="eb-phone" class="inp font-num" dir="ltr" value="${esc(item.phone || "")}"></div>
+        </div>
+      `;
+      openEditorModal(isNew ? `إضافة فرع في ${state.selectedGov}` : "تعديل الفرع", body, () => {
+        const obj = {
+          branch: document.getElementById("eb-name").value.trim() || "فرع جديد",
+          address: document.getElementById("eb-addr").value.trim(),
+          phone: document.getElementById("eb-phone").value.trim()
+        };
+        const hrs = document.getElementById("eb-hours").value.trim();
+        if (hrs || "hours" in item) obj.hours = hrs;
+        if (isNew) list.push(obj);
+        else list[branchIdx] = obj;
+        renderShipping();
+        updateCounts();
+        closeEditorModal();
+        showToast("تم تحديث الفرع محلياً — اضغط «حفظ دليل الشحن»", "info");
+      });
+    }
+
+    function renderSettings() {
+      const s = state.data.settings || {};
+      document.getElementById("set-brand-ar").value = s.brandNameAr || "";
+      document.getElementById("set-brand-en").value = s.brandNameEn || "";
+      document.getElementById("set-ig-handle").value = s.instagramHandle || "";
+      document.getElementById("set-ig-url").value = s.instagramUrl || "";
+      document.getElementById("set-logo-url").value = s.brandLogoUrl || "";
+      document.getElementById("set-track-title").value = s.trackTitle || "Gallery Jazz";
+      document.getElementById("set-audio-url").value = s.audioUrl || "";
+      document.getElementById("set-hero-pill").value = s.heroPill || "";
+      document.getElementById("set-hero-tagline").value = s.heroTagline || "";
+      document.getElementById("set-hero-desc").value = s.heroDesc || "";
+      document.getElementById("set-trust-prep").value = s.trustPrep || "";
+      document.getElementById("set-trust-why").value = s.trustWhy || "";
+      document.getElementById("set-trivia").value = (s.trivia || []).join("\n");
+    }
+
+    function collectSettingsFromDOM() {
+      state.data.settings = {
+        brandNameAr: document.getElementById("set-brand-ar").value.trim(),
+        brandNameEn: document.getElementById("set-brand-en").value.trim(),
+        instagramHandle: document.getElementById("set-ig-handle").value.trim(),
+        instagramUrl: document.getElementById("set-ig-url").value.trim(),
+        brandLogoUrl: document.getElementById("set-logo-url").value.trim(),
+        trackTitle: document.getElementById("set-track-title").value.trim() || "Gallery Jazz",
+        audioUrl: document.getElementById("set-audio-url").value.trim(),
+        heroPill: document.getElementById("set-hero-pill").value.trim(),
+        heroTagline: document.getElementById("set-hero-tagline").value.trim(),
+        heroDesc: document.getElementById("set-hero-desc").value.trim(),
+        trustPrep: document.getElementById("set-trust-prep").value.trim(),
+        trustWhy: document.getElementById("set-trust-why").value.trim(),
+        trivia: document.getElementById("set-trivia").value.split("\n").map((x) => x.trim()).filter(Boolean)
+      };
+    }
+
+    function renderMedia() {
+      const wrap = document.getElementById("media-grid");
+      if (!state.media.length) {
+        wrap.innerHTML = `<div class="settings-section liquid-glass" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">المكتبة فارغة حالياً — ارفع أول صورة من الأعلى ليتم تحويلها لرابط وحفظها هنا.</div>`;
+        return;
+      }
+      wrap.innerHTML = state.media.map((m) => `
+        <article class="item-card liquid-glass">
+          <div class="item-card-img">
+            <img src="${esc(m.url)}" alt="${esc(m.name)}" loading="lazy">
+          </div>
+          <div class="item-card-body">
+            <h3 class="item-card-title" style="font-size:0.94rem;word-break:break-all;">${esc(m.name)}</h3>
+            <input class="inp font-num" dir="ltr" readonly value="${esc(m.url)}" style="font-size:0.75rem;padding:7px 10px;">
+            <div class="item-card-footer">
+              <button type="button" class="btn btn-glass btn-sm" data-copy-media="${esc(m.url)}">نسخ الرابط</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-media="${esc(m.id)}">حذف</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+      bindGlassHover();
+    }
+
+    function renderAll() {
+      renderProducts();
+      renderNews();
+      renderReviews();
+      renderShipping();
+      renderSettings();
+      renderMedia();
+      updateCounts();
+    }
+
+    /* =========================================================================
+       8. AUTHENTICATION & EVENT WIRING
+       ========================================================================= */
+    async function enterDashboard(key) {
+      state.adminKey = key;
+      try { sessionStorage.setItem("ALFARES_ADMIN_KEY", key); } catch (_e) {}
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("admin-shell").classList.add("visible");
+      await fetchAllFromWorker();
+    }
+
+    function initEvents() {
+      // Login Submit
+      document.getElementById("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const pass = document.getElementById("admin-pass-input").value.trim();
+        const errEl = document.getElementById("login-error");
+        const btn = document.getElementById("login-submit-btn");
+        errEl.textContent = "";
+        btn.disabled = true;
+        btn.textContent = "جاري التحقق...";
+        try {
+          const res = await fetch(`${WORKER_BASE}/api/admin/verify`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ password: pass })
+          });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            await enterDashboard(pass);
+            showToast("أهلاً بك في لوحة إدارة شركة الفارس", "success");
+          } else {
+            errEl.textContent = data.error || "كلمة المرور غير صحيحة";
+          }
+        } catch (_err) {
+          errEl.textContent = "تعذر الاتصال بالـ Worker، تأكد من الاتصال بالإنترنت.";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "دخول لوحة التحكم";
+        }
+      });
+
+      // Logout
+      document.getElementById("btn-logout").addEventListener("click", () => {
+        state.adminKey = "";
+        try { sessionStorage.removeItem("ALFARES_ADMIN_KEY"); } catch (_e) {}
+        document.getElementById("admin-shell").classList.remove("visible");
+        document.getElementById("login-screen").classList.remove("hidden");
+        document.getElementById("admin-pass-input").value = "";
+      });
+
+      // Tabs Switching
+      document.getElementById("admin-tabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tab}`));
+      });
+
+      // Topbar Actions
+      document.getElementById("btn-save-all").addEventListener("click", (e) => saveSection("all", e.currentTarget));
+      document.getElementById("btn-seed-default").addEventListener("click", () => {
+        askConfirm("تهيئة البيانات الافتراضية", "سيتم رفع البيانات الافتراضية (بما فيها الـ 55 فرع شحن) إلى Cloudflare KV. هل تريد المتابعة؟", async () => {
+          state.data = structuredClone(SEED_DATA);
+          renderAll();
+          await saveSection("all", document.getElementById("btn-seed-default"));
+        });
+      });
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        collectSettingsFromDOM();
+        const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `alfares-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("تم تنزيل النسخة الاحتياطية JSON", "success");
+      });
+
+      // Products Events
+      document.getElementById("btn-add-product").addEventListener("click", () => openProductEditor(-1));
+      document.getElementById("btn-save-products").addEventListener("click", (e) => saveSection("products", e.currentTarget));
+      document.getElementById("products-list").addEventListener("click", (e) => {
+        const ed = e.target.closest("[data-edit-product]");
+        if (ed) return openProductEditor(Number(ed.dataset.editProduct));
+        const dl = e.target.closest("[data-del-product]");
+        if (dl) {
+          const idx = Number(dl.dataset.delProduct);
+          askConfirm("حذف الساعة", `هل تريد حذف «${state.data.products[idx].name}»؟`, () => {
+            state.data.products.splice(idx, 1);
+            renderProducts();
+            updateCounts();
+          });
+        }
+      });
+
+      // News Events
+      document.getElementById("btn-add-news").addEventListener("click", () => openNewsEditor(-1));
+      document.getElementById("btn-save-news").addEventListener("click", (e) => saveSection("news", e.currentTarget));
+      document.getElementById("news-list").addEventListener("click", (e) => {
+        const ed = e.target.closest("[data-edit-news]");
+        if (ed) return openNewsEditor(Number(ed.dataset.editNews));
+        const dl = e.target.closest("[data-del-news]");
+        if (dl) {
+          const idx = Number(dl.dataset.delNews);
+          askConfirm("حذف المقال", `هل تريد حذف «${state.data.news[idx].title}»؟`, () => {
+            state.data.news.splice(idx, 1);
+            renderNews();
+            updateCounts();
+          });
+        }
+      });
+
+      // Reviews Events
+      document.getElementById("btn-add-review").addEventListener("click", () => openReviewEditor(-1));
+      document.getElementById("btn-save-reviews").addEventListener("click", (e) => saveSection("reviews", e.currentTarget));
+      document.getElementById("reviews-list").addEventListener("click", (e) => {
+        const ed = e.target.closest("[data-edit-review]");
+        if (ed) return openReviewEditor(Number(ed.dataset.editReview));
+        const dl = e.target.closest("[data-del-review]");
+        if (dl) {
+          const idx = Number(dl.dataset.delReview);
+          askConfirm("حذف التقييم", `هل تريد حذف تقييم «${state.data.reviews[idx].name}»؟`, () => {
+            state.data.reviews.splice(idx, 1);
+            renderReviews();
+            updateCounts();
+          });
+        }
+      });
+
+      // Shipping Events
+      document.getElementById("carrier-pills").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-carrier-idx]");
+        if (!b) return;
+        state.selectedCarrierIdx = Number(b.dataset.carrierIdx);
+        state.selectedGov = "";
+        renderShipping();
+      });
+      document.getElementById("gov-pills").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-gov-name]");
+        if (!b) return;
+        state.selectedGov = b.dataset.govName;
+        renderShipping();
+      });
+      document.getElementById("branch-filter-input").addEventListener("input", (e) => {
+        state.branchSearch = e.target.value;
+        renderShipping();
+      });
+      document.getElementById("btn-add-branch").addEventListener("click", () => openBranchEditor(-1));
+      document.getElementById("btn-save-shipping").addEventListener("click", (e) => saveSection("shipping", e.currentTarget));
+
+      document.getElementById("btn-add-carrier").addEventListener("click", () => {
+        openEditorModal("إضافة شركة شحن جديدة", `<div class="field"><label>اسم الشركة</label><input id="ec-name" class="inp" placeholder="مثال: شركة الشحن السريع"></div>`, () => {
+          const name = document.getElementById("ec-name").value.trim();
+          if (!name) return;
+          state.data.shipping.carriers.push({ company: name, governorates: {} });
+          state.selectedCarrierIdx = state.data.shipping.carriers.length - 1;
+          state.selectedGov = "";
+          renderShipping();
+          closeEditorModal();
+        });
+      });
+
+      document.getElementById("btn-rename-carrier").addEventListener("click", () => {
+        const c = state.data.shipping.carriers[state.selectedCarrierIdx];
+        if (!c) return;
+        openEditorModal("تعديل اسم شركة الشحن", `<div class="field"><label>اسم الشركة</label><input id="ec-rename" class="inp" value="${esc(c.company)}"></div>`, () => {
+          const v = document.getElementById("ec-rename").value.trim();
+          if (v) c.company = v;
+          renderShipping();
+          closeEditorModal();
+        });
+      });
+
+      document.getElementById("btn-delete-carrier").addEventListener("click", () => {
+        const c = state.data.shipping.carriers[state.selectedCarrierIdx];
+        if (!c) return;
+        askConfirm("حذف شركة الشحن", `سيتم حذف «${c.company}» مع كافة فروعها. هل أنت متأكد؟`, () => {
+          state.data.shipping.carriers.splice(state.selectedCarrierIdx, 1);
+          state.selectedCarrierIdx = 0;
+          state.selectedGov = "";
+          renderShipping();
+          updateCounts();
+        });
+      });
+
+      document.getElementById("btn-add-gov").addEventListener("click", () => {
+        const c = state.data.shipping.carriers[state.selectedCarrierIdx];
+        if (!c) return showToast("أضف شركة شحن أولاً", "error");
+        openEditorModal("إضافة محافظة جديدة", `<div class="field"><label>اسم المحافظة</label><input id="eg-name" class="inp" placeholder="مثال: السويداء"></div>`, () => {
+          const g = document.getElementById("eg-name").value.trim();
+          if (!g) return;
+          if (!c.governorates[g]) c.governorates[g] = [];
+          state.selectedGov = g;
+          renderShipping();
+          closeEditorModal();
+        });
+      });
+
+      document.getElementById("branches-list").addEventListener("click", (e) => {
+        const ed = e.target.closest("[data-edit-branch]");
+        if (ed) return openBranchEditor(Number(ed.dataset.editBranch));
+        const dl = e.target.closest("[data-del-branch]");
+        if (dl) {
+          const idx = Number(dl.dataset.delBranch);
+          const list = state.data.shipping.carriers[state.selectedCarrierIdx].governorates[state.selectedGov];
+          askConfirm("حذف الفرع", `هل تريد حذف «${list[idx].branch}»؟`, () => {
+            list.splice(idx, 1);
+            renderShipping();
+            updateCounts();
+          });
+        }
+      });
+
+      // Settings Save & Uploads
+      document.getElementById("btn-save-settings").addEventListener("click", (e) => saveSection("settings", e.currentTarget));
+
+      document.getElementById("logo-upload-inp").addEventListener("change", async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const lbl = document.getElementById("logo-upload-lbl");
+        const prog = document.getElementById("logo-upload-prog");
+        const fill = prog.querySelector(".upload-progress-fill");
+        lbl.textContent = "جاري رفع الشعار إلى Drive...";
+        prog.classList.add("active");
+        try {
+          const res = await uploadToGoogleDrive(f, (pct) => { fill.style.width = `${pct}%`; });
+          document.getElementById("set-logo-url").value = res.url;
+          lbl.textContent = "تم رفع الشعار بنجاح!";
+          showToast("تم رفع الشعار وتحويله لرابط مباشر", "success");
+        } catch (err) {
+          lbl.textContent = `فشل الرفع: ${err.message}`;
+          showToast(err.message, "error");
+        } finally {
+          setTimeout(() => prog.classList.remove("active"), 600);
+        }
+      });
+
+      document.getElementById("audio-upload-inp").addEventListener("change", async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const lbl = document.getElementById("audio-upload-lbl");
+        const prog = document.getElementById("audio-upload-prog");
+        const fill = prog.querySelector(".upload-progress-fill");
+        lbl.textContent = "جاري رفع الملف الصوتي إلى Drive...";
+        prog.classList.add("active");
+        try {
+          const res = await uploadToGoogleDrive(f, (pct) => { fill.style.width = `${pct}%`; });
+          document.getElementById("set-audio-url").value = res.download || res.url;
+          lbl.textContent = "تم رفع الملف الصوتي بنجاح!";
+          showToast("تم رفع الصوت وتحويله لرابط مباشر", "success");
+        } catch (err) {
+          lbl.textContent = `فشل الرفع: ${err.message}`;
+          showToast(err.message, "error");
+        } finally {
+          setTimeout(() => prog.classList.remove("active"), 600);
+        }
+      });
+
+      // Media Library Events
+      document.getElementById("btn-refresh-media").addEventListener("click", fetchMediaLibrary);
+      document.getElementById("media-upload-input").addEventListener("change", async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const st = document.getElementById("media-upload-status");
+        const prog = document.getElementById("media-upload-prog");
+        const fill = prog.querySelector(".upload-progress-fill");
+        st.textContent = `جاري رفع ${f.name} إلى Google Drive...`;
+        prog.classList.add("active");
+        try {
+          const res = await uploadToGoogleDrive(f, (pct) => { fill.style.width = `${pct}%`; });
+          st.textContent = `تم الرفع بنجاح: ${res.name}`;
+          showToast("تم رفع الصورة وحفظ رابطها في المكتبة", "success");
+        } catch (err) {
+          st.textContent = `فشل الرفع: ${err.message}`;
+          showToast(err.message, "error");
+        } finally {
+          e.target.value = "";
+          setTimeout(() => prog.classList.remove("active"), 700);
+        }
+      });
+
+      document.getElementById("media-grid").addEventListener("click", (e) => {
+        const cp = e.target.closest("[data-copy-media]");
+        if (cp) return copyText(cp.dataset.copyMedia);
+        const dl = e.target.closest("[data-del-media]");
+        if (dl) {
+          const id = dl.dataset.delMedia;
+          askConfirm("حذف من المكتبة", "هل تريد إزالة هذه الصورة من سجل المكتبة؟", async () => {
+            try {
+              await apiRequest(`/api/admin/media?id=${encodeURIComponent(id)}`, "DELETE");
+              await fetchMediaLibrary();
+              showToast("تم الحذف من سجل المكتبة", "info");
+            } catch (err) {
+              showToast(err.message, "error");
+            }
+          });
+        }
+      });
+
+      // Modals Controls
+      document.getElementById("editor-modal-close").addEventListener("click", closeEditorModal);
+      document.getElementById("editor-modal-cancel").addEventListener("click", closeEditorModal);
+      document.getElementById("editor-modal-save").addEventListener("click", () => {
+        if (state.activeModalSave) state.activeModalSave();
+      });
+      document.getElementById("confirm-cancel").addEventListener("click", closeConfirm);
+      document.getElementById("confirm-ok").addEventListener("click", async () => {
+        const fn = state.confirmAction;
+        closeConfirm();
+        if (fn) await fn();
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initFluidCanvas();
+      initEvents();
+      bindGlassHover();
+      try {
+        const saved = sessionStorage.getItem("ALFARES_ADMIN_KEY");
+        if (saved) enterDashboard(saved);
+      } catch (_e) {}
+    });
+  </script>
+</body>
+</html>
