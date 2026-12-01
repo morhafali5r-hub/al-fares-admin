@@ -592,6 +592,154 @@
       .spec-row { grid-template-columns: 1fr 1fr auto; }
       .admin-topbar { padding: 14px; }
     }
+
+    /* === NEW: OFFERS, CATEGORIES, MULTI-IMAGE GALLERY, COLORS & OPTIONS === */
+    .modal-box { max-width: 780px; }
+    .offer-badge-mini {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 9px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.28), rgba(170,124,17,0.18));
+      border: 1px solid rgba(212,175,55,0.55);
+      color: var(--gold-light); font-size: 0.72rem; font-weight: 700;
+    }
+    .old-price-strike {
+      text-decoration: line-through; color: var(--text-muted); font-size: 0.78rem; margin-right: 4px;
+    }
+    .card-variants-preview {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px;
+    }
+    .card-color-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 1.5px solid rgba(212,175,55,0.55); display: inline-block;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.45);
+    }
+    .card-meta-pill {
+      font-size: 0.7rem; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.22);
+      color: var(--text-champagne);
+    }
+    .editor-section-box {
+      background: rgba(15,2,4,0.38);
+      border: 1px solid rgba(212,175,55,0.22);
+      border-radius: 16px; padding: 14px; margin-bottom: 14px;
+    }
+    .editor-section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .editor-section-title {
+      font-family: var(--font-sub); font-size: 0.92rem; color: var(--gold-light);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .offer-toggle-row {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      padding: 8px 12px; border-radius: 12px;
+      background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.28);
+      margin-bottom: 10px; user-select: none;
+    }
+    .offer-toggle-row input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: var(--gold-primary); cursor: pointer;
+    }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 10px; margin-top: 10px;
+    }
+    .gallery-item {
+      position: relative; border-radius: 12px; overflow: hidden;
+      background: rgba(15,2,4,0.65);
+      border: 1.5px solid rgba(212,175,55,0.22);
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .gallery-item.is-main {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 2px rgba(212,175,55,0.25);
+    }
+    .gallery-thumb-wrap {
+      position: relative; aspect-ratio: 1/1; background: rgba(0,0,0,0.35);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .gallery-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-main-badge {
+      position: absolute; top: 6px; right: 6px;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #1a0408; font-size: 0.68rem; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .gallery-item-foot {
+      padding: 7px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .gallery-label-inp {
+      width: 100%; font-size: 0.74rem; padding: 4px 7px; border-radius: 7px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.2);
+      color: var(--text-ivory);
+    }
+    .gallery-actions {
+      display: flex; gap: 4px; align-items: center; justify-content: space-between;
+    }
+    .gallery-btn-mini {
+      font-size: 0.7rem; padding: 3px 7px; border-radius: 7px; cursor: pointer;
+      border: 1px solid rgba(212,175,55,0.3); background: rgba(212,175,55,0.1);
+      color: var(--gold-light); transition: all 0.2s;
+    }
+    .gallery-btn-mini:hover { background: rgba(212,175,55,0.25); }
+    .gallery-btn-mini.del {
+      border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.14); color: #fca5a5;
+    }
+    .gallery-url-row {
+      display: flex; gap: 8px; margin-top: 8px;
+    }
+    .variant-row {
+      display: grid; grid-template-columns: 42px 1fr 1.2fr 36px 34px;
+      gap: 8px; align-items: center; margin-bottom: 8px;
+      padding: 8px; border-radius: 10px; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(212,175,55,0.14);
+    }
+    .variant-color-inp {
+      width: 38px; height: 34px; padding: 2px; border-radius: 8px;
+      border: 1px solid rgba(212,175,55,0.35); background: transparent; cursor: pointer;
+    }
+    .variant-img-preview {
+      width: 34px; height: 34px; border-radius: 7px; object-fit: cover;
+      border: 1px solid rgba(212,175,55,0.3); background: rgba(0,0,0,0.3);
+    }
+    .option-group-box {
+      padding: 10px; border-radius: 12px; margin-bottom: 10px;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(212,175,55,0.2);
+    }
+    .option-group-head {
+      display: flex; gap: 8px; align-items: center; margin-bottom: 8px;
+    }
+    .option-val-row {
+      display: grid; grid-template-columns: 1fr 1.2fr 90px 34px 34px;
+      gap: 7px; align-items: center; margin-bottom: 6px;
+    }
+    .cat-list-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .cat-card {
+      padding: 16px; border-radius: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .cat-card-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .cat-card-name {
+      font-family: var(--font-sub); font-size: 1.05rem; color: var(--gold-light);
+    }
+    .cat-card-actions {
+      display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+    }
+    .products-filter-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-bottom: 16px; padding: 12px 14px; border-radius: 16px;
+    }
+    @media (max-width: 680px) {
+      .variant-row { grid-template-columns: 38px 1fr 34px; }
+      .option-val-row { grid-template-columns: 1fr 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -655,6 +803,7 @@
 
     <nav class="admin-tabs liquid-glass" id="admin-tabs" role="tablist">
       <button type="button" class="tab-btn active" data-tab="products">المنتجات <span class="tab-count" id="cnt-products">0</span></button>
+      <button type="button" class="tab-btn" data-tab="categories">التصنيفات <span class="tab-count" id="cnt-categories">0</span></button>
       <button type="button" class="tab-btn" data-tab="news">أخبار وتوعية <span class="tab-count" id="cnt-news">0</span></button>
       <button type="button" class="tab-btn" data-tab="reviews">آراء العملاء <span class="tab-count" id="cnt-reviews">0</span></button>
       <button type="button" class="tab-btn" data-tab="shipping">فروع الشحن <span class="tab-count" id="cnt-shipping">0</span></button>
@@ -671,7 +820,35 @@
           <button id="btn-save-products" type="button" class="btn btn-glass">حفظ المنتجات</button>
         </div>
       </div>
+      <div class="products-filter-bar liquid-glass">
+        <div id="admin-product-filters" class="pill-row" style="margin-bottom:0;flex:1;"></div>
+        <input id="admin-product-search" type="search" class="inp" style="max-width:240px;padding:7px 12px;" placeholder="بحث باسم الساعة أو الرمز...">
+      </div>
       <div id="products-list" class="cards-grid"></div>
+    </section>
+
+    <!-- 1B. CATEGORIES TAB -->
+    <section id="tab-categories" class="tab-panel">
+      <div class="panel-header">
+        <h2 class="panel-title gold-text">إدارة تصنيفـــات الســـاعات</h2>
+        <div class="panel-actions">
+          <button id="btn-add-category" type="button" class="btn btn-gold">+ إضافة تصنيف جديد</button>
+          <button id="btn-save-categories" type="button" class="btn btn-glass">حفظ التصنيفات</button>
+        </div>
+      </div>
+      <div class="settings-section liquid-glass" style="margin-bottom:16px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <div style="font-family:var(--font-sub);color:var(--gold-light);margin-bottom:4px;">التحكم الكامل بالتصنيفات الظاهرة في المتجر</div>
+            <div style="font-size:0.83rem;color:var(--text-muted);">أضف، عدّل، رتّب أو احذف التصنيفات بحرية — تنعكس مباشرة في أزرار الفلترة بالصفحة الرئيسية وقائمة تصنيف المنتجات.</div>
+          </div>
+          <label class="offer-toggle-row" style="margin-bottom:0;">
+            <input type="checkbox" id="cat-show-offers-pill" checked>
+            <span style="font-size:0.85rem;color:var(--gold-light);">إظهار زر فلتر «✦ ساعات العروض» بالمتجر</span>
+          </label>
+        </div>
+      </div>
+      <div id="categories-list" class="cat-list-grid"></div>
     </section>
 
     <!-- 2. NEWS TAB -->
@@ -746,11 +923,19 @@
         <div class="grid-2">
           <div class="field">
             <label>الاسم العربي الرئيسي</label>
-            <input id="set-brand-ar" class="inp" type="text">
+            <input id="set-brand-ar" class="inp" type="text" placeholder="شركة الفارس">
+          </div>
+          <div class="field">
+            <label>الاسم العربي المزخرف (مع كشيدة للعناوين)</label>
+            <input id="set-brand-ar-stylized" class="inp" type="text" placeholder="شركـــة الفـــارس">
           </div>
           <div class="field">
             <label>الاسم الإنجليزي</label>
             <input id="set-brand-en" class="inp" type="text" dir="ltr">
+          </div>
+          <div class="field">
+            <label>رقم واتساب للطلبات (مع الرمز الدولي بدون +)</label>
+            <input id="set-whatsapp" class="inp font-num" type="text" dir="ltr" placeholder="963984869135">
           </div>
           <div class="field">
             <label>حساب إنستغرام</label>
@@ -775,9 +960,9 @@
 
           <div class="field">
             <label>اسم المقطوعة الموسيقية</label>
-            <input id="set-track-title" class="inp" type="text" placeholder="Gallery Jazz">
+            <input id="set-track-title" class="inp" type="text" placeholder="Night Window">
             <label style="margin-top:10px;">رابط ملف صوتي MP3 مخصص (اختياري)</label>
-            <input id="set-audio-url" class="inp" type="url" dir="ltr" placeholder="اتركه فارغاً لتشغيل Gallery Jazz المدمجة">
+            <input id="set-audio-url" class="inp" type="url" dir="ltr" placeholder="اتركه فارغاً لتشغيل Night Window المدمجة">
             <div class="upload-zone" style="margin-top:10px;padding:12px;">
               <span id="audio-upload-lbl" style="font-size:0.84rem;color:var(--gold-light);">أو ارفع ملف MP3 إلى Google Drive</span>
               <input id="audio-upload-inp" type="file" accept="audio/*">
@@ -812,6 +997,10 @@
             <label>نص بطاقة «لماذا نحن !»</label>
             <textarea id="set-trust-why" class="inp"></textarea>
           </div>
+        </div>
+        <div class="field" style="margin-top:8px;">
+          <label>عبارة التذييل أسفل الموقع (Footer Tagline)</label>
+          <input id="set-footer-tagline" class="inp" type="text" placeholder="فخامة الوقت... بأفضل قيمة مقابل السعر — شحن موثوق لجميع المحافظات السورية.">
         </div>
       </div>
 
@@ -887,18 +1076,27 @@
 
     const SEED_DATA = {
       settings: {
-        brandNameAr: "شركـــة الفـــارس",
+        brandNameAr: "شركة الفارس",
+        brandNameArStylized: "شركـــة الفـــارس",
         brandNameEn: "AL FARES",
         instagramHandle: "@al.fares_company",
         instagramUrl: "https://instagram.com/al.fares_company",
+        whatsappNumber: "963984869135",
+        logoUrl: "",
         brandLogoUrl: "",
-        trackTitle: "Gallery Jazz",
+        trackTitle: "Night Window",
         audioUrl: "",
+        heroPillText: "ساعات مختارة بعناية — سوريا",
         heroPill: "ساعات مختارة بعناية — سوريا",
         heroTagline: "فخامـــة الوقـــت... بأفضل قيمـــة مقابل السعـــر",
         heroDesc: "تشكيلة منتقاة تجمع بين نقاء التصميم ودقة التفاصيل، مع تغليف هدايا راقٍ وشحن موثوق يصل إلى جميع المحافظات السورية.",
+        trustPrepText: "يخضع كل طلب لفحص دقيق للماكينة، الزجاج، والسوار قبل التغليف، ثم يُجهز داخل علبة فاخرة مبطنة ومؤمّنة بالكامل لتصل ساعتك بحالة العرض المثالية سواء للاستخدام الشخصي أو كهدية راقية.",
         trustPrep: "يخضع كل طلب لفحص دقيق للماكينة، الزجاج، والسوار قبل التغليف، ثم يُجهز داخل علبة فاخرة مبطنة ومؤمّنة بالكامل لتصل ساعتك بحالة العرض المثالية سواء للاستخدام الشخصي أو كهدية راقية.",
+        trustWhyText: "نلتزم بالشفافية الكاملة في عرض المواصفات والصور الواقعية، ونحرص على تقديم أعلى مستوى خامة مقابل السعر مع متابعة مباشرة منذ لحظة الطلب وحتى استلامك من أقرب فرع شحن.",
         trustWhy: "نلتزم بالشفافية الكاملة في عرض المواصفات والصور الواقعية، ونحرص على تقديم أعلى مستوى خامة مقابل السعر مع متابعة مباشرة منذ لحظة الطلب وحتى استلامك من أقرب فرع شحن.",
+        footerTagline: "فخامة الوقت... بأفضل قيمة مقابل السعر — شحن موثوق لجميع المحافظات السورية.",
+        categories: ["كلاسيك", "فاخر", "رياضي"],
+        showOffersFilter: true,
         trivia: [
           "أول ساعة معصم في التاريخ صُنعت عام 1810 خصيصاً لملكة نابولي، لتبدأ بعدها رحلة الأناقة المحمولة على المعصم.",
           "تضم الساعة الميكانيكية الفاخرة أكثر من 130 قطعة معدنية دقيقة تتناغم معاً بأجزاء من المليمتر دون الحاجة لبطارية.",
@@ -915,9 +1113,15 @@
           name: "رويال كرونوجراف",
           nameEn: "ROYAL CHRONOGRAPH",
           category: "فاخر",
-          price: "$185",
+          price: "$149",
+          oldPrice: "$185",
+          isOffer: true,
+          offerBadge: "خصم 19%",
           image: "",
-          description: "تحفة كرونوجراف بميناء عنابي عميق متدرج وعقارب ذهبية مصقولة.",
+          images: [],
+          colors: [],
+          options: [],
+          description: "تحفة كرونوجراف بميناء عنابي عميق متدرج وعقارب ذهبية مصقولة، تمنح معصمك حضوراً ملكياً متوازناً في المناسبات والاجتماعات الرفيعة.",
           specs: { "المقاس": "41 ملم", "الماكينة": "كرونوجراف ياباني عالي الدقة", "الزجاج": "ياقوتي مقاوم للخدش (Sapphire)", "السوار": "جلد طبيعي فاخر بلون الماهوغني", "مقاومة الماء": "5 ATM (50 متر)" }
         },
         {
@@ -927,9 +1131,15 @@
           nameEn: "IMPERIAL SKELETON",
           category: "فاخر",
           price: "$220",
+          oldPrice: "",
+          isOffer: false,
+          offerBadge: "",
           image: "",
-          description: "ساعة أوتوماتيك هيكلية تكشف عن تروس الحركة الذهبية بدقة متناهية.",
-          specs: { "المقاس": "42 ملم", "الماكينة": "أوتوماتيك ميكانيكي مفتوح", "الزجاج": "كريستال مقاوم للخدش أمامي وخلفي", "السوار": "ستانلس ستيل 316L ذهبي وفضي", "مقاومة الماء": "5 ATM (50 متر)" }
+          images: [],
+          colors: [],
+          options: [],
+          description: "ساعة أوتوماتيك هيكلية تكشف عن تروس الحركة الذهبية بدقة متناهية، مع سوار ستانلس ستيل مطلي بلونين يجمع الفخامة والقوة.",
+          specs: { "المقاس": "42 ملم", "الماكينة": "أوتوماتيك ميكانيكي مفتوح (Skeleton)", "الزجاج": "كريستال مقاوم للخدش أمامي وخلفي", "السوار": "ستانلس ستيل 316L ذهبي وفضي", "مقاومة الماء": "5 ATM (50 متر)" }
         },
         {
           id: "af-heritage-classic",
@@ -938,9 +1148,66 @@
           nameEn: "HERITAGE CLASSIC",
           category: "كلاسيك",
           price: "$135",
+          oldPrice: "",
+          isOffer: false,
+          offerBadge: "",
           image: "",
-          description: "تصميم كلاسيكي فائق النحافة بميناء شامبانيا دافئ ومؤشرات ذهبية رشيقة.",
-          specs: { "المقاس": "39 ملم", "الماكينة": "كوارتز سويسري فائق النحافة", "الزجاج": "مقوى بطبقة مضادة للانعكاس", "السوار": "جلد بنقشة تمساح بلون إسبريسو", "مقاومة الماء": "3 ATM" }
+          images: [],
+          colors: [],
+          options: [],
+          description: "تصميم كلاسيكي فائق النحافة بميناء شامبانيا دافئ ومؤشرات ذهبية رشيقة، الخيار الأمثل للبدلات الرسمية والأناقة الهادئة.",
+          specs: { "المقاس": "39 ملم (سماكة 7.2 ملم)", "الماكينة": "كوارتز سويسري فائق النحافة", "الزجاج": "مقوى بطبقة مضادة للانعكاس", "السوار": "جلد بنقشة تمساح بلون إسبريسو", "مقاومة الماء": "3 ATM (مقاومة لرذاذ الماء)" }
+        },
+        {
+          id: "af-monaco-slim",
+          ref: "AF-415",
+          name: "موناكو سليم",
+          nameEn: "MONACO SLIM",
+          category: "كلاسيك",
+          price: "$145",
+          oldPrice: "",
+          isOffer: false,
+          offerBadge: "",
+          image: "",
+          images: [],
+          colors: [],
+          options: [],
+          description: "بساطة فاخرة بميناء أسود مطفي وتفاصيل ذهبية ناعمة مع سوار ميلانيز شبكي قابل للتعديل بسهولة لراحة تدوم طوال اليوم.",
+          specs: { "المقاس": "40 ملم", "الماكينة": "كوارتز ياباني صامت", "الزجاج": "معدني مقوى عالي الصفاء", "السوار": "شبكي ميلانيز ذهبي مقاوم للصدأ", "مقاومة الماء": "3 ATM (30 متر)" }
+        },
+        {
+          id: "af-apex-diver",
+          ref: "AF-704",
+          name: "أپيكس دايفر",
+          nameEn: "APEX DIVER",
+          category: "رياضي",
+          price: "$195",
+          oldPrice: "",
+          isOffer: false,
+          offerBadge: "",
+          image: "",
+          images: [],
+          colors: [],
+          options: [],
+          description: "ساعة غوص رياضية فاخرة بإطار سيراميك عنابي دوار ومؤشرات مضيئة في الظلام، مصممة لتحمل الإيقاع اليومي بأناقة لافتة.",
+          specs: { "المقاس": "42 ملم", "الماكينة": "أوتوماتيك مع تعبئة يدوية", "الإطار": "سيراميك عنابي دوار باتجاه واحد", "السوار": "ستانلس ستيل 316L مع قفل أمان", "مقاومة الماء": "10 ATM (100 متر)" }
+        },
+        {
+          id: "af-titan-chrono",
+          ref: "AF-712",
+          name: "تيتان كرونو سبورت",
+          nameEn: "TITAN CHRONO SPORT",
+          category: "رياضي",
+          price: "$139",
+          oldPrice: "$175",
+          isOffer: true,
+          offerBadge: "خصم 21%",
+          image: "",
+          images: [],
+          colors: [],
+          options: [],
+          description: "حضور رياضي جريء بهيكل أسود مطفي وإطار تاكيميتر ذهبي لامع مع سوار سيليكون فلكانيزد مريح للارتداء اليومي والرحلات.",
+          specs: { "المقاس": "43 ملم", "الماكينة": "كرونوجراف رياضي مع قياس سرعة", "الزجاج": "كريستال مقاوم للصدمات والخدش", "السوار": "مطاط رياضي فاخر مضاد للتعرق", "مقاومة الماء": "10 ATM (100 متر)" }
         }
       ],
       news: [
@@ -1101,6 +1368,8 @@
       selectedCarrierIdx: 0,
       selectedGov: "",
       branchSearch: "",
+      productFilterCat: "الكل",
+      productSearch: "",
       activeModalSave: null,
       confirmAction: null
     };
@@ -1404,8 +1673,67 @@
     /* =========================================================================
        7. RENDERERS FOR ALL 6 TABS
        ========================================================================= */
+    function getCategories() {
+      const s = state.data.settings || {};
+      const raw = Array.isArray(s.categories) && s.categories.length
+        ? s.categories
+        : ["كلاسيك", "فاخر", "رياضي"];
+      const seen = new Set();
+      const out = [];
+      raw.forEach((c) => {
+        const name = typeof c === "string" ? c.trim() : String((c && (c.name || c.label)) || "").trim();
+        if (name && name !== "الكل" && name !== "ساعات العروض" && !seen.has(name)) {
+          seen.add(name);
+          out.push(name);
+        }
+      });
+      return out.length ? out : ["كلاسيك", "فاخر", "رياضي"];
+    }
+
+    function setCategories(list) {
+      if (!state.data.settings) state.data.settings = {};
+      state.data.settings.categories = list;
+    }
+
+    function normalizeProductImages(p) {
+      const list = [];
+      if (Array.isArray(p.images)) {
+        p.images.forEach((img, i) => {
+          const url = typeof img === "string" ? img.trim() : String((img && img.url) || "").trim();
+          if (!url) return;
+          list.push({
+            id: (img && img.id) || `img-${i}-${Date.now()}`,
+            url,
+            label: (img && img.label) ? String(img.label) : "",
+            isMain: Boolean(img && img.isMain)
+          });
+        });
+      }
+      const legacyUrl = String(p.image || p.imageUrl || "").trim();
+      if (legacyUrl && !list.some((x) => x.url === legacyUrl)) {
+        list.unshift({ id: `img-main-${Date.now()}`, url: legacyUrl, label: "الصورة الرئيسية", isMain: true });
+      }
+      if (list.length && !list.some((x) => x.isMain)) {
+        list[0].isMain = true;
+      }
+      return list;
+    }
+
+    function getProductMainImage(p) {
+      const imgs = normalizeProductImages(p);
+      const main = imgs.find((x) => x.isMain) || imgs[0];
+      return (main && main.url) || p.image || "";
+    }
+
+    function isOfferProduct(p) {
+      if (!p) return false;
+      return Boolean(p.isOffer === true || p.isOffer === 1 || String(p.isOffer).toLowerCase() === "true" || (p.oldPrice && String(p.oldPrice).trim() !== ""));
+    }
+
     function updateCounts() {
       document.getElementById("cnt-products").textContent = (state.data.products || []).length;
+      const cntCat = document.getElementById("cnt-categories");
+      if (cntCat) cntCat.textContent = getCategories().length;
       document.getElementById("cnt-news").textContent = (state.data.news || []).length;
       document.getElementById("cnt-reviews").textContent = (state.data.reviews || []).length;
       const carriers = (state.data.shipping && state.data.shipping.carriers) || [];
@@ -1414,46 +1742,182 @@
       document.getElementById("cnt-media").textContent = state.media.length;
     }
 
-    function renderProducts() {
-      const wrap = document.getElementById("products-list");
-      const list = state.data.products || [];
-      if (!list.length) {
-        wrap.innerHTML = `<div class="settings-section liquid-glass" style="grid-column:1/-1;text-align:center;">لا توجد ساعات بعد — اضغط «+ إضافة ساعة جديدة»</div>`;
+    function renderCategories() {
+      const wrap = document.getElementById("categories-list");
+      if (!wrap) return;
+      const cats = getCategories();
+      const showOffersEl = document.getElementById("cat-show-offers-pill");
+      if (showOffersEl) {
+        showOffersEl.checked = state.data.settings && state.data.settings.showOffersFilter !== false;
+      }
+      const products = state.data.products || [];
+      if (!cats.length) {
+        wrap.innerHTML = `<div class="settings-section liquid-glass" style="grid-column:1/-1;text-align:center;">لا توجد تصنيفات بعد — اضغط «+ إضافة تصنيف جديد»</div>`;
         return;
       }
-      wrap.innerHTML = list.map((p, idx) => `
-        <article class="item-card liquid-glass">
-          <div class="item-card-img">
-            ${p.image
-              ? `<img src="${esc(p.image)}" alt="${esc(p.name)}">`
-              : `<span style="font-size:0.82rem;color:var(--text-muted);">بدون صورة — اضغط تعديل لرفع صورة</span>`}
-          </div>
-          <div class="item-card-body">
-            <div class="item-card-meta">
-              <span>${esc(p.category)}</span>
-              <span class="font-num">${esc(p.ref)} • ${esc(p.price)}</span>
+      wrap.innerHTML = cats.map((cat, idx) => {
+        const count = products.filter((p) => p.category === cat).length;
+        return `
+          <article class="cat-card liquid-glass">
+            <div class="cat-card-top">
+              <div class="cat-card-name">${esc(cat)}</div>
+              <span class="card-meta-pill font-num">${count} منتج</span>
             </div>
-            <h3 class="item-card-title">${esc(p.name)}</h3>
-            <p class="item-card-desc">${esc(p.description || "")}</p>
-            <div class="item-card-footer">
-              <button type="button" class="btn btn-glass btn-sm" data-edit-product="${idx}">تعديل</button>
-              <button type="button" class="btn btn-danger btn-sm" data-del-product="${idx}">حذف</button>
+            <div class="cat-card-actions">
+              <button type="button" class="btn btn-glass btn-sm" data-cat-up="${idx}" ${idx === 0 ? "disabled" : ""} title="نقل للأعلى">↑</button>
+              <button type="button" class="btn btn-glass btn-sm" data-cat-down="${idx}" ${idx === cats.length - 1 ? "disabled" : ""} title="نقل للأسفل">↓</button>
+              <button type="button" class="btn btn-glass btn-sm" data-cat-edit="${idx}">تعديل</button>
+              <button type="button" class="btn btn-danger btn-sm" data-cat-del="${idx}">حذف</button>
             </div>
-          </div>
-        </article>
-      `).join("");
+          </article>
+        `;
+      }).join("");
+      bindGlassHover();
+    }
+
+    function openCategoryEditor(idx = -1) {
+      const cats = getCategories();
+      const isNew = idx < 0;
+      const oldName = isNew ? "" : cats[idx];
+      const body = `
+        <div class="field">
+          <label>اسم التصنيف</label>
+          <input id="ecat-name" class="inp" value="${esc(oldName)}" placeholder="مثال: ساعات نسائية، كلاسيك، إصدار محدود...">
+        </div>
+        ${!isNew ? `<p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">ملاحظة: عند تعديل الاسم سيتم تحديث تصنيف جميع المنتجات المرتبطة به تلقائياً.</p>` : ""}
+      `;
+      openEditorModal(isNew ? "إضافة تصنيف جديد" : `تعديل التصنيف: ${oldName}`, body, () => {
+        const name = document.getElementById("ecat-name").value.trim();
+        if (!name || name === "الكل" || name === "ساعات العروض") {
+          showToast("أدخل اسم تصنيف صالح ومختلف", "error");
+          return;
+        }
+        const next = [...cats];
+        if (next.some((c, i) => c === name && i !== idx)) {
+          showToast("هذا التصنيف موجود مسبقاً", "error");
+          return;
+        }
+        if (isNew) {
+          next.push(name);
+        } else {
+          next[idx] = name;
+          (state.data.products || []).forEach((p) => {
+            if (p.category === oldName) p.category = name;
+          });
+        }
+        setCategories(next);
+        renderCategories();
+        renderProducts();
+        updateCounts();
+        closeEditorModal();
+        showToast("تم تحديث التصنيفات محلياً — اضغط «حفظ التصنيفات» أو «حفظ جميع التعديلات»", "info");
+      });
+    }
+
+    function renderProducts() {
+      const wrap = document.getElementById("products-list");
+      const filterBar = document.getElementById("admin-product-filters");
+      const list = state.data.products || [];
+      const cats = getCategories();
+
+      if (filterBar) {
+        const pills = ["الكل", ...cats, "ساعات العروض"];
+        if (!pills.includes(state.productFilterCat)) state.productFilterCat = "الكل";
+        filterBar.innerHTML = pills.map((c) => `
+          <button type="button" class="pill-item ${state.productFilterCat === c ? "active" : ""}" data-pfilter="${esc(c)}">${c === "ساعات العروض" ? "✦ ساعات العروض" : esc(c)}</button>
+        `).join("");
+      }
+
+      const q = (state.productSearch || "").trim().toLowerCase();
+      const filtered = list
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => {
+          if (state.productFilterCat === "ساعات العروض") {
+            if (!isOfferProduct(p)) return false;
+          } else if (state.productFilterCat !== "الكل" && p.category !== state.productFilterCat) {
+            return false;
+          }
+          if (q) {
+            const hay = `${p.name || ""} ${p.nameEn || ""} ${p.ref || ""} ${p.category || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="settings-section liquid-glass" style="grid-column:1/-1;text-align:center;">لا توجد ساعات مطابقة — اضغط «+ إضافة ساعة جديدة»</div>`;
+        return;
+      }
+
+      wrap.innerHTML = filtered.map(({ p, idx }) => {
+        const mainImg = getProductMainImage(p);
+        const imgs = normalizeProductImages(p);
+        const colors = Array.isArray(p.colors) ? p.colors : [];
+        const options = Array.isArray(p.options) ? p.options : [];
+        const isOff = isOfferProduct(p);
+        return `
+          <article class="item-card liquid-glass">
+            <div class="item-card-img">
+              ${mainImg
+                ? `<img src="${esc(mainImg)}" alt="${esc(p.name)}">`
+                : `<span style="font-size:0.82rem;color:var(--text-muted);">بدون صورة — اضغط تعديل لرفع صورة</span>`}
+            </div>
+            <div class="item-card-body">
+              <div class="item-card-meta">
+                <span>${esc(p.category)}${isOff ? ` <span class="offer-badge-mini">✦ ${esc(p.offerBadge || "عرض")}</span>` : ""}</span>
+                <span class="font-num">${esc(p.ref)} • ${esc(p.price)}${p.oldPrice ? `<span class="old-price-strike">${esc(p.oldPrice)}</span>` : ""}</span>
+              </div>
+              <h3 class="item-card-title">${esc(p.name)}</h3>
+              <p class="item-card-desc">${esc(p.description || "")}</p>
+              <div class="card-variants-preview">
+                <span class="card-meta-pill font-num">${imgs.length} صورة</span>
+                ${colors.length ? colors.map((c) => `<span class="card-color-dot" style="background:${esc(c.hex || "#222")};" title="${esc(c.name || "")}"></span>`).join("") : ""}
+                ${options.length ? `<span class="card-meta-pill font-num">${options.length} خيار</span>` : ""}
+              </div>
+              <div class="item-card-footer">
+                <button type="button" class="btn btn-glass btn-sm" data-edit-product="${idx}">تعديل</button>
+                <button type="button" class="btn btn-danger btn-sm" data-del-product="${idx}">حذف</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
       bindGlassHover();
     }
 
     function openProductEditor(idx = -1) {
       const isNew = idx < 0;
+      const cats = getCategories();
       const item = isNew
-        ? { id: `af-${Date.now()}`, ref: "AF-100", name: "", nameEn: "", category: "فاخر", price: "$150", image: "", description: "", specs: { "المقاس": "41 ملم", "الماكينة": "أوتوماتيك", "الزجاج": "ياقوتي مقاوم للخدش", "السوار": "ستانلس ستيل", "مقاومة الماء": "5 ATM" } }
+        ? {
+            id: `af-${Date.now()}`,
+            ref: "AF-100",
+            name: "",
+            nameEn: "",
+            category: cats[0] || "فاخر",
+            price: "$150",
+            oldPrice: "",
+            isOffer: false,
+            offerBadge: "",
+            image: "",
+            images: [],
+            colors: [],
+            options: [],
+            description: "",
+            specs: { "المقاس": "41 ملم", "الماكينة": "أوتوماتيك", "الزجاج": "ياقوتي مقاوم للخدش", "السوار": "ستانلس ستيل", "مقاومة الماء": "5 ATM" }
+          }
         : structuredClone(state.data.products[idx]);
 
+      // Local working copies inside modal
+      let workImages = normalizeProductImages(item);
+      let workColors = Array.isArray(item.colors) ? structuredClone(item.colors) : [];
+      let workOptions = Array.isArray(item.options) ? structuredClone(item.options) : [];
+
+      const catOptions = [...cats];
+      if (item.category && !catOptions.includes(item.category)) catOptions.push(item.category);
       const specsEntries = Object.entries(item.specs || {});
       const mediaStrip = state.media.length
-        ? `<div style="margin-top:8px;"><div style="font-size:0.75rem;color:var(--text-muted);">أو اختر من مكتبة Drive:</div><div class="media-picker-strip">${state.media.slice(0, 12).map((m) => `<img class="media-thumb" src="${esc(m.url)}" data-pick-img="${esc(m.url)}" title="${esc(m.name)}">`).join("")}</div></div>`
+        ? `<div style="margin-top:8px;"><div style="font-size:0.75rem;color:var(--text-muted);">إضافة سريعة من مكتبة Google Drive (انقر على أي صورة لإضافتها للمعرض):</div><div class="media-picker-strip">${state.media.slice(0, 18).map((m) => `<img class="media-thumb" src="${esc(m.url)}" data-add-media-img="${esc(m.url)}" data-add-media-name="${esc(m.name)}" title="إضافة: ${esc(m.name)}">`).join("")}</div></div>`
         : "";
 
       const body = `
@@ -1465,24 +1929,64 @@
           <div class="field">
             <label>التصنيف</label>
             <select id="ep-cat" class="inp">
-              <option value="فاخر" ${item.category === "فاخر" ? "selected" : ""}>فاخر</option>
-              <option value="كلاسيك" ${item.category === "كلاسيك" ? "selected" : ""}>كلاسيك</option>
-              <option value="رياضي" ${item.category === "رياضي" ? "selected" : ""}>رياضي</option>
+              ${catOptions.map((c) => `<option value="${esc(c)}" ${item.category === c ? "selected" : ""}>${esc(c)}</option>`).join("")}
             </select>
           </div>
-          <div class="field"><label>السعر</label><input id="ep-price" class="inp font-num" dir="ltr" value="${esc(item.price)}"></div>
+          <div class="field"><label>السعر الحالي</label><input id="ep-price" class="inp font-num" dir="ltr" value="${esc(item.price)}"></div>
           <div class="field"><label>الرمز (Ref)</label><input id="ep-ref" class="inp font-num" dir="ltr" value="${esc(item.ref)}"></div>
         </div>
-        <div class="field">
-          <label>صورة الساعة (رابط مباشر أو رفع فوري إلى Google Drive)</label>
-          <input id="ep-img" class="inp" dir="ltr" value="${esc(item.image)}" placeholder="https://...">
-          <div class="upload-zone" style="margin-top:8px;padding:12px;">
-            <span id="ep-up-lbl" style="font-size:0.82rem;color:var(--gold-light);">اضغط هنا لرفع صورة الساعة إلى Google Drive وتحويلها لرابط</span>
-            <input id="ep-up-inp" type="file" accept="image/*">
+
+        <!-- OFFERS SECTION -->
+        <div class="editor-section-box">
+          <label class="offer-toggle-row">
+            <input type="checkbox" id="ep-is-offer" ${isOfferProduct(item) ? "checked" : ""}>
+            <span style="font-size:0.88rem;color:var(--gold-light);font-family:var(--font-sub);">✦ تفعيل ضمن قسم «ساعات العروض»</span>
+          </label>
+          <div class="grid-2" id="ep-offer-fields" style="${isOfferProduct(item) ? "" : "opacity:0.55;"}">
+            <div class="field" style="margin-bottom:0;"><label>السعر القديم قبل الخصم (اختياري)</label><input id="ep-old-price" class="inp font-num" dir="ltr" value="${esc(item.oldPrice || "")}" placeholder="$185"></div>
+            <div class="field" style="margin-bottom:0;"><label>نص شارة العرض (اختياري — تُحسب النسبة تلقائياً)</label><input id="ep-offer-badge" class="inp" value="${esc(item.offerBadge || "")}" placeholder="مثال: خصم 20% أو عرض محدود"></div>
+          </div>
+        </div>
+
+        <!-- MULTI-IMAGE GALLERY SECTION -->
+        <div class="editor-section-box">
+          <div class="editor-section-head">
+            <span class="editor-section-title">معرض صور الساعة (متعدد الصور + اختيار الصورة الرئيسية)</span>
+            <span id="ep-img-count" class="card-meta-pill font-num">0 صور</span>
+          </div>
+          <div class="upload-zone" style="padding:12px;">
+            <span id="ep-up-lbl" style="font-size:0.82rem;color:var(--gold-light);">اضغط هنا لرفع صورة أو عدة صور دفعة واحدة إلى Google Drive</span>
+            <input id="ep-up-inp" type="file" accept="image/*" multiple>
             <div id="ep-up-prog" class="upload-progress-track"><div class="upload-progress-fill"></div></div>
           </div>
+          <div class="gallery-url-row">
+            <input id="ep-url-add-inp" class="inp" dir="ltr" placeholder="أو الصق رابط صورة مباشر (https://...) واضغط إضافة">
+            <button type="button" id="ep-url-add-btn" class="btn btn-glass btn-sm" style="white-space:nowrap;">+ إضافة رابط</button>
+          </div>
           ${mediaStrip}
+          <div id="ep-gallery-grid" class="gallery-grid"></div>
         </div>
+
+        <!-- COLORS LINKED TO IMAGES -->
+        <div class="editor-section-box">
+          <div class="editor-section-head">
+            <span class="editor-section-title">ألوان الساعة (ربط كل لون بصورته الخاصة)</span>
+            <button type="button" id="ep-add-color" class="btn btn-gold btn-sm">+ إضافة لون</button>
+          </div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">أضف الألوان المتوفرة (مثل: أسود، بني، ذهبي) واختر الصورة التي ستظهر تلقائياً عند نقر العميل على هذا اللون في الصفحة الرئيسية.</div>
+          <div id="ep-colors-wrap"></div>
+        </div>
+
+        <!-- CUSTOM OPTIONS LINKED TO IMAGES -->
+        <div class="editor-section-box">
+          <div class="editor-section-head">
+            <span class="editor-section-title">خيارات إضافية (مثل: السوار، لون الميناء، المقاس)</span>
+            <button type="button" id="ep-add-opt-group" class="btn btn-glass btn-sm">+ إضافة مجموعة خيارات</button>
+          </div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">يمكنك ربط أي خيار بصورة معينة من معرض الساعة أعلاه (وسعر خاص اختياري).</div>
+          <div id="ep-options-wrap"></div>
+        </div>
+
         <div class="field"><label>الوصف</label><textarea id="ep-desc" class="inp">${esc(item.description)}</textarea></div>
         <div class="field">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -1501,13 +2005,152 @@
         </div>
       `;
 
+      function buildImageSelectOptions(selectedUrl) {
+        let opts = `<option value="">— بدون تغيير الصورة —</option>`;
+        workImages.forEach((im, i) => {
+          const lbl = im.label ? `${i + 1}. ${im.label}` : `صورة ${i + 1}${im.isMain ? " (الرئيسية)" : ""}`;
+          opts += `<option value="${esc(im.url)}" ${im.url === selectedUrl ? "selected" : ""}>${esc(lbl)}</option>`;
+        });
+        if (selectedUrl && !workImages.some((im) => im.url === selectedUrl)) {
+          opts += `<option value="${esc(selectedUrl)}" selected>رابط مخصص خارجي</option>`;
+        }
+        return opts;
+      }
+
+      function renderGalleryUI() {
+        const grid = document.getElementById("ep-gallery-grid");
+        const cntEl = document.getElementById("ep-img-count");
+        if (cntEl) cntEl.textContent = `${workImages.length} صورة`;
+        if (!grid) return;
+        if (!workImages.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;font-size:0.8rem;color:var(--text-muted);padding:12px;">لا توجد صور مضافة بعد — ارفع صوراً أو اختر من المكتبة أعلاه.</div>`;
+        } else {
+          grid.innerHTML = workImages.map((im, i) => `
+            <div class="gallery-item ${im.isMain ? "is-main" : ""}" data-gidx="${i}">
+              <div class="gallery-thumb-wrap">
+                <img src="${esc(im.url)}" alt="صورة ${i + 1}">
+                ${im.isMain ? `<span class="gallery-main-badge">★ الرئيسية</span>` : ""}
+              </div>
+              <div class="gallery-item-foot">
+                <input class="gallery-label-inp" data-glabel="${i}" value="${esc(im.label || "")}" placeholder="تسمية (مثال: أسود)">
+                <div class="gallery-actions">
+                  ${im.isMain
+                    ? `<span style="font-size:0.68rem;color:var(--gold-primary);">الصورة الرئيسية</span>`
+                    : `<button type="button" class="gallery-btn-mini" data-gmain="${i}">تعيين رئيسية</button>`}
+                  <button type="button" class="gallery-btn-mini del" data-gdel="${i}" title="حذف">&times;</button>
+                </div>
+              </div>
+            </div>
+          `).join("");
+        }
+        renderColorsUI();
+        renderOptionsUI();
+      }
+
+      function renderColorsUI() {
+        const wrap = document.getElementById("ep-colors-wrap");
+        if (!wrap) return;
+        if (!workColors.length) {
+          wrap.innerHTML = `<div style="font-size:0.8rem;color:var(--text-muted);text-align:center;padding:8px;">لم تتم إضافة ألوان بعد — اضغط «+ إضافة لون» للبدء.</div>`;
+          return;
+        }
+        wrap.innerHTML = workColors.map((c, i) => `
+          <div class="variant-row" data-cidx="${i}">
+            <input type="color" class="variant-color-inp ep-c-hex" value="${esc(c.hex || "#1a1a1a")}" title="اختر درجة اللون">
+            <input class="inp ep-c-name" placeholder="اسم اللون (مثال: أسود، بني)" value="${esc(c.name || "")}">
+            <select class="inp ep-c-img">${buildImageSelectOptions(c.imageUrl || "")}</select>
+            ${c.imageUrl ? `<img class="variant-img-preview" src="${esc(c.imageUrl)}" alt="">` : `<div class="variant-img-preview"></div>`}
+            <button type="button" class="btn btn-danger btn-sm ep-c-del">&times;</button>
+          </div>
+        `).join("");
+      }
+
+      function renderOptionsUI() {
+        const wrap = document.getElementById("ep-options-wrap");
+        if (!wrap) return;
+        if (!workOptions.length) {
+          wrap.innerHTML = `<div style="font-size:0.8rem;color:var(--text-muted);text-align:center;padding:8px;">لا توجد خيارات إضافية — اضغط «+ إضافة مجموعة خيارات» لإضافة خيارات مثل نوع السوار أو المقاس.</div>`;
+          return;
+        }
+        wrap.innerHTML = workOptions.map((grp, gi) => `
+          <div class="option-group-box" data-goidx="${gi}">
+            <div class="option-group-head">
+              <input class="inp ep-og-name" placeholder="اسم المجموعة (مثال: نوع السوار، المقاس، لون الميناء)" value="${esc(grp.name || "")}">
+              <button type="button" class="btn btn-glass btn-sm ep-ov-add" data-goidx="${gi}" style="white-space:nowrap;">+ خيار</button>
+              <button type="button" class="btn btn-danger btn-sm ep-og-del" data-goidx="${gi}">&times;</button>
+            </div>
+            <div class="ep-ov-list">
+              ${(grp.values || []).map((val, vi) => `
+                <div class="option-val-row" data-goidx="${gi}" data-vidx="${vi}">
+                  <input class="inp ep-ov-label" placeholder="اسم الخيار (مثال: جلد بني)" value="${esc(val.label || "")}">
+                  <select class="inp ep-ov-img">${buildImageSelectOptions(val.imageUrl || "")}</select>
+                  <input class="inp font-num ep-ov-price" dir="ltr" placeholder="سعر (اختياري)" value="${esc(val.price || "")}">
+                  ${val.imageUrl ? `<img class="variant-img-preview" src="${esc(val.imageUrl)}" alt="">` : `<div class="variant-img-preview"></div>`}
+                  <button type="button" class="btn btn-danger btn-sm ep-ov-del">&times;</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function syncWorkFromDOM() {
+        document.querySelectorAll("#ep-gallery-grid [data-glabel]").forEach((inp) => {
+          const i = Number(inp.dataset.glabel);
+          if (workImages[i]) workImages[i].label = inp.value.trim();
+        });
+        document.querySelectorAll("#ep-colors-wrap .variant-row").forEach((row) => {
+          const i = Number(row.dataset.cidx);
+          if (workColors[i]) {
+            workColors[i].hex = row.querySelector(".ep-c-hex").value;
+            workColors[i].name = row.querySelector(".ep-c-name").value.trim();
+            workColors[i].imageUrl = row.querySelector(".ep-c-img").value;
+          }
+        });
+        document.querySelectorAll("#ep-options-wrap .option-group-box").forEach((box) => {
+          const gi = Number(box.dataset.goidx);
+          if (!workOptions[gi]) return;
+          workOptions[gi].name = box.querySelector(".ep-og-name").value.trim();
+          const vals = [];
+          box.querySelectorAll(".option-val-row").forEach((row) => {
+            vals.push({
+              id: (workOptions[gi].values[Number(row.dataset.vidx)] && workOptions[gi].values[Number(row.dataset.vidx)].id) || `ov-${Date.now()}-${Math.random().toString(36).slice(2,6)}`,
+              label: row.querySelector(".ep-ov-label").value.trim(),
+              imageUrl: row.querySelector(".ep-ov-img").value,
+              price: row.querySelector(".ep-ov-price").value.trim()
+            });
+          });
+          workOptions[gi].values = vals;
+        });
+      }
+
       openEditorModal(isNew ? "إضافة ساعة جديدة" : `تعديل: ${item.name}`, body, () => {
+        syncWorkFromDOM();
         const specs = {};
         document.querySelectorAll("#ep-specs-wrap .spec-row").forEach((row) => {
           const k = row.querySelector(".ep-sk").value.trim();
           const v = row.querySelector(".ep-sv").value.trim();
           if (k) specs[k] = v;
         });
+
+        const cleanImages = workImages.filter((im) => im.url && im.url.trim() !== "");
+        if (cleanImages.length && !cleanImages.some((im) => im.isMain)) {
+          cleanImages[0].isMain = true;
+        }
+        const mainImgObj = cleanImages.find((im) => im.isMain) || cleanImages[0];
+        const cleanColors = workColors.filter((c) => c.name || c.imageUrl);
+        const cleanOptions = workOptions
+          .map((g) => ({
+            id: g.id || `og-${Date.now()}`,
+            name: (g.name || "").trim(),
+            values: (g.values || []).filter((v) => v.label)
+          }))
+          .filter((g) => g.name && g.values.length);
+
+        const isOfferChecked = document.getElementById("ep-is-offer").checked;
+        const oldPriceVal = document.getElementById("ep-old-price").value.trim();
+        const offerBadgeVal = document.getElementById("ep-offer-badge").value.trim();
+
         const updated = {
           id: item.id || `af-${Date.now()}`,
           ref: document.getElementById("ep-ref").value.trim() || "AF-000",
@@ -1515,55 +2158,195 @@
           nameEn: document.getElementById("ep-nameEn").value.trim(),
           category: document.getElementById("ep-cat").value,
           price: document.getElementById("ep-price").value.trim(),
-          image: document.getElementById("ep-img").value.trim(),
+          oldPrice: isOfferChecked ? oldPriceVal : "",
+          isOffer: isOfferChecked,
+          offerBadge: isOfferChecked ? offerBadgeVal : "",
+          image: mainImgObj ? mainImgObj.url : "",
+          images: cleanImages,
+          colors: cleanColors,
+          options: cleanOptions,
           description: document.getElementById("ep-desc").value.trim(),
           specs
         };
         if (isNew) state.data.products.unshift(updated);
         else state.data.products[idx] = updated;
         renderProducts();
+        renderCategories();
         updateCounts();
         closeEditorModal();
         showToast("تم التحديث محلياً — اضغط «حفظ المنتجات» لنشره على الموقع", "info");
       });
 
-      // Bind Drive upload inside product modal
+      // Render dynamic galleries/colors/options immediately
+      renderGalleryUI();
+
+      // Offer toggle visual feedback
+      document.getElementById("ep-is-offer").addEventListener("change", (e) => {
+        document.getElementById("ep-offer-fields").style.opacity = e.target.checked ? "1" : "0.55";
+      });
+
+      // Multi-file upload to Google Drive
       const upInp = document.getElementById("ep-up-inp");
       upInp.addEventListener("change", async (e) => {
-        const f = e.target.files[0];
-        if (!f) return;
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
         const lbl = document.getElementById("ep-up-lbl");
         const prog = document.getElementById("ep-up-prog");
         const fill = prog.querySelector(".upload-progress-fill");
-        lbl.textContent = "جاري الرفع إلى Google Drive...";
         prog.classList.add("active");
+        let uploadedCount = 0;
         try {
-          const res = await uploadToGoogleDrive(f, (pct) => { fill.style.width = `${pct}%`; });
-          document.getElementById("ep-img").value = res.url;
-          lbl.textContent = `تم الرفع بنجاح: ${res.name}`;
-          showToast("تم رفع الصورة وتحويلها لرابط مباشر", "success");
+          for (let i = 0; i < files.length; i++) {
+            const f = files[i];
+            lbl.textContent = `جاري رفع (${i + 1}/${files.length}): ${f.name}...`;
+            const res = await uploadToGoogleDrive(f, (pct) => { fill.style.width = `${pct}%`; });
+            syncWorkFromDOM();
+            workImages.push({
+              id: `img-${Date.now()}-${i}`,
+              url: res.url,
+              label: "",
+              isMain: workImages.length === 0
+            });
+            uploadedCount++;
+            renderGalleryUI();
+          }
+          lbl.textContent = `تم رفع ${uploadedCount} صورة بنجاح إلى معرض الساعة`;
+          showToast(`تم رفع ${uploadedCount} صورة بنجاح`, "success");
         } catch (err) {
           lbl.textContent = `فشل الرفع: ${err.message}`;
           showToast(err.message, "error");
         } finally {
+          e.target.value = "";
           setTimeout(() => prog.classList.remove("active"), 700);
         }
       });
 
-      document.querySelectorAll("[data-pick-img]").forEach((img) => {
+      // Add image by URL
+      document.getElementById("ep-url-add-btn").addEventListener("click", () => {
+        const inp = document.getElementById("ep-url-add-inp");
+        const url = inp.value.trim();
+        if (!url) return;
+        syncWorkFromDOM();
+        workImages.push({ id: `img-${Date.now()}`, url, label: "", isMain: workImages.length === 0 });
+        inp.value = "";
+        renderGalleryUI();
+        showToast("تمت إضافة الصورة للمعرض", "success");
+      });
+
+      // Pick from Drive Media Library
+      document.querySelectorAll("[data-add-media-img]").forEach((img) => {
         img.addEventListener("click", () => {
-          document.getElementById("ep-img").value = img.dataset.pickImg;
-          showToast("تم اختيار الصورة من المكتبة", "success");
+          const url = img.dataset.addMediaImg;
+          syncWorkFromDOM();
+          if (workImages.some((im) => im.url === url)) {
+            showToast("هذه الصورة موجودة مسبقاً في معرض الساعة", "info");
+            return;
+          }
+          workImages.push({ id: `img-${Date.now()}`, url, label: "", isMain: workImages.length === 0 });
+          renderGalleryUI();
+          showToast("تمت إضافة الصورة من المكتبة إلى المعرض", "success");
         });
       });
 
+      // Gallery actions (set main / delete / label change)
+      document.getElementById("ep-gallery-grid").addEventListener("click", (e) => {
+        const mainBtn = e.target.closest("[data-gmain]");
+        if (mainBtn) {
+          syncWorkFromDOM();
+          const mi = Number(mainBtn.dataset.gmain);
+          workImages.forEach((im, idx2) => { im.isMain = idx2 === mi; });
+          renderGalleryUI();
+          return;
+        }
+        const delBtn = e.target.closest("[data-gdel]");
+        if (delBtn) {
+          syncWorkFromDOM();
+          const di = Number(delBtn.dataset.gdel);
+          workImages.splice(di, 1);
+          if (workImages.length && !workImages.some((im) => im.isMain)) {
+            workImages[0].isMain = true;
+          }
+          renderGalleryUI();
+        }
+      });
+      document.getElementById("ep-gallery-grid").addEventListener("change", (e) => {
+        if (e.target.matches("[data-glabel]")) {
+          syncWorkFromDOM();
+          renderColorsUI();
+          renderOptionsUI();
+        }
+      });
+
+      // Colors actions
+      document.getElementById("ep-add-color").addEventListener("click", () => {
+        syncWorkFromDOM();
+        workColors.push({ id: `c-${Date.now()}`, name: "", hex: "#1a1a1a", imageUrl: "" });
+        renderColorsUI();
+      });
+      document.getElementById("ep-colors-wrap").addEventListener("click", (e) => {
+        if (e.target.classList.contains("ep-c-del")) {
+          syncWorkFromDOM();
+          const row = e.target.closest(".variant-row");
+          workColors.splice(Number(row.dataset.cidx), 1);
+          renderColorsUI();
+        }
+      });
+      document.getElementById("ep-colors-wrap").addEventListener("change", (e) => {
+        if (e.target.classList.contains("ep-c-img")) {
+          syncWorkFromDOM();
+          renderColorsUI();
+        }
+      });
+
+      // Options actions
+      document.getElementById("ep-add-opt-group").addEventListener("click", () => {
+        syncWorkFromDOM();
+        workOptions.push({
+          id: `og-${Date.now()}`,
+          name: "",
+          values: [{ id: `ov-${Date.now()}`, label: "", imageUrl: "", price: "" }]
+        });
+        renderOptionsUI();
+      });
+      document.getElementById("ep-options-wrap").addEventListener("click", (e) => {
+        const addVal = e.target.closest(".ep-ov-add");
+        if (addVal) {
+          syncWorkFromDOM();
+          const gi = Number(addVal.dataset.goidx);
+          workOptions[gi].values.push({ id: `ov-${Date.now()}`, label: "", imageUrl: "", price: "" });
+          renderOptionsUI();
+          return;
+        }
+        const delGrp = e.target.closest(".ep-og-del");
+        if (delGrp) {
+          syncWorkFromDOM();
+          workOptions.splice(Number(delGrp.dataset.goidx), 1);
+          renderOptionsUI();
+          return;
+        }
+        if (e.target.classList.contains("ep-ov-del")) {
+          syncWorkFromDOM();
+          const row = e.target.closest(".option-val-row");
+          const gi = Number(row.dataset.goidx);
+          const vi = Number(row.dataset.vidx);
+          workOptions[gi].values.splice(vi, 1);
+          renderOptionsUI();
+        }
+      });
+      document.getElementById("ep-options-wrap").addEventListener("change", (e) => {
+        if (e.target.classList.contains("ep-ov-img")) {
+          syncWorkFromDOM();
+          renderOptionsUI();
+        }
+      });
+
+      // Specs actions
       document.getElementById("ep-add-spec").addEventListener("click", () => {
         const row = document.createElement("div");
         row.className = "spec-row";
         row.innerHTML = `<input class="inp ep-sk" placeholder="الخاصية"><input class="inp ep-sv" placeholder="القيمة"><button type="button" class="btn btn-danger btn-sm ep-sdel">&times;</button>`;
         document.getElementById("ep-specs-wrap").appendChild(row);
       });
-
       document.getElementById("ep-specs-wrap").addEventListener("click", (e) => {
         if (e.target.classList.contains("ep-sdel")) e.target.closest(".spec-row").remove();
       });
@@ -1771,34 +2554,56 @@
     function renderSettings() {
       const s = state.data.settings || {};
       document.getElementById("set-brand-ar").value = s.brandNameAr || "";
+      const stylEl = document.getElementById("set-brand-ar-stylized");
+      if (stylEl) stylEl.value = s.brandNameArStylized || "";
       document.getElementById("set-brand-en").value = s.brandNameEn || "";
+      const waEl = document.getElementById("set-whatsapp");
+      if (waEl) waEl.value = s.whatsappNumber || "963984869135";
       document.getElementById("set-ig-handle").value = s.instagramHandle || "";
       document.getElementById("set-ig-url").value = s.instagramUrl || "";
-      document.getElementById("set-logo-url").value = s.brandLogoUrl || "";
-      document.getElementById("set-track-title").value = s.trackTitle || "Gallery Jazz";
+      document.getElementById("set-logo-url").value = s.logoUrl || s.brandLogoUrl || "";
+      document.getElementById("set-track-title").value = s.trackTitle || "Night Window";
       document.getElementById("set-audio-url").value = s.audioUrl || "";
-      document.getElementById("set-hero-pill").value = s.heroPill || "";
+      document.getElementById("set-hero-pill").value = s.heroPillText || s.heroPill || "";
       document.getElementById("set-hero-tagline").value = s.heroTagline || "";
       document.getElementById("set-hero-desc").value = s.heroDesc || "";
-      document.getElementById("set-trust-prep").value = s.trustPrep || "";
-      document.getElementById("set-trust-why").value = s.trustWhy || "";
+      document.getElementById("set-trust-prep").value = s.trustPrepText || s.trustPrep || "";
+      document.getElementById("set-trust-why").value = s.trustWhyText || s.trustWhy || "";
+      const ftEl = document.getElementById("set-footer-tagline");
+      if (ftEl) ftEl.value = s.footerTagline || "";
       document.getElementById("set-trivia").value = (s.trivia || []).join("\n");
     }
 
     function collectSettingsFromDOM() {
+      const existing = state.data.settings || {};
+      const logoVal = document.getElementById("set-logo-url").value.trim();
+      const heroPillVal = document.getElementById("set-hero-pill").value.trim();
+      const trustPrepVal = document.getElementById("set-trust-prep").value.trim();
+      const trustWhyVal = document.getElementById("set-trust-why").value.trim();
+      const showOffersEl = document.getElementById("cat-show-offers-pill");
       state.data.settings = {
+        ...existing,
         brandNameAr: document.getElementById("set-brand-ar").value.trim(),
+        brandNameArStylized: (document.getElementById("set-brand-ar-stylized")?.value || "").trim(),
         brandNameEn: document.getElementById("set-brand-en").value.trim(),
+        whatsappNumber: (document.getElementById("set-whatsapp")?.value || "").trim(),
         instagramHandle: document.getElementById("set-ig-handle").value.trim(),
         instagramUrl: document.getElementById("set-ig-url").value.trim(),
-        brandLogoUrl: document.getElementById("set-logo-url").value.trim(),
-        trackTitle: document.getElementById("set-track-title").value.trim() || "Gallery Jazz",
+        logoUrl: logoVal,
+        brandLogoUrl: logoVal,
+        trackTitle: document.getElementById("set-track-title").value.trim() || "Night Window",
         audioUrl: document.getElementById("set-audio-url").value.trim(),
-        heroPill: document.getElementById("set-hero-pill").value.trim(),
+        heroPillText: heroPillVal,
+        heroPill: heroPillVal,
         heroTagline: document.getElementById("set-hero-tagline").value.trim(),
         heroDesc: document.getElementById("set-hero-desc").value.trim(),
-        trustPrep: document.getElementById("set-trust-prep").value.trim(),
-        trustWhy: document.getElementById("set-trust-why").value.trim(),
+        trustPrepText: trustPrepVal,
+        trustPrep: trustPrepVal,
+        trustWhyText: trustWhyVal,
+        trustWhy: trustWhyVal,
+        footerTagline: (document.getElementById("set-footer-tagline")?.value || "").trim(),
+        categories: getCategories(),
+        showOffersFilter: showOffersEl ? showOffersEl.checked : (existing.showOffersFilter !== false),
         trivia: document.getElementById("set-trivia").value.split("\n").map((x) => x.trim()).filter(Boolean)
       };
     }
@@ -1828,6 +2633,7 @@
     }
 
     function renderAll() {
+      renderCategories();
       renderProducts();
       renderNews();
       renderReviews();
@@ -1921,6 +2727,81 @@
       // Products Events
       document.getElementById("btn-add-product").addEventListener("click", () => openProductEditor(-1));
       document.getElementById("btn-save-products").addEventListener("click", (e) => saveSection("products", e.currentTarget));
+      document.getElementById("admin-product-filters").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-pfilter]");
+        if (!b) return;
+        state.productFilterCat = b.dataset.pfilter;
+        renderProducts();
+      });
+      document.getElementById("admin-product-search").addEventListener("input", (e) => {
+        state.productSearch = e.target.value;
+        renderProducts();
+      });
+
+      // Categories Events
+      document.getElementById("btn-add-category").addEventListener("click", () => openCategoryEditor(-1));
+      document.getElementById("btn-save-categories").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        collectSettingsFromDOM();
+        await saveSection("all", btn);
+      });
+      document.getElementById("cat-show-offers-pill").addEventListener("change", (e) => {
+        if (!state.data.settings) state.data.settings = {};
+        state.data.settings.showOffersFilter = e.target.checked;
+      });
+      document.getElementById("categories-list").addEventListener("click", (e) => {
+        const up = e.target.closest("[data-cat-up]");
+        if (up) {
+          const i = Number(up.dataset.catUp);
+          const cats = getCategories();
+          if (i > 0) {
+            [cats[i - 1], cats[i]] = [cats[i], cats[i - 1]];
+            setCategories(cats);
+            renderCategories();
+            renderProducts();
+          }
+          return;
+        }
+        const dn = e.target.closest("[data-cat-down]");
+        if (dn) {
+          const i = Number(dn.dataset.catDown);
+          const cats = getCategories();
+          if (i < cats.length - 1) {
+            [cats[i + 1], cats[i]] = [cats[i], cats[i + 1]];
+            setCategories(cats);
+            renderCategories();
+            renderProducts();
+          }
+          return;
+        }
+        const ed = e.target.closest("[data-cat-edit]");
+        if (ed) return openCategoryEditor(Number(ed.dataset.catEdit));
+        const dl = e.target.closest("[data-cat-del]");
+        if (dl) {
+          const i = Number(dl.dataset.catDel);
+          const cats = getCategories();
+          if (cats.length <= 1) {
+            showToast("يجب إبقاء تصنيف واحد على الأقل", "error");
+            return;
+          }
+          const target = cats[i];
+          const usedCount = (state.data.products || []).filter((p) => p.category === target).length;
+          const msg = usedCount
+            ? `التصنيف «${target}» مرتبط بـ ${usedCount} منتج. سيتم نقلها تلقائياً للتصنيف الأول. هل تريد الحذف؟`
+            : `هل تريد حذف التصنيف «${target}»؟`;
+          askConfirm("حذف التصنيف", msg, () => {
+            cats.splice(i, 1);
+            const fallback = cats[0];
+            (state.data.products || []).forEach((p) => {
+              if (p.category === target) p.category = fallback;
+            });
+            setCategories(cats);
+            renderCategories();
+            renderProducts();
+            updateCounts();
+          });
+        }
+      });
       document.getElementById("products-list").addEventListener("click", (e) => {
         const ed = e.target.closest("[data-edit-product]");
         if (ed) return openProductEditor(Number(ed.dataset.editProduct));
