@@ -740,6 +740,214 @@
       .variant-row { grid-template-columns: 38px 1fr 34px; }
       .option-val-row { grid-template-columns: 1fr 1fr; }
     }
+  
+    /* ===== V2.1 POLISHED ORDERS, SHAMCASH RECEIPTS & CUSTOMERS ===== */
+    .orders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(410px, 1fr));
+      gap: 20px;
+    }
+    .order-admin-card {
+      padding: 22px;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      background: linear-gradient(155deg, rgba(64, 14, 24, 0.88) 0%, rgba(30, 6, 12, 0.94) 100%) !important;
+      border: 1px solid rgba(212, 175, 55, 0.34) !important;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(243, 229, 171, 0.16) !important;
+      color: #fff;
+    }
+    .order-admin-card:hover {
+      border-color: rgba(243, 229, 171, 0.52) !important;
+    }
+    .order-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      padding-bottom: 13px;
+    }
+    .order-info-box {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      font-size: 0.87rem;
+      line-height: 1.65;
+      color: #f6eedf;
+    }
+    .order-info-box .info-full {
+      grid-column: 1 / -1;
+    }
+    .order-info-box strong {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+    .order-items-box {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(15, 2, 4, 0.48);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .order-controls-box {
+      padding: 15px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .order-controls-box .field label {
+      color: #f3e5ab;
+      font-size: 0.83rem;
+      margin-bottom: 4px;
+    }
+    .order-controls-box .inp,
+    .order-controls-box select.inp {
+      background: rgba(20, 4, 8, 0.82);
+      border-color: rgba(212, 175, 55, 0.32);
+      color: #ffffff;
+    }
+    .order-controls-box select.inp option,
+    .order-controls-box select.inp optgroup {
+      background: #1d050a;
+      color: #fff;
+    }
+    .branch-hint-line {
+      font-size: 0.78rem;
+      color: #d7c5a3;
+      margin-top: 4px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      display: none;
+    }
+    .branch-hint-line.show { display: block; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: var(--font-sub);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: rgba(212, 175, 55, 0.16);
+      color: #F3E5AB;
+    }
+    .status-pill.st-verifying { background: rgba(245, 158, 11, 0.2); border-color: rgba(251, 191, 36, 0.6); color: #fde68a; }
+    .status-pill.st-verified  { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.58); color: #bae6fd; }
+    .status-pill.st-preparing { background: rgba(168, 85, 247, 0.22); border-color: rgba(192, 132, 252, 0.58); color: #e9d5ff; }
+    .status-pill.st-shipped   { background: rgba(99, 102, 241, 0.22); border-color: rgba(129, 140, 248, 0.58); color: #c7d2fe; }
+    .status-pill.st-ready_for_pickup { background: rgba(16, 185, 129, 0.22); border-color: rgba(52, 211, 153, 0.62); color: #a7f3d0; }
+    .status-pill.st-delivered { background: rgba(34, 197, 94, 0.24); border-color: rgba(74, 222, 128, 0.65); color: #bbf7d0; }
+    .status-pill.st-rejected  { background: rgba(239, 68, 68, 0.22); border-color: rgba(248, 113, 113, 0.6); color: #fecaca; }
+
+    .receipt-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px;
+      border-radius: 14px;
+      background: rgba(18, 4, 8, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+    }
+    .receipt-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      cursor: zoom-in;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .receipt-thumb:hover { transform: scale(1.04); }
+    .cust-code-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px dashed rgba(243, 229, 171, 0.65);
+      color: #F3E5AB;
+      font-family: 'Cinzel', monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      direction: ltr;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .cust-code-chip:hover { background: rgba(212, 175, 55, 0.28); }
+    .exchange-preview-card {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(43, 6, 12, 0.72));
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .receipt-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background: rgba(8, 1, 3, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .receipt-lightbox.open { display: flex; }
+    .receipt-lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 16px;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+    }
+    /* Tidy responsive tabs bar for Laptop & Mobile */
+    .admin-tabs {
+      justify-content: center;
+      gap: 6px;
+    }
+    .admin-tabs .tab-btn {
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+    @media (max-width: 768px) {
+      .admin-tabs {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 8px 10px;
+      }
+      .admin-tabs::-webkit-scrollbar { display: none; }
+      .admin-tabs .tab-btn { flex: 0 0 auto; }
+      .orders-grid { grid-template-columns: 1fr; }
+      .order-info-box { grid-template-columns: 1fr; }
+      .order-admin-card { padding: 16px; }
+      .receipt-preview-box { flex-direction: column; align-items: flex-start; }
+    }
+
   </style>
 </head>
 <body>
@@ -802,6 +1010,9 @@
     </header>
 
     <nav class="admin-tabs liquid-glass" id="admin-tabs" role="tablist">
+      <button type="button" class="tab-btn" data-tab="orders">الطلبات والشام كاش <span class="tab-count" id="cnt-orders">0</span></button>
+      <button type="button" class="tab-btn" data-tab="shamcash">الشام كاش والصرف</button>
+      <button type="button" class="tab-btn" data-tab="customers">حسابات العملاء <span class="tab-count" id="cnt-customers">0</span></button>
       <button type="button" class="tab-btn active" data-tab="products">المنتجات <span class="tab-count" id="cnt-products">0</span></button>
       <button type="button" class="tab-btn" data-tab="categories">التصنيفات <span class="tab-count" id="cnt-categories">0</span></button>
       <button type="button" class="tab-btn" data-tab="news">أخبار وتوعية <span class="tab-count" id="cnt-news">0</span></button>
@@ -1032,6 +1243,100 @@
 
       <div id="media-grid" class="cards-grid"></div>
     </section>
+
+    <!-- 7. ORDERS & SHAMCASH TAB -->
+    <section id="tab-orders" class="tab-panel">
+      <div class="panel-header">
+        <h2 class="panel-title gold-text">إدارة الطلبـــات وإشعـــارات الشـــام كاش</h2>
+        <div class="panel-actions">
+          <button id="btn-refresh-orders" type="button" class="btn btn-gold">تحديث الطلبات</button>
+        </div>
+      </div>
+      <div class="products-filter-bar liquid-glass">
+        <div id="admin-order-filters" class="pill-row" style="margin-bottom:0;flex:1;">
+          <button type="button" class="pill-item active" data-ord-filter="all">الكل</button>
+          <button type="button" class="pill-item" data-ord-filter="verifying">1. جاري التحقق</button>
+          <button type="button" class="pill-item" data-ord-filter="verified">2. تم التحقق</button>
+          <button type="button" class="pill-item" data-ord-filter="preparing">3. التحضير والفحص</button>
+          <button type="button" class="pill-item" data-ord-filter="shipped">4. تم الشحن</button>
+          <button type="button" class="pill-item" data-ord-filter="ready_for_pickup">5. جاهز للاستلام</button>
+          <button type="button" class="pill-item" data-ord-filter="delivered">6. تم الاستلام</button>
+          <button type="button" class="pill-item" data-ord-filter="rejected">ملغى</button>
+        </div>
+        <input id="admin-order-search" type="search" class="inp" style="max-width:260px;padding:8px 14px;" placeholder="بحث برقم الطلب أو كود العميل...">
+      </div>
+      <div id="orders-list" class="orders-grid"></div>
+    </section>
+
+    <!-- 8. DEDICATED SHAMCASH & EXCHANGE RATE TAB -->
+    <section id="tab-shamcash" class="tab-panel">
+      <div class="panel-header">
+        <h2 class="panel-title gold-text">إعـــدادات الشـــام كاش وسعر الصـــرف</h2>
+        <div class="panel-actions">
+          <button id="btn-save-shamcash" type="button" class="btn btn-gold">حفظ إعدادات الشام كاش والصرف</button>
+        </div>
+      </div>
+
+      <div class="settings-section liquid-glass" style="margin-bottom:20px;">
+        <h3>سعر صرف الدولار (التسعير المزدوج في الموقع)</h3>
+        <div class="grid-2">
+          <div class="field">
+            <label>سعر صرف 1 دولار مقابل الليرة السورية (ل.س)</label>
+            <input id="set-exchange-rate" class="inp font-num" type="number" min="1" step="50" placeholder="11500" dir="ltr">
+            <small style="color:var(--text-muted);font-size:0.8rem;">يُحدّث أسعار جميع الساعات بالدولار والسوري (بخط ثمانية) وإجمالي السلة تلقائياً.</small>
+          </div>
+          <div class="field" style="justify-content:center;">
+            <div class="exchange-preview-card" style="margin-top:0;">
+              <span style="color:#f3e5ab;font-family:var(--font-sub);font-size:0.9rem;">معاينة مباشرة ($100):</span>
+              <strong id="exchange-live-preview" class="font-num gold-text" style="font-size:1.25rem;">1,150,000 ل.س</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section liquid-glass" style="margin-bottom:20px;">
+        <h3>بيانات حساب الشام كاش الظاهرة عند الدفع</h3>
+        <div class="grid-2">
+          <div class="field">
+            <label>اسم صاحب الحساب الظاهر للعميل</label>
+            <input id="set-shamcash-name" class="inp" type="text" placeholder="شـركــة الــفــارس (عبدالملك الفارس)">
+          </div>
+          <div class="field">
+            <label>عنوان / رمز حساب الشام كاش (32 محرف)</label>
+            <input id="set-shamcash-address" class="inp font-num" type="text" dir="ltr" placeholder="846173c744e301172ef589d6fe12629e">
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section liquid-glass">
+        <h3>الرسالة الافتراضية لظرف «مشترياتي»</h3>
+        <div class="field">
+          <label>تظهر تلقائياً داخل الظرف الفاخر بخط V1 عند تأكيد الاستلام (ويمكنك تخصيص رسالة مختلفة لكل طلب)</label>
+          <textarea id="set-default-thankyou" class="inp" style="min-height:130px;" placeholder="عميلنا العزيز، شكراً لاختيارك شركة الفارس..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CUSTOMERS & UNIQUE CODES TAB -->
+    <section id="tab-customers" class="tab-panel">
+      <div class="panel-header">
+        <h2 class="panel-title gold-text">حســـابات العمـــلاء والأكـــواد الخـــاصة</h2>
+        <div class="panel-actions">
+          <button id="btn-refresh-customers" type="button" class="btn btn-gold">تحديث القائمة</button>
+        </div>
+      </div>
+      <div class="products-filter-bar liquid-glass">
+        <input id="admin-customer-search" type="search" class="inp" style="max-width:360px;padding:8px 14px;" placeholder="بحث بالكود (AF-...) أو الاسم أو الهاتف أو المحافظة...">
+      </div>
+      <div id="customers-list" class="cards-grid"></div>
+    </section>
+
+
+  </div>
+
+    <!-- Receipt Fullscreen Lightbox -->
+  <div id="receipt-lightbox" class="receipt-lightbox">
+    <img id="receipt-lightbox-img" src="" alt="إشعار التحويل">
   </div>
 
   <!-- ==================== UNIVERSAL EDITOR MODAL ==================== -->
@@ -2572,6 +2877,18 @@
       const ftEl = document.getElementById("set-footer-tagline");
       if (ftEl) ftEl.value = s.footerTagline || "";
       document.getElementById("set-trivia").value = (s.trivia || []).join("\n");
+      const exEl = document.getElementById("set-exchange-rate");
+      if (exEl) {
+        exEl.value = s.exchangeRate || 11500;
+        const prevEl = document.getElementById("exchange-live-preview");
+        if (prevEl) prevEl.textContent = `${(Number(exEl.value || 11500) * 100).toLocaleString("en-US")} ل.س`;
+      }
+      const scNameEl = document.getElementById("set-shamcash-name");
+      if (scNameEl) scNameEl.value = s.shamcashName || "شـركــة الــفــارس (عبدالملك الفارس)";
+      const scAddrEl = document.getElementById("set-shamcash-address");
+      if (scAddrEl) scAddrEl.value = s.shamcashAddress || "846173c744e301172ef589d6fe12629e";
+      const tyEl = document.getElementById("set-default-thankyou");
+      if (tyEl) tyEl.value = s.defaultThankYouMessage || "عميلنا العزيز،\nشكراً لاختيارك شركة الفارس لتكون جزءاً من أناقتك ولحظاتك المميزة.\nنتمنى أن ترافقك هذه الساعة في أجمل أوقاتك وتضيف لحضورك فخامة تليق بك.\n\nمع خالص التقدير والمحبة،\nفريق شركة الفارس للساعات";
     }
 
     function collectSettingsFromDOM() {
@@ -2584,6 +2901,10 @@
       state.data.settings = {
         ...existing,
         brandNameAr: document.getElementById("set-brand-ar").value.trim(),
+        exchangeRate: Number(document.getElementById("set-exchange-rate")?.value) || 11500,
+        shamcashName: (document.getElementById("set-shamcash-name")?.value || "شـركــة الــفــارس (عبدالملك الفارس)").trim(),
+        shamcashAddress: (document.getElementById("set-shamcash-address")?.value || "846173c744e301172ef589d6fe12629e").trim(),
+        defaultThankYouMessage: (document.getElementById("set-default-thankyou")?.value || "").trim(),
         brandNameArStylized: (document.getElementById("set-brand-ar-stylized")?.value || "").trim(),
         brandNameEn: document.getElementById("set-brand-en").value.trim(),
         whatsappNumber: (document.getElementById("set-whatsapp")?.value || "").trim(),
@@ -3043,6 +3364,500 @@
         if (saved) enterDashboard(saved);
       } catch (_e) {}
     });
+  
+    /* =========================================================================
+       V2.1 ORDERS, GOVERNORATE-FILTERED SHIPPING PICKER, SHAMCASH & CUSTOMERS
+       ========================================================================= */
+    const commerceAdmin = {
+      orders: [],
+      customers: [],
+      orderFilter: "all",
+      orderSearch: "",
+      customerSearch: ""
+    };
+
+    const ORDER_STATUS_META = {
+      verifying:        { label: "1. جاري التحقق من الدفع", cls: "st-verifying" },
+      verified:         { label: "2. تم التحقق من الدفع", cls: "st-verified" },
+      preparing:        { label: "3. قيد التحضير والفحص", cls: "st-preparing" },
+      shipped:          { label: "4. تم الشحن", cls: "st-shipped" },
+      ready_for_pickup: { label: "5. جاهز للاستلام (بانتظار التأكيد)", cls: "st-ready_for_pickup" },
+      delivered:        { label: "6. تم الاستلام (مشترياتي)", cls: "st-delivered" },
+      rejected:         { label: "مرفوض / ملغى", cls: "st-rejected" }
+    };
+
+    function escA(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function normalizeArGov(str) {
+      return String(str || "")
+        .trim()
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .replace(/\s+/g, " ");
+    }
+
+    // Extracts structured branches from state.data.shipping.carriers and splits into matching governorate vs others
+    function getShippingBranchesByGov(customerGov) {
+      const target = normalizeArGov(customerGov);
+      const matched = [];
+      const others = [];
+      const carriers = (state.data.shipping && Array.isArray(state.data.shipping.carriers))
+        ? state.data.shipping.carriers
+        : [];
+
+      carriers.forEach((carrier) => {
+        const companyName = String(carrier.company || "").replace(/\s*\([^)]*\)\s*/g, "").trim() || "شركة شحن";
+        const govs = carrier.governorates || {};
+        Object.entries(govs).forEach(([govName, branchList]) => {
+          const normGov = normalizeArGov(govName);
+          const isMatch = Boolean(
+            target && (
+              normGov.includes(target) ||
+              target.includes(normGov) ||
+              (target.includes("دمشق") && normGov.includes("دمشق"))
+            )
+          );
+          (Array.isArray(branchList) ? branchList : []).forEach((b) => {
+            const brName = b.branch || b.name || "";
+            const label = `${companyName} — ${govName} — ${brName}`;
+            const item = {
+              value: label,
+              company: companyName,
+              gov: govName,
+              branch: brName,
+              address: b.address || "",
+              phone: b.phone || "",
+              hours: b.hours || ""
+            };
+            if (isMatch) matched.push(item);
+            else others.push(item);
+          });
+        });
+      });
+      return { matched, others };
+    }
+
+    async function fetchAdminOrders() {
+      try {
+        const res = await apiRequest("/api/admin/orders", "GET");
+        commerceAdmin.orders = res.orders || [];
+        const cntEl = document.getElementById("cnt-orders");
+        if (cntEl) cntEl.textContent = commerceAdmin.orders.length;
+        renderAdminOrders();
+      } catch (err) {
+        console.warn("Orders fetch error:", err);
+      }
+    }
+
+    async function fetchAdminCustomers() {
+      try {
+        const res = await apiRequest("/api/admin/customers", "GET");
+        commerceAdmin.customers = res.customers || [];
+        const cntEl = document.getElementById("cnt-customers");
+        if (cntEl) cntEl.textContent = commerceAdmin.customers.length;
+        renderAdminCustomers();
+      } catch (err) {
+        console.warn("Customers fetch error:", err);
+      }
+    }
+
+    function renderAdminOrders() {
+      const grid = document.getElementById("orders-list");
+      if (!grid) return;
+
+      const q = commerceAdmin.orderSearch.trim().toLowerCase();
+      const filtered = commerceAdmin.orders.filter((o) => {
+        if (commerceAdmin.orderFilter !== "all" && o.status !== commerceAdmin.orderFilter) return false;
+        if (!q) return true;
+        return (
+          (o.orderNumber || "").toLowerCase().includes(q) ||
+          (o.customerCode || "").toLowerCase().includes(q) ||
+          (o.customerName || "").toLowerCase().includes(q) ||
+          (o.customerPhone || "").toLowerCase().includes(q) ||
+          (o.governorate || "").toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="liquid-glass" style="grid-column:1/-1;padding:38px;text-align:center;color:#f3e5ab;font-family:var(--font-sub);">لا توجد طلبات مطابقة للفلتر الحالي.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((o) => {
+        const meta = ORDER_STATUS_META[o.status] || { label: o.status, cls: "" };
+        const waPhone = String(o.customerPhone || "").replace(/[^0-9]/g, "");
+        const waHref = waPhone ? `https://wa.me/${waPhone.startsWith("0") ? "963" + waPhone.slice(1) : waPhone}` : "#";
+        const { matched, others } = getShippingBranchesByGov(o.governorate);
+        const allOptions = [...matched, ...others];
+        const currentBranch = (o.branchName || "").trim();
+        const isPresetMatch = allOptions.some((b) => b.value === currentBranch);
+        const selectedBranchObj = allOptions.find((b) => b.value === currentBranch);
+
+        const custConfirmedBadge = o.customerConfirmedDelivery
+          ? `<div style="padding:10px 13px;border-radius:12px;background:rgba(34,197,94,0.18);border:1px solid rgba(74,222,128,0.52);color:#bbf7d0;font-size:0.84rem;font-weight:700;">✓ العميل أكد استلام الطلب من جهته — يمكنك الآن اعتماد التسليم النهائي</div>`
+          : "";
+
+        return `
+          <article class="order-admin-card liquid-glass" data-order-card="${escA(o.id)}">
+            <div class="order-head-row">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-family:Cinzel,monospace;color:#F3E5AB;font-size:1.12rem;">#${escA(o.orderNumber)}</strong>
+                  <span class="cust-code-chip" data-copy-code="${escA(o.customerCode)}" title="اضغط لنسخ كود العميل">${escA(o.customerCode)}</span>
+                </div>
+                <div style="font-size:0.78rem;color:#d6c6ac;margin-top:4px;">${new Date(o.createdAt).toLocaleString("ar-SY")}</div>
+              </div>
+              <span class="status-pill ${meta.cls}">${meta.label}</span>
+            </div>
+
+            <div class="order-info-box">
+              <div><strong>العميل:</strong> ${escA(o.customerName)}</div>
+              <div><strong>المستخدم:</strong> <span dir="ltr">${escA(o.customerUsername)}</span></div>
+              <div><strong>المحافظة:</strong> <span style="color:#F3E5AB;font-weight:700;">${escA(o.governorate)}</span></div>
+              <div><strong>الهاتف:</strong> <a href="${waHref}" target="_blank" style="color:#7ee2ca;direction:ltr;display:inline-block;text-decoration:underline;">${escA(o.customerPhone)}</a></div>
+              <div class="info-full"><strong>العنوان:</strong> ${escA(o.address)}</div>
+              ${o.customerNote ? `<div class="info-full"><strong>ملاحظة العميل:</strong> ${escA(o.customerNote)}</div>` : ""}
+            </div>
+
+            <div class="order-items-box">
+              ${(o.items || []).map((it) => `
+                <div style="display:flex;align-items:center;gap:10px;padding:5px 0;font-size:0.86rem;border-bottom:1px solid rgba(255,255,255,0.06);">
+                  <img src="${escA(it.image)}" style="width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid rgba(212,175,55,0.3);">
+                  <div style="flex:1;">
+                    <div style="color:#F3E5AB;font-weight:600;">${escA(it.name)} × ${it.qty}</div>
+                    <div style="font-size:0.76rem;color:#d6c6ac;">${it.colorName ? `اللون: ${escA(it.colorName)}` : ""} ${it.optionsText ? `• ${escA(it.optionsText)}` : ""}</div>
+                  </div>
+                  <div class="font-num" style="color:#fff;font-weight:700;">$${(Number(it.unitUsd || 0) * (it.qty || 1)).toLocaleString("en-US")}</div>
+                </div>
+              `).join("")}
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px;padding-top:6px;font-weight:700;">
+                <span style="color:#e9dec9;">الإجمالي المدفوع:</span>
+                <span class="font-num" style="color:#F3E5AB;font-size:1rem;">$${Number(o.totalUsd || 0).toLocaleString("en-US")} <span style="font-size:0.84rem;color:#d7c5a3;">(${Number(o.totalSyp || 0).toLocaleString("en-US")} ل.س)</span></span>
+              </div>
+            </div>
+
+            <!-- Google Drive Transfer Receipt Display + Download -->
+            <div class="receipt-preview-box">
+              <img src="${escA(o.receiptUrl)}" alt="إشعار الشام كاش" class="receipt-thumb" data-zoom-receipt="${escA(o.receiptUrl)}">
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:0.86rem;color:#F3E5AB;font-weight:700;margin-bottom:7px;">إشعار تحويل الشام كاش (Google Drive)</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-glass btn-sm" data-zoom-receipt="${escA(o.receiptUrl)}">معاينة مكبّرة</button>
+                  <a href="${escA(o.receiptDownloadUrl || o.receiptUrl)}" target="_blank" rel="noopener" class="btn btn-gold btn-sm">تحميل الإشعار</a>
+                </div>
+              </div>
+            </div>
+
+            ${custConfirmedBadge}
+
+            <div class="order-controls-box">
+              <div class="field" style="margin:0;">
+                <label>مرحلة الطلب الحالية</label>
+                <select class="inp" data-ord-status="${escA(o.id)}">
+                  <option value="verifying" ${o.status === "verifying" ? "selected" : ""}>1. جاري التحقق من الدفع</option>
+                  <option value="verified" ${o.status === "verified" ? "selected" : ""}>2. تم التحقق من الدفع</option>
+                  <option value="preparing" ${o.status === "preparing" ? "selected" : ""}>3. قيد التحضير والفحص</option>
+                  <option value="shipped" ${o.status === "shipped" ? "selected" : ""}>4. تم الشحن</option>
+                  <option value="ready_for_pickup" ${o.status === "ready_for_pickup" ? "selected" : ""}>5. جاهز للاستلام (بانتظار الاستلام والتأكيد)</option>
+                  <option value="delivered" ${o.status === "delivered" ? "selected" : ""}>6. تم الاستلام (نقل إلى «مشترياتي»)</option>
+                  <option value="rejected" ${o.status === "rejected" ? "selected" : ""}>مرفوض / ملغى</option>
+                </select>
+              </div>
+
+              <div class="field" style="margin:0;">
+                <label>شركة وفرع الشحن (${matched.length ? `مفلترة لمحافظة ${escA(o.governorate)} — ${matched.length} فروع` : `محافظة ${escA(o.governorate)}`})</label>
+                <select class="inp" data-ord-branch-select="${escA(o.id)}">
+                  <option value="">— اختر شركة وفرع الشحن —</option>
+                  ${matched.length ? `
+                    <optgroup label="فروع محافظة ${escA(o.governorate)} (${matched.length})">
+                      ${matched.map((b) => `<option value="${escA(b.value)}" data-addr="${escA(b.address)}" data-phone="${escA(b.phone)}" ${currentBranch === b.value ? "selected" : ""}>${escA(b.company)} — ${escA(b.branch)}</option>`).join("")}
+                    </optgroup>
+                  ` : ""}
+                  ${others.length ? `
+                    <optgroup label="باقي المحافظات">
+                      ${others.map((b) => `<option value="${escA(b.value)}" data-addr="${escA(b.address)}" data-phone="${escA(b.phone)}" ${currentBranch === b.value ? "selected" : ""}>${escA(b.value)}</option>`).join("")}
+                    </optgroup>
+                  ` : ""}
+                  <option value="__custom__" ${currentBranch && !isPresetMatch ? "selected" : ""}>✦ كتابة فرع مخصص يدوياً...</option>
+                </select>
+                <input class="inp" style="margin-top:6px;display:${currentBranch && !isPresetMatch ? "block" : "none"};" data-ord-branch-custom="${escA(o.id)}" value="${escA(!isPresetMatch ? currentBranch : "")}" placeholder="اكتب اسم شركة وفرع الشحن يدوياً...">
+                <div class="branch-hint-line ${selectedBranchObj ? "show" : ""}" data-ord-branch-hint="${escA(o.id)}">
+                  ${selectedBranchObj ? `${escA(selectedBranchObj.address)}${selectedBranchObj.phone ? ` • هاتف الفرع: ${escA(selectedBranchObj.phone)}` : ""}` : ""}
+                </div>
+              </div>
+
+              <div class="field" style="margin:0;">
+                <label>ملاحظة الإدارة للعميل (اختياري)</label>
+                <input class="inp" data-ord-note="${escA(o.id)}" value="${escA(o.adminNote || "")}" placeholder="مثال: رقم البوليصة أو موعد الاستلام...">
+              </div>
+
+              <div class="field" style="margin:0;">
+                <label>رسالة الظرف الخاصة في «مشترياتي» (اتركها فارغة لاستخدام الرسالة الافتراضية)</label>
+                <textarea class="inp" style="min-height:66px;" data-ord-letter="${escA(o.id)}" placeholder="رسالة تهنئة خاصة بهذا العميل تظهر داخل الظرف بخط V1...">${escA(o.thankYouMessage || "")}</textarea>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
+              <button type="button" class="btn btn-gold btn-sm" style="flex:1;" data-save-order="${escA(o.id)}">حفظ وإرسال إشعار للعميل</button>
+              ${o.status !== "delivered" ? `<button type="button" class="btn btn-glass btn-sm" data-confirm-final-order="${escA(o.id)}">تأكيد التسليم ✓</button>` : ""}
+              <button type="button" class="btn btn-danger btn-sm" data-del-order="${escA(o.id)}">حذف</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function getSelectedBranchValueForOrder(id) {
+      const sel = document.querySelector(`[data-ord-branch-select="${id}"]`);
+      const custom = document.querySelector(`[data-ord-branch-custom="${id}"]`);
+      if (!sel) return "";
+      if (sel.value === "__custom__") return (custom?.value || "").trim();
+      return sel.value.trim();
+    }
+
+    function renderAdminCustomers() {
+      const grid = document.getElementById("customers-list");
+      if (!grid) return;
+
+      const q = commerceAdmin.customerSearch.trim().toLowerCase();
+      const filtered = commerceAdmin.customers.filter((c) => {
+        if (!q) return true;
+        return (
+          (c.code || "").toLowerCase().includes(q) ||
+          (c.fullName || "").toLowerCase().includes(q) ||
+          (c.username || "").toLowerCase().includes(q) ||
+          (c.phone || "").toLowerCase().includes(q) ||
+          (c.governorate || "").toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="liquid-glass" style="grid-column:1/-1;padding:34px;text-align:center;color:#f3e5ab;">لا يوجد عملاء مسجلون بعد.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((c) => {
+        const waPhone = String(c.phone || "").replace(/[^0-9]/g, "");
+        const waHref = waPhone ? `https://wa.me/${waPhone.startsWith("0") ? "963" + waPhone.slice(1) : waPhone}` : "#";
+        return `
+          <article class="order-admin-card liquid-glass" style="padding:18px;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="cust-code-chip" data-copy-code="${escA(c.code)}" title="اضغط لنسخ الكود">${escA(c.code)}</span>
+              <span class="status-pill">الطلبات: ${c.ordersCount || 0}</span>
+            </div>
+            <div style="font-family:var(--font-sub);font-size:1.08rem;color:#F3E5AB;">${escA(c.fullName)}</div>
+            <div style="font-size:0.85rem;color:#f5ede0;line-height:1.7;">
+              <div><strong style="color:var(--gold-light);">اسم المستخدم:</strong> <span dir="ltr">${escA(c.username)}</span></div>
+              <div><strong style="color:var(--gold-light);">الهاتف:</strong> <a href="${waHref}" target="_blank" style="color:#7ee2ca;direction:ltr;display:inline-block;">${escA(c.phone)}</a></div>
+              <div><strong style="color:var(--gold-light);">المحافظة:</strong> ${escA(c.governorate)}</div>
+              <div><strong style="color:var(--gold-light);">العنوان:</strong> ${escA(c.address)}</div>
+              <div style="font-size:0.76rem;color:#d6c6ac;">تاريخ التسجيل: ${new Date(c.createdAt).toLocaleDateString("ar-SY")}</div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:4px;">
+              <button type="button" class="btn btn-glass btn-sm" style="flex:1;" data-copy-code="${escA(c.code)}">نسخ الكود</button>
+              <a href="${waHref}" target="_blank" class="btn btn-gold btn-sm">واتساب</a>
+              <button type="button" class="btn btn-danger btn-sm" data-del-customer="${escA(c.id)}">حذف</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function initAdminCommerceEvents() {
+      document.getElementById("btn-refresh-orders")?.addEventListener("click", fetchAdminOrders);
+      document.getElementById("btn-refresh-customers")?.addEventListener("click", fetchAdminCustomers);
+
+      // Dedicated Save button for ShamCash & Exchange Rate tab
+      document.getElementById("btn-save-shamcash")?.addEventListener("click", async () => {
+        collectSettingsFromDOM();
+        try {
+          await apiRequest("/api/admin/settings", "PUT", state.data.settings);
+          showToast("تم حفظ سعر الصرف وإعدادات الشام كاش بنجاح ✦", "success");
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      });
+
+      // Live preview when typing Exchange Rate
+      document.getElementById("set-exchange-rate")?.addEventListener("input", (e) => {
+        const val = Number(e.target.value) || 0;
+        const prev = document.getElementById("exchange-live-preview");
+        if (prev) prev.textContent = `${(val * 100).toLocaleString("en-US")} ل.س`;
+      });
+
+      document.getElementById("admin-order-filters")?.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-ord-filter]");
+        if (!b) return;
+        commerceAdmin.orderFilter = b.dataset.ordFilter;
+        document.querySelectorAll("[data-ord-filter]").forEach((x) => x.classList.toggle("active", x === b));
+        renderAdminOrders();
+      });
+
+      document.getElementById("admin-order-search")?.addEventListener("input", (e) => {
+        commerceAdmin.orderSearch = e.target.value;
+        renderAdminOrders();
+      });
+
+      document.getElementById("admin-customer-search")?.addEventListener("input", (e) => {
+        commerceAdmin.customerSearch = e.target.value;
+        renderAdminCustomers();
+      });
+
+      // Branch select change -> show custom input OR show branch address/phone hint
+      document.getElementById("orders-list")?.addEventListener("change", (e) => {
+        const sel = e.target.closest("[data-ord-branch-select]");
+        if (!sel) return;
+        const id = sel.dataset.ordBranchSelect;
+        const customInp = document.querySelector(`[data-ord-branch-custom="${id}"]`);
+        const hintEl = document.querySelector(`[data-ord-branch-hint="${id}"]`);
+        if (sel.value === "__custom__") {
+          if (customInp) { customInp.style.display = "block"; customInp.focus(); }
+          if (hintEl) { hintEl.classList.remove("show"); hintEl.textContent = ""; }
+        } else {
+          if (customInp) customInp.style.display = "none";
+          const opt = sel.options[sel.selectedIndex];
+          const addr = opt?.dataset?.addr || "";
+          const ph = opt?.dataset?.phone || "";
+          if (hintEl) {
+            if (addr || ph) {
+              hintEl.textContent = `${addr}${ph ? ` • هاتف الفرع: ${ph}` : ""}`;
+              hintEl.classList.add("show");
+            } else {
+              hintEl.classList.remove("show");
+              hintEl.textContent = "";
+            }
+          }
+        }
+      });
+
+      // Receipt Lightbox close
+      const lb = document.getElementById("receipt-lightbox");
+      lb?.addEventListener("click", () => lb.classList.remove("open"));
+
+      // Orders list delegation
+      document.getElementById("orders-list")?.addEventListener("click", async (e) => {
+        const zoom = e.target.closest("[data-zoom-receipt]");
+        if (zoom) {
+          document.getElementById("receipt-lightbox-img").src = zoom.dataset.zoomReceipt;
+          lb?.classList.add("open");
+          return;
+        }
+        const cp = e.target.closest("[data-copy-code]");
+        if (cp) return copyText(cp.dataset.copyCode);
+
+        const saveBtn = e.target.closest("[data-save-order]");
+        if (saveBtn) {
+          const id = saveBtn.dataset.saveOrder;
+          const status = document.querySelector(`[data-ord-status="${id}"]`)?.value;
+          const branchName = getSelectedBranchValueForOrder(id);
+          const adminNote = document.querySelector(`[data-ord-note="${id}"]`)?.value || "";
+          const thankYouMessage = document.querySelector(`[data-ord-letter="${id}"]`)?.value || "";
+          saveBtn.disabled = true;
+          try {
+            await apiRequest(`/api/admin/orders/${encodeURIComponent(id)}`, "PUT", {
+              status, branchName, adminNote, thankYouMessage
+            });
+            showToast("تم تحديث حالة الطلب وإرسال الإشعار للعميل بنجاح ✦", "success");
+            await fetchAdminOrders();
+          } catch (err) {
+            showToast(err.message, "error");
+            saveBtn.disabled = false;
+          }
+          return;
+        }
+
+        const confBtn = e.target.closest("[data-confirm-final-order]");
+        if (confBtn) {
+          const id = confBtn.dataset.confirmFinalOrder;
+          const branchName = getSelectedBranchValueForOrder(id);
+          const adminNote = document.querySelector(`[data-ord-note="${id}"]`)?.value || "";
+          const thankYouMessage = document.querySelector(`[data-ord-letter="${id}"]`)?.value || "";
+          try {
+            await apiRequest(`/api/admin/orders/${encodeURIComponent(id)}`, "PUT", {
+              status: "delivered",
+              adminConfirmedDelivery: true,
+              branchName,
+              adminNote,
+              thankYouMessage
+            });
+            showToast("تم تأكيد التسليم النهائي ونقل الساعة إلى «مشترياتي» ✦", "success");
+            await fetchAdminOrders();
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest("[data-del-order]");
+        if (delBtn) {
+          const id = delBtn.dataset.delOrder;
+          askConfirm("حذف الطلب", "هل تريد حذف هذا الطلب نهائياً من السجل؟", async () => {
+            try {
+              await apiRequest(`/api/admin/orders/${encodeURIComponent(id)}`, "DELETE");
+              showToast("تم حذف الطلب", "info");
+              await fetchAdminOrders();
+            } catch (err) {
+              showToast(err.message, "error");
+            }
+          });
+        }
+      });
+
+      // Customers list delegation
+      document.getElementById("customers-list")?.addEventListener("click", (e) => {
+        const cp = e.target.closest("[data-copy-code]");
+        if (cp) return copyText(cp.dataset.copyCode);
+        const del = e.target.closest("[data-del-customer]");
+        if (del) {
+          const id = del.dataset.delCustomer;
+          askConfirm("حذف حساب العميل", "هل تريد حذف هذا الحساب وكوده الشخصي؟", async () => {
+            try {
+              await apiRequest(`/api/admin/customers/${encodeURIComponent(id)}`, "DELETE");
+              showToast("تم حذف الحساب", "info");
+              await fetchAdminCustomers();
+            } catch (err) {
+              showToast(err.message, "error");
+            }
+          });
+        }
+      });
+
+      document.getElementById("admin-tabs")?.addEventListener("click", (e) => {
+        const t = e.target.closest(".tab-btn");
+        if (!t) return;
+        if (t.dataset.tab === "orders") fetchAdminOrders();
+        if (t.dataset.tab === "customers") fetchAdminCustomers();
+      });
+    }
+
+    const _origFetchMedia = typeof fetchMediaLibrary === "function" ? fetchMediaLibrary : null;
+    if (_origFetchMedia) {
+      window.addEventListener("DOMContentLoaded", () => {
+        initAdminCommerceEvents();
+        setTimeout(() => {
+          if (state && state.adminKey) {
+            fetchAdminOrders();
+            fetchAdminCustomers();
+          }
+        }, 1200);
+      });
+      const _origEnter = typeof enterDashboard === "function" ? enterDashboard : null;
+      if (_origEnter) {
+        enterDashboard = async function(key) {
+          await _origEnter(key);
+          fetchAdminOrders();
+          fetchAdminCustomers();
+        };
+      }
+    }
+
   </script>
 </body>
 </html>
