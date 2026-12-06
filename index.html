@@ -931,6 +931,70 @@
       font-size: 0.86rem;
       white-space: nowrap;
     }
+    /* ===== SHIPPING CENTERS: DELIVERY BADGES, CODE PILL & LIVE SYNC BANNER ===== */
+    .branch-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .center-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--font-num);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      color: var(--gold-light);
+    }
+    .delivery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-family: var(--font-sub);
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+    .delivery-pill.is-available {
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      color: #a7f3d0;
+    }
+    .delivery-pill.is-unavailable {
+      background: rgba(255, 92, 114, 0.14);
+      border: 1px solid rgba(255, 92, 114, 0.42);
+      color: #fda4af;
+    }
+    .sync-centers-banner {
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(74, 14, 23, 0.62)) !important;
+      border: 1px solid rgba(243, 229, 171, 0.48) !important;
+    }
+    .sync-centers-banner.synced {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.12), rgba(43, 6, 12, 0.55)) !important;
+      border-color: rgba(52, 211, 153, 0.38) !important;
+    }
+    .shipping-filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
     @media (max-width: 768px) {
       .admin-tabs {
         justify-content: flex-start;
@@ -1098,6 +1162,14 @@
         </div>
       </div>
 
+      <div id="sync-centers-banner" class="sync-centers-banner liquid-glass">
+        <div style="flex:1;min-width:240px;">
+          <div id="sync-banner-title" style="font-family:var(--font-sub);font-size:1rem;color:var(--gold-light);margin-bottom:3px;">✦ تحديث المراكز الـ 82 الجديدة في الموقع الأساسي</div>
+          <div id="sync-banner-desc" style="font-size:0.83rem;color:var(--text-champagne);">أضف الـ 82 مركزاً الجديدة بضغطة واحدة إلى جانب الشركات الحالية واحفظها مباشرة على Cloudflare KV لتتحدث في الموقع الأساسي والطلبات والفواتير دون حذف أي بيانات.</div>
+        </div>
+        <button id="btn-merge-82-centers" type="button" class="btn btn-gold">✦ دمج الـ 82 مركزاً وحفظها بالموقع الأساسي</button>
+      </div>
+
       <div class="shipping-admin-bar liquid-glass">
         <div style="flex:1;min-width:220px;">
           <div style="font-size:0.78rem;color:var(--gold-primary);margin-bottom:6px;">اختر شركة الشحن</div>
@@ -1112,7 +1184,14 @@
       <div class="shipping-admin-bar liquid-glass" style="flex-direction:column;align-items:stretch;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
           <span style="font-size:0.82rem;color:var(--gold-light);">المحافظات التابعة لهذه الشركة:</span>
-          <input id="branch-filter-input" type="search" class="inp" style="max-width:280px;padding:8px 14px;" placeholder="بحث سريع في الفروع...">
+          <div class="shipping-filter-controls">
+            <select id="branch-delivery-filter" class="inp" style="width:auto;min-width:155px;padding:7px 12px;font-size:0.84rem;">
+              <option value="all">الديليفري: الكل</option>
+              <option value="متوفر">ديليفري متوفر فقط</option>
+              <option value="غير متوفر">ديليفري غير متوفر</option>
+            </select>
+            <input id="branch-filter-input" type="search" class="inp" style="max-width:270px;padding:8px 14px;" placeholder="بحث بالفرع أو رقم المركز أو الهاتف...">
+          </div>
         </div>
         <div id="gov-pills" class="pill-row" style="margin-bottom:0;"></div>
       </div>
@@ -1658,10 +1737,700 @@
                 { "branch": "الفرع الثاني - المنطقة الصناعية", "address": "الشارع الرئيسي", "phone": "0989555887" }
               ]
             }
+          },
+          {
+            "id": "alfares-centers-82",
+            "company": "مراكز الشحن والديليفري المعتمدة (جميع المحافظات)",
+            "governorates": {
+              "إدلب": [
+                {
+                  "branch": "ادلب (مركز #5555)",
+                  "centerCode": "5555",
+                  "address": "ادلب • الديليفري: غير متوفر",
+                  "hours": "",
+                  "delivery": "غير متوفر",
+                  "phone": "123123123"
+                },
+                {
+                  "branch": "ادلب الحي الشمالي (مركز #1)",
+                  "centerCode": "1",
+                  "address": "الحي الشمالي - جانب ألبسة البستاني داخل الصالة الاقتصادية الأوربية • الديليفري: متوفر",
+                  "hours": "10 صباحاً - 8 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "+963984428635"
+                },
+                {
+                  "branch": "اريحا (مركز #78)",
+                  "centerCode": "78",
+                  "address": "أريحا شرق جامع بلال مقابل مول عبيدو • الديليفري: متوفر",
+                  "hours": "12:00 - 5:00",
+                  "delivery": "متوفر",
+                  "phone": "0945070375"
+                },
+                {
+                  "branch": "جسر الشغور (مركز #60)",
+                  "centerCode": "60",
+                  "address": "الصومعة جانب بوظة جراد • الديليفري: متوفر",
+                  "hours": "9 صباحاً - 7 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0933254685"
+                },
+                {
+                  "branch": "حزانو (مركز #142)",
+                  "centerCode": "142",
+                  "address": "دوار حزانو شارع البازار 100 متر ع اليسار إكسبريس السلام • الديليفري: متوفر",
+                  "hours": "7 صباحاً - 3 ظهراً، ومن 4 ظهراً - 8 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0984085823"
+                },
+                {
+                  "branch": "خان شيخون (مركز #19)",
+                  "centerCode": "19",
+                  "address": "جانب كازية ادريس • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0930874292"
+                },
+                {
+                  "branch": "خان شيخون مكتب ادريس (مركز #131)",
+                  "centerCode": "131",
+                  "address": "شركة ادريس غرب جامع الروضة بـ 100 متر بداية نزلة الكراج • الديليفري: غير متوفر",
+                  "hours": "",
+                  "delivery": "غير متوفر",
+                  "phone": "0933012138"
+                },
+                {
+                  "branch": "دركوش (مركز #189)",
+                  "centerCode": "189",
+                  "address": "دركوش - الغربية - مقابل مركز النورس • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0996063103"
+                },
+                {
+                  "branch": "سراقب (مركز #97)",
+                  "centerCode": "97",
+                  "address": "دوار السوق شرق محل جمعة المرديخي محل بصريات فراس • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0945994020"
+                },
+                {
+                  "branch": "سرمدا (مركز #96)",
+                  "centerCode": "96",
+                  "address": "دوار سرمدا الكبير خلف مطعم ابو عمر • الديليفري: متوفر",
+                  "hours": "9 صباحاً - 5:30 عصراً",
+                  "delivery": "متوفر",
+                  "phone": "0962945417"
+                },
+                {
+                  "branch": "سرمدا باب الهوى (مركز #60)",
+                  "centerCode": "60",
+                  "address": "ساحة باب الهوى القديمة شركة داوود للشحن الدولي • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0968313790"
+                },
+                {
+                  "branch": "سلقين (مركز #7)",
+                  "centerCode": "7",
+                  "address": "صالة زيدو مقابل قرنفل • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "+306998509228"
+                },
+                {
+                  "branch": "كفر تخاريم (مركز #80)",
+                  "centerCode": "80",
+                  "address": "كفر تخاريم دوار الساعة • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0994377480"
+                },
+                {
+                  "branch": "معرة النعمان (مركز #75)",
+                  "centerCode": "75",
+                  "address": "شارع الكورنيش دخلة الدكتور مازن سعود جانب حلويات ومعجنات الخشان • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0939719618"
+                },
+                {
+                  "branch": "معرة مصرين (مركز #123)",
+                  "centerCode": "123",
+                  "address": "معرتمصرين بناية حمدو حجو شمال مجموعة دبي 50 متر الخياط ابو ناصيف • الديليفري: متوفر",
+                  "hours": "من بعد صلاة الظهر إلى صلاة المغرب",
+                  "delivery": "متوفر",
+                  "phone": "0998072593"
+                }
+              ],
+              "الحسكة": [
+                {
+                  "branch": "الحسكة (مركز #202)",
+                  "centerCode": "202",
+                  "address": "ساحة الحرية مقابل بنك التمويل الدولي بناية المسلط • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0962457340"
+                },
+                {
+                  "branch": "القامشلي (مركز #201)",
+                  "centerCode": "201",
+                  "address": "القامشلي الشارع العام غرب دوار عفرين بـ 50 متر شركة براكو كرم للشحن • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0984487359"
+                }
+              ],
+              "الرقة": [
+                {
+                  "branch": "الرقة التوسعية (مركز #154)",
+                  "centerCode": "154",
+                  "address": "خلف بناية الجميلي مقابل صيدلية ريم اسماعيل علي المحل دليفري ابشر • الديليفري: متوفر",
+                  "hours": "11 صباحاً - 6 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "+963985708491"
+                },
+                {
+                  "branch": "الطبقة (مركز #151)",
+                  "centerCode": "151",
+                  "address": "الطبقة الشارع الرئيسي مقابل حلويات ومعجنات النور • الديليفري: متوفر",
+                  "hours": "9 صباحاً - 6 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0983199187"
+                },
+                {
+                  "branch": "المنصورة (مركز #152)",
+                  "centerCode": "152",
+                  "address": "المنصورة الطريق العام جانب كهرباء الواصل للتجارة العامة • الديليفري: متوفر",
+                  "hours": "9 صباحاً - 5 ظهراً",
+                  "delivery": "متوفر",
+                  "phone": "0980143167"
+                }
+              ],
+              "القنيطرة": [
+                {
+                  "branch": "خان أرنبة (مركز #108)",
+                  "centerCode": "108",
+                  "address": "خان أرنبة الدوار المؤسسة العسكرية سابقاً جانب بن الشامي • الديليفري: متوفر",
+                  "hours": "10 صباحاً - 10 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0983825442"
+                },
+                {
+                  "branch": "متوقف سعسع (مركز #89)",
+                  "centerCode": "89",
+                  "address": "سعسع الشارع العام بعد مفرق كناكر بـ 200 متر باتجاه القنيطرة • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0980241945"
+                }
+              ],
+              "اللاذقية": [
+                {
+                  "branch": "اللاذقية (مركز #145)",
+                  "centerCode": "145",
+                  "address": "شارع بور سعيد، مقابل قوس النصر تماماً عالشارع الرئيسي بجانب مخبز الزهراء • الديليفري: متوفر",
+                  "hours": "10 صباحاً - 6 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0997710680"
+                },
+                {
+                  "branch": "اللاذقية الرمل الجنوبي (مركز #136)",
+                  "centerCode": "136",
+                  "address": "الرمل الجنوبي ساحة السرفيس مركز جوال كوم للاتصالات • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0996257601"
+                },
+                {
+                  "branch": "اللاذقية طريق الحرش (مركز #41)",
+                  "centerCode": "41",
+                  "address": "طريق الحرش فيتامينات السلام قرب شركة زمزم للحوالات المالية • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0940398003"
+                },
+                {
+                  "branch": "جبلة (مركز #45)",
+                  "centerCode": "45",
+                  "address": "العمارة مقابل سيريتيل المركز الأوربي • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0993328515"
+                }
+              ],
+              "حلب": [
+                {
+                  "branch": "اعزاز (مركز #77)",
+                  "centerCode": "77",
+                  "address": "اعزاز بعد فرن الصفابي 200 م اتجاه الشرق جانب مجمع الأمين للحوم • الديليفري: متوفر",
+                  "hours": "9 صباحاً - 12 ليلاً",
+                  "delivery": "متوفر",
+                  "phone": "0994714963"
+                },
+                {
+                  "branch": "اعزاز الكفين (مركز #3)",
+                  "centerCode": "3",
+                  "address": "قبلي دوار كفين بعد 200 متر جنب مطعم خبز سخنة • الديليفري: متوفر",
+                  "hours": "8 صباحاً - 2:30 ليلاً",
+                  "delivery": "متوفر",
+                  "phone": "+905316710337"
+                },
+                {
+                  "branch": "الباب (مركز #105)",
+                  "centerCode": "105",
+                  "address": "شارع جامع النصر على بعد 150م شرقي حديقة سنتر مقابل الطالب للأدوات المنزلية • الديليفري: متوفر",
+                  "hours": "10 صباحاً - 4 عصراً",
+                  "delivery": "متوفر",
+                  "phone": "+447472877551"
+                },
+                {
+                  "branch": "الجميلية (مركز #117)",
+                  "centerCode": "117",
+                  "address": "الجميلية أمام الصالة الرياضية مدخل مديرية الأوقاف • الديليفري: متوفر",
+                  "hours": "12 ظهراً - 8 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0933487948"
+                },
+                {
+                  "branch": "حلب المعادي (مركز #24)",
+                  "centerCode": "24",
+                  "address": "حلب المعادي - جانب مسجد الحسن والحسين • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0944926382"
+                },
+                {
+                  "branch": "حلب سيف الدولة (مركز #146)",
+                  "centerCode": "146",
+                  "address": "سيف الدولة مفرق زينو أول مفرق على اليمين • الديليفري: متوفر",
+                  "hours": "10 صباحاً - 7 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0949728107"
+                },
+                {
+                  "branch": "دير حافر (مركز #151)",
+                  "centerCode": "151",
+                  "address": "دير حافر شارع الـ 16 معرض أفاميا للدراجات النارية • الديليفري: متوفر",
+                  "hours": "8:30 صباحاً - 5 عصراً",
+                  "delivery": "متوفر",
+                  "phone": "0988135887"
+                },
+                {
+                  "branch": "عفرين (مركز #106)",
+                  "centerCode": "106",
+                  "address": "مدخل سوق الهال القديم من الطرف الشمالي ابو محمد النعيمي • الديليفري: متوفر",
+                  "hours": "7 صباحاً - 11 ليلاً",
+                  "delivery": "متوفر",
+                  "phone": "0964990784"
+                },
+                {
+                  "branch": "مارع (مركز #138)",
+                  "centerCode": "138",
+                  "address": "شارع المفروشات معرض الشامي للأدوات الكهربائية • الديليفري: متوفر",
+                  "hours": "10 صباحاً - 10 مساءً، عطلة الجمعة",
+                  "delivery": "متوفر",
+                  "phone": "+19302832394"
+                },
+                {
+                  "branch": "منبج (مركز #18)",
+                  "centerCode": "18",
+                  "address": "منبج السرب مقابل شركة البياع بالصدر • الديليفري: متوفر",
+                  "hours": "8 صباحاً - 8 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0993262280"
+                }
+              ],
+              "حماة": [
+                {
+                  "branch": "حماه (مركز #116)",
+                  "centerCode": "116",
+                  "address": "حماه كرم الحوراني جانب صيدلية أكرم الصباغ مقابل فرن الروضة • الديليفري: متوفر",
+                  "hours": "11 صباحاً - 4 عصراً",
+                  "delivery": "متوفر",
+                  "phone": "0943926101"
+                },
+                {
+                  "branch": "حماه الحاضر (مركز #196)",
+                  "centerCode": "196",
+                  "address": "حماه الحاضر الكبير مقابل جامع البحصة • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0988357370"
+                },
+                {
+                  "branch": "سلحب (مركز #90)",
+                  "centerCode": "90",
+                  "address": "شارع الحرية مقابل مركز مازن الهدر • الديليفري: متوفر",
+                  "hours": "9 صباحاً - 2:30 ظهراً، ومن 6 عصراً - 8:30 ليلاً",
+                  "delivery": "متوفر",
+                  "phone": "0947681719"
+                },
+                {
+                  "branch": "قلعة المضيق (مركز #91)",
+                  "centerCode": "91",
+                  "address": "الشارع العام جنوب مطعم البوادي • الديليفري: متوفر",
+                  "hours": "9 صباحاً - 8 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "+306999161012"
+                },
+                {
+                  "branch": "محردة (مركز #156)",
+                  "centerCode": "156",
+                  "address": "السوق شرق دوار الطابات بـ 50 متر بناء دومط التجاري داخل العبارة (يرجى اصطحاب صورة عن الهوية الشخصية) • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0984618719"
+                },
+                {
+                  "branch": "مصياف (مركز #100)",
+                  "centerCode": "100",
+                  "address": "مصياف - الحي الشمالي بجانب موقف القدموس • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0997238575"
+                }
+              ],
+              "حمص": [
+                {
+                  "branch": "الرستن (مركز #25)",
+                  "centerCode": "25",
+                  "address": "الرستن الفوقاني شمال فرن العمري شمال فرن الطير جانب معجنات ابو محمود • الديليفري: متوفر",
+                  "hours": "10 صباحاً - 6 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0938058238"
+                },
+                {
+                  "branch": "القصير (مركز #126)",
+                  "centerCode": "126",
+                  "address": "مقابل الهرم مؤسسة الحاج ماهر نعمة مبيع قطع سيارات كوري • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0952106879"
+                },
+                {
+                  "branch": "تلكلخ (مركز #61)",
+                  "centerCode": "61",
+                  "address": "برج السرايا التجاري - جانب شركة الفؤاد للحوالات المالية • الديليفري: متوفر",
+                  "hours": "9:30 صباحاً - 4 ظهراً",
+                  "delivery": "متوفر",
+                  "phone": "0940525222"
+                },
+                {
+                  "branch": "حمص الخالدية (مركز #179)",
+                  "centerCode": "179",
+                  "address": "الخالدية بعد جامع النور بـ 100 متر جانب مخبز عمرين مكتب شركة العنكبوت • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0935340650"
+                },
+                {
+                  "branch": "حمص الدبلان (مركز #195)",
+                  "centerCode": "195",
+                  "address": "مفرق بوابة حلب شارع مشفى الشفاء جانب وكالة بومبيلو للألبسة مقابل مدرسة سكينة • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0939624870"
+                },
+                {
+                  "branch": "حمص دوار الفاخورة (مركز #99)",
+                  "centerCode": "99",
+                  "address": "دوار الفاخورة شارع دلال نشواتي مقابل مطعم الصالح • الديليفري: غير متوفر",
+                  "hours": "10 صباحاً - 4 ظهراً",
+                  "delivery": "غير متوفر",
+                  "phone": "+963969264528"
+                },
+                {
+                  "branch": "حمص ضاحية الوليد (مركز #160)",
+                  "centerCode": "160",
+                  "address": "ضاحية الوليد جانب ماركة النعيمي • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0935298116"
+                },
+                {
+                  "branch": "حمص كرم الشامي (مركز #166)",
+                  "centerCode": "166",
+                  "address": "حمص كرم الشامي قرب جامع الأخبار بجانب بن الضياء • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "+963969264528"
+                }
+              ],
+              "درعا": [
+                {
+                  "branch": "جاسم (مركز #106)",
+                  "centerCode": "106",
+                  "address": "درعا - جاسم غربي دوار أبي تمام بـ 300 م • الديليفري: متوفر",
+                  "hours": "9 صباحاً - 6 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0932174246"
+                },
+                {
+                  "branch": "درعا (مركز #128)",
+                  "centerCode": "128",
+                  "address": "درعا المدينة سوق الشهداء بجانب الفؤاد للصرافة مباشرة • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0992003480"
+                },
+                {
+                  "branch": "درعا حي المطار (مركز #193)",
+                  "centerCode": "193",
+                  "address": "درعا المدينة حي المطار مقابل جمعية البر والخدمات الاجتماعية • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0939186801 / 0941589725"
+                },
+                {
+                  "branch": "طفس (مركز #110)",
+                  "centerCode": "110",
+                  "address": "طفس الحي الغربي الطريق العام شرق سوق الهال بـ 200 متر • الديليفري: متوفر",
+                  "hours": "9 صباحاً - 5:30 ظهراً",
+                  "delivery": "متوفر",
+                  "phone": "0995787529"
+                }
+              ],
+              "دمشق": [
+                {
+                  "branch": "الحريقة (مركز #168)",
+                  "centerCode": "168",
+                  "address": "خان نور الدين الشهيد الطابق الأرضي • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0934898467 / 0933962628"
+                },
+                {
+                  "branch": "الدويلعة (مركز #140)",
+                  "centerCode": "140",
+                  "address": "دويلعة كباس حارة العريضة دخلة صيدلية كاترين بركات • الديليفري: متوفر",
+                  "hours": "10 صباحاً - 10 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0959813983"
+                },
+                {
+                  "branch": "الزاهرة (مركز #121)",
+                  "centerCode": "121",
+                  "address": "الزاهرة الفرن الآلي أول طريق دف الشوك جانب الفؤاد داخل مركز العمر للاتصالات • الديليفري: متوفر",
+                  "hours": "10:30 صباحاً - 8 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0983715761"
+                },
+                {
+                  "branch": "الضاحية (مركز #184)",
+                  "centerCode": "184",
+                  "address": "العنوان غير محدد • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": ""
+                },
+                {
+                  "branch": "المرجة (مركز #200)",
+                  "centerCode": "200",
+                  "address": "دمشق ساحة المرجة بناء فندق نجمة الشرق الطابق الأول • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "+963 993 291 203"
+                },
+                {
+                  "branch": "دليفري دمشق (مركز #200)",
+                  "centerCode": "200",
+                  "address": "العنوان غير محدد • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": ""
+                },
+                {
+                  "branch": "ركن الدين (مركز #101)",
+                  "centerCode": "101",
+                  "address": "ركن الدين، جسر النحاس، عند تجمع الفانات متجر أبشر • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0983653332"
+                },
+                {
+                  "branch": "شارع بغداد (مركز #135)",
+                  "centerCode": "135",
+                  "address": "شارع بغداد خلف جامع الفاروق جادة النحلاوي • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0994702613"
+                },
+                {
+                  "branch": "شارع بغداد 1 (مركز #235)",
+                  "centerCode": "235",
+                  "address": "شارع بغداد خلف جامع الفاروق جادة النحلاوي • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0994702613"
+                },
+                {
+                  "branch": "ضاحية حرستا (مركز #177)",
+                  "centerCode": "177",
+                  "address": "العنوان غير محدد • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": ""
+                },
+                {
+                  "branch": "مساكن برزة (مركز #34)",
+                  "centerCode": "34",
+                  "address": "الشارع الرئيسي محل دعمش جانب جامع ابراهيم خليل • الديليفري: متوفر",
+                  "hours": "9 صباحاً - 9 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0956967865"
+                }
+              ],
+              "دير الزور": [
+                {
+                  "branch": "الميادين (مركز #160)",
+                  "centerCode": "160",
+                  "address": "الميادين الشارع العام مقابل سفريات فرح (التوصيل ضمن الميادين فقط) • الديليفري: متوفر",
+                  "hours": "8:30 صباحاً - 5 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0996617125"
+                },
+                {
+                  "branch": "دير الزور (مركز #157)",
+                  "centerCode": "157",
+                  "address": "حي الجورة شارع الوادي نهاية الحارة المقابلة لصيدلية الأسيل • الديليفري: متوفر",
+                  "hours": "9 صباحاً - 3 ظهراً",
+                  "delivery": "متوفر",
+                  "phone": "0930749867 / 0962188132"
+                },
+                {
+                  "branch": "ميادين غير مفعل (مركز #999)",
+                  "centerCode": "999",
+                  "address": "العنوان غير محدد • الديليفري: غير متوفر",
+                  "hours": "",
+                  "delivery": "غير متوفر",
+                  "phone": ""
+                }
+              ],
+              "ريف دمشق": [
+                {
+                  "branch": "السيدة زينب (مركز #139)",
+                  "centerCode": "139",
+                  "address": "السيدة زينب جانب البلدية خلف محل الهرم للحوالات • الديليفري: غير متوفر",
+                  "hours": "",
+                  "delivery": "غير متوفر",
+                  "phone": "0991083740"
+                },
+                {
+                  "branch": "القطيفة (مركز #15)",
+                  "centerCode": "15",
+                  "address": "مقابل بلدية القطيفة • الديليفري: متوفر",
+                  "hours": "9:30 صباحاً - 9:30 ليلاً",
+                  "delivery": "متوفر",
+                  "phone": "0931686123"
+                },
+                {
+                  "branch": "الكسوة (مركز #154)",
+                  "centerCode": "154",
+                  "address": "كسوة دوار العلم جانب صيدلية نور الصادق • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0937075229"
+                },
+                {
+                  "branch": "النبك (مركز #109)",
+                  "centerCode": "109",
+                  "address": "النبك - طريق حمص بناء السنكري - محل انتلجنت • الديليفري: متوفر",
+                  "hours": "9 صباحاً - 10 ليلاً",
+                  "delivery": "متوفر",
+                  "phone": "0996112420"
+                },
+                {
+                  "branch": "جديدة عرطوز البلد (مركز #197)",
+                  "centerCode": "197",
+                  "address": "جديدة عرطوز شارع طارق بن زياد بجانب القدموس مقابل مستر خدمات • الديليفري: متوفر",
+                  "hours": "11 صباحاً - 3 ظهراً، ومن 4 - 9 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "+963 994 814 530"
+                },
+                {
+                  "branch": "جرمانا (مركز #141)",
+                  "centerCode": "141",
+                  "address": "جرمانا امتداد شارع الخضر جنب منظفات وتار بالدخلة ثاني محل ع اليمين • الديليفري: غير متوفر",
+                  "hours": "10 صباحاً - 6 مساءً، عطلة الجمعة",
+                  "delivery": "غير متوفر",
+                  "phone": "0983780520"
+                },
+                {
+                  "branch": "حرستا (مركز #118)",
+                  "centerCode": "118",
+                  "address": "حرستا دوار الثانوية • الديليفري: متوفر",
+                  "hours": "12 ظهراً - 10 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "0960997769"
+                },
+                {
+                  "branch": "داريا (مركز #148)",
+                  "centerCode": "148",
+                  "address": "داريا الدخلة المقابلة لمديرية المنطقة بعد مفرق مدرسة رياض الصالحين المدرسة التاسعة سابقاً مكتبة داريا سنتر • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0944645781"
+                },
+                {
+                  "branch": "سعسع (مركز #196)",
+                  "centerCode": "196",
+                  "address": "الطريق العام جانب مفرق شورا • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "+963 988 449 202"
+                },
+                {
+                  "branch": "يلدا (مركز #184)",
+                  "centerCode": "184",
+                  "address": "ريف دمشق يلدا بعد الجامع القديم 50 متر دخلة تكييف وتبريد الأدلبي • الديليفري: متوفر",
+                  "hours": "2 ظهراً - 8 مساءً",
+                  "delivery": "متوفر",
+                  "phone": "095 266 981"
+                }
+              ],
+              "طرطوس": [
+                {
+                  "branch": "بانياس (مركز #53)",
+                  "centerCode": "53",
+                  "address": "القصور الجنوبي مقابل الثانوية الصناعية • الديليفري: متوفر",
+                  "hours": "9 صباحاً - 3 ظهراً",
+                  "delivery": "متوفر",
+                  "phone": "0944435572"
+                },
+                {
+                  "branch": "صافيتا (مركز #143)",
+                  "centerCode": "143",
+                  "address": "صافيتا مقابل نزلة الكراج معرض سيلين ستايل للأدوات المنزلية • الديليفري: متوفر",
+                  "hours": "8 صباحاً - 3 ظهراً",
+                  "delivery": "متوفر",
+                  "phone": "0981332906"
+                },
+                {
+                  "branch": "طرطوس (مركز #194)",
+                  "centerCode": "194",
+                  "address": "المشروع السادس خلف برج الأخضر شرق حديقة ميسلون جانب صيدلية جيهان • الديليفري: متوفر",
+                  "hours": "",
+                  "delivery": "متوفر",
+                  "phone": "0939781236"
+                },
+                {
+                  "branch": "طرطوس البرانية (مركز #102)",
+                  "centerCode": "102",
+                  "address": "طرطوس البرانية خلف الفرن الآلي محلات العودية • الديليفري: متوفر",
+                  "hours": "10 صباحاً - 6 عصراً",
+                  "delivery": "متوفر",
+                  "phone": "0955449752"
+                }
+              ]
+            }
           }
         ]
       }
     };
+
+    const NEW_82_CENTERS_CARRIER = SEED_DATA.shipping.carriers[SEED_DATA.shipping.carriers.length - 1];
 
     /* =========================================================================
        2. STATE & HELPERS
@@ -1673,6 +2442,7 @@
       selectedCarrierIdx: 0,
       selectedGov: "",
       branchSearch: "",
+      branchDeliveryFilter: "all",
       productFilterCat: "الكل",
       productSearch: "",
       activeModalSave: null,
@@ -1920,6 +2690,9 @@
       }
       await fetchMediaLibrary();
       renderAll();
+      if (!hasNew82CentersInShipping()) {
+        showToast("ملاحظة: الـ 82 مركزاً الجديدة جاهزة في تبويب «فروع الشحن» لدمجها وحفظها في الموقع الأساسي بضغطة واحدة ✦", "info");
+      }
     }
 
     async function fetchMediaLibrary() {
@@ -2766,14 +3539,68 @@
       });
     }
 
+    function stripInlineDeliverySuffix(addr) {
+      return String(addr || "").replace(/\s*•\s*الديليفري:\s*(متوفر|غير متوفر)\s*$/u, "").trim();
+    }
+
+    function hasNew82CentersInShipping() {
+      const carriers = (state.data.shipping && state.data.shipping.carriers) || [];
+      return carriers.some((c) => c && (c.id === NEW_82_CENTERS_CARRIER.id || c.company === NEW_82_CENTERS_CARRIER.company));
+    }
+
+    function updateSyncCentersBanner() {
+      const banner = document.getElementById("sync-centers-banner");
+      const titleEl = document.getElementById("sync-banner-title");
+      const descEl = document.getElementById("sync-banner-desc");
+      const btn = document.getElementById("btn-merge-82-centers");
+      if (!banner || !btn) return;
+      const exists = hasNew82CentersInShipping();
+      banner.classList.toggle("synced", exists);
+      if (exists) {
+        titleEl.textContent = "✓ المراكز الـ 82 الجديدة مدمجة وجاهزة في دليل الشحن";
+        descEl.textContent = "تم دمج جميع الـ 82 مركزاً ضمن 13 محافظة إلى جانب الشركات السابقة. يمكنك إعادة المزامنة أو الضغط على «حفظ دليل الشحن» في أي وقت لتحديث الموقع الأساسي.";
+        btn.textContent = "تحديث ومزامنة المراكز مع الموقع الأساسي";
+        btn.className = "btn btn-glass btn-sm";
+      } else {
+        titleEl.textContent = "✦ تحديث المراكز الـ 82 الجديدة في الموقع الأساسي";
+        descEl.textContent = "لم تُضف الـ 82 مركزاً إلى بياناتك الحيّة على Cloudflare KV بعد — اضغط الزر لدمجها تلقائياً دون حذف أو تعديل أي شركة أو فرع حالي، وحفظها فوراً لتظهر في الموقع الأساسي والطلبات والفواتير.";
+        btn.textContent = "✦ دمج الـ 82 مركزاً وحفظها بالموقع الأساسي";
+        btn.className = "btn btn-gold";
+      }
+    }
+
+    async function mergeAndSync82Centers(btnEl) {
+      if (!state.data.shipping || !Array.isArray(state.data.shipping.carriers)) {
+        state.data.shipping = { carriers: [] };
+      }
+      const carriers = state.data.shipping.carriers;
+      const existingIdx = carriers.findIndex((c) => c && (c.id === NEW_82_CENTERS_CARRIER.id || c.company === NEW_82_CENTERS_CARRIER.company));
+      const freshCopy = structuredClone(NEW_82_CENTERS_CARRIER);
+      if (existingIdx >= 0) {
+        carriers[existingIdx] = freshCopy;
+        state.selectedCarrierIdx = existingIdx;
+      } else {
+        carriers.push(freshCopy);
+        state.selectedCarrierIdx = carriers.length - 1;
+      }
+      state.selectedGov = "";
+      renderShipping();
+      updateCounts();
+      if (typeof renderAdminOrders === "function") renderAdminOrders();
+      await saveSection("shipping", btnEl);
+      updateSyncCentersBanner();
+    }
+
     function renderShipping() {
+      updateSyncCentersBanner();
       const carriers = (state.data.shipping && state.data.shipping.carriers) || [];
       if (state.selectedCarrierIdx >= carriers.length) state.selectedCarrierIdx = 0;
 
       const carrierPills = document.getElementById("carrier-pills");
-      carrierPills.innerHTML = carriers.map((c, i) => `
-        <button type="button" class="pill-item ${i === state.selectedCarrierIdx ? "active" : ""}" data-carrier-idx="${i}">${esc(c.company)}</button>
-      `).join("");
+      carrierPills.innerHTML = carriers.map((c, i) => {
+        const count = Object.values(c.governorates || {}).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
+        return `<button type="button" class="pill-item ${i === state.selectedCarrierIdx ? "active" : ""}" data-carrier-idx="${i}">${esc(c.company)} <span class="font-num" style="opacity:0.78;">(${count})</span></button>`;
+      }).join("");
 
       const activeCarrier = carriers[state.selectedCarrierIdx];
       const govPills = document.getElementById("gov-pills");
@@ -2789,36 +3616,59 @@
       if (!govNames.includes(state.selectedGov)) state.selectedGov = govNames[0] || "";
 
       govPills.innerHTML = govNames.map((g) => `
-        <button type="button" class="pill-item ${g === state.selectedGov ? "active" : ""}" data-gov-name="${esc(g)}">${esc(g)} (${activeCarrier.governorates[g].length})</button>
+        <button type="button" class="pill-item ${g === state.selectedGov ? "active" : ""}" data-gov-name="${esc(g)}">${esc(g)} (${(activeCarrier.governorates[g] || []).length})</button>
       `).join("");
 
       const branches = (activeCarrier.governorates && activeCarrier.governorates[state.selectedGov]) || [];
       const q = state.branchSearch.trim().toLowerCase();
+      const delivFilter = state.branchDeliveryFilter || "all";
       const filtered = branches
         .map((b, originalIdx) => ({ ...b, originalIdx }))
-        .filter((b) => !q || (b.branch || "").toLowerCase().includes(q) || (b.address || "").toLowerCase().includes(q) || (b.phone || "").includes(q));
+        .filter((b) => {
+          if (delivFilter !== "all" && (b.delivery || "") !== delivFilter) return false;
+          if (!q) return true;
+          const hay = `${b.branch || ""} ${b.centerCode || ""} ${b.address || ""} ${b.phone || ""} ${b.delivery || ""}`.toLowerCase();
+          return hay.includes(q);
+        });
 
       if (!filtered.length) {
-        branchesWrap.innerHTML = `<div class="settings-section liquid-glass" style="grid-column:1/-1;text-align:center;">لا توجد فروع مطابقة في هذه المحافظة</div>`;
+        branchesWrap.innerHTML = `<div class="settings-section liquid-glass" style="grid-column:1/-1;text-align:center;">لا توجد فروع مطابقة لخيارات البحث أو الفلترة الحالية</div>`;
         return;
       }
 
-      branchesWrap.innerHTML = filtered.map((b) => `
+      branchesWrap.innerHTML = filtered.map((b) => {
+        const cleanAddr = stripInlineDeliverySuffix(b.address);
+        const displayAddr = cleanAddr && cleanAddr !== "العنوان غير محدد" ? cleanAddr : "";
+        const phoneText = (b.phone || "").trim();
+        const deliv = (b.delivery || "").trim();
+        const delivBadge = deliv
+          ? `<span class="delivery-pill ${deliv === "متوفر" ? "is-available" : "is-unavailable"}">${deliv === "متوفر" ? "✓" : "✕"} الديليفري: ${esc(deliv)}</span>`
+          : "";
+        const codeBadge = b.centerCode
+          ? `<span class="center-code-pill">مركز #${esc(b.centerCode)}</span>`
+          : "";
+
+        return `
         <article class="item-card liquid-glass">
           <div class="item-card-body">
             <div class="item-card-meta">
               <span>${esc(state.selectedGov)}</span>
-              <span class="font-num" dir="ltr">${esc(b.phone || "بدون هاتف")}</span>
+              <span class="font-num" dir="ltr">${phoneText ? esc(phoneText) : "بدون هاتف"}</span>
             </div>
             <h3 class="item-card-title">${esc(b.branch)}</h3>
-            <p class="item-card-desc">${esc(b.address)}${b.hours ? `<br><span style="color:var(--gold-light);">الدوام: ${esc(b.hours)}</span>` : ""}</p>
+            ${(codeBadge || delivBadge) ? `<div class="branch-badges-row">${codeBadge}${delivBadge}</div>` : ""}
+            <p class="item-card-desc">
+              ${displayAddr ? esc(displayAddr) : `<span style="opacity:0.65;">العنوان غير محدد</span>`}
+              ${b.hours ? `<br><span style="color:var(--gold-light);">الدوام: ${esc(b.hours)}</span>` : ""}
+            </p>
             <div class="item-card-footer">
               <button type="button" class="btn btn-glass btn-sm" data-edit-branch="${b.originalIdx}">تعديل</button>
               <button type="button" class="btn btn-danger btn-sm" data-del-branch="${b.originalIdx}">حذف</button>
             </div>
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
       bindGlassHover();
     }
 
@@ -2830,29 +3680,53 @@
       }
       const list = carrier.governorates[state.selectedGov];
       const isNew = branchIdx < 0;
-      const item = isNew ? { branch: "", address: "", hours: "", phone: "" } : structuredClone(list[branchIdx]);
+      const item = isNew
+        ? { branch: "", centerCode: "", address: "", hours: "", delivery: "", phone: "" }
+        : structuredClone(list[branchIdx]);
+      const cleanAddr = stripInlineDeliverySuffix(item.address);
+      const editableAddr = cleanAddr === "العنوان غير محدد" ? "" : cleanAddr;
       const body = `
-        <div class="field"><label>اسم الفرع</label><input id="eb-name" class="inp" value="${esc(item.branch)}"></div>
-        <div class="field"><label>العنوان التفصيلي</label><textarea id="eb-addr" class="inp">${esc(item.address)}</textarea></div>
         <div class="grid-2">
+          <div class="field"><label>اسم الفرع / المركز</label><input id="eb-name" class="inp" value="${esc(item.branch)}"></div>
+          <div class="field"><label>رقم المركز (اختياري)</label><input id="eb-code" class="inp font-num" dir="ltr" placeholder="مثال: 145" value="${esc(item.centerCode || "")}"></div>
+        </div>
+        <div class="field"><label>العنوان التفصيلي</label><textarea id="eb-addr" class="inp" placeholder="اتركه فارغاً إذا كان غير محدد">${esc(editableAddr)}</textarea></div>
+        <div class="grid-3">
           <div class="field"><label>ساعات الدوام (اختياري)</label><input id="eb-hours" class="inp" value="${esc(item.hours || "")}"></div>
+          <div class="field">
+            <label>حالة الديليفري</label>
+            <select id="eb-delivery" class="inp">
+              <option value="" ${!item.delivery ? "selected" : ""}>— غير محدد —</option>
+              <option value="متوفر" ${item.delivery === "متوفر" ? "selected" : ""}>متوفر</option>
+              <option value="غير متوفر" ${item.delivery === "غير متوفر" ? "selected" : ""}>غير متوفر</option>
+            </select>
+          </div>
           <div class="field"><label>رقم الهاتف (اختياري)</label><input id="eb-phone" class="inp font-num" dir="ltr" value="${esc(item.phone || "")}"></div>
         </div>
       `;
       openEditorModal(isNew ? `إضافة فرع في ${state.selectedGov}` : "تعديل الفرع", body, () => {
+        const rawAddr = document.getElementById("eb-addr").value.trim();
+        const delivery = document.getElementById("eb-delivery").value.trim();
+        const code = document.getElementById("eb-code").value.trim();
+        const finalAddr = delivery
+          ? `${rawAddr || "العنوان غير محدد"} • الديليفري: ${delivery}`
+          : rawAddr;
         const obj = {
           branch: document.getElementById("eb-name").value.trim() || "فرع جديد",
-          address: document.getElementById("eb-addr").value.trim(),
+          address: finalAddr,
           phone: document.getElementById("eb-phone").value.trim()
         };
+        if (code) obj.centerCode = code;
+        if (delivery) obj.delivery = delivery;
         const hrs = document.getElementById("eb-hours").value.trim();
         if (hrs || "hours" in item) obj.hours = hrs;
         if (isNew) list.push(obj);
         else list[branchIdx] = obj;
         renderShipping();
         updateCounts();
+        if (typeof renderAdminOrders === "function") renderAdminOrders();
         closeEditorModal();
-        showToast("تم تحديث الفرع محلياً — اضغط «حفظ دليل الشحن»", "info");
+        showToast("تم تحديث الفرع محلياً — اضغط «حفظ دليل الشحن» لنشره على الموقع الأساسي", "info");
       });
     }
 
@@ -3027,7 +3901,8 @@
       // Topbar Actions
       document.getElementById("btn-save-all").addEventListener("click", (e) => saveSection("all", e.currentTarget));
       document.getElementById("btn-seed-default").addEventListener("click", () => {
-        askConfirm("تهيئة البيانات الافتراضية", "سيتم رفع البيانات الافتراضية (بما فيها الـ 55 فرع شحن) إلى Cloudflare KV. هل تريد المتابعة؟", async () => {
+        const totalSeedBranches = SEED_DATA.shipping.carriers.reduce((s, c) => s + Object.values(c.governorates || {}).reduce((a, arr) => a + arr.length, 0), 0);
+        askConfirm("تهيئة البيانات الافتراضية", `سيتم رفع البيانات الافتراضية (بما فيها الـ ${totalSeedBranches} فرع ومركز شحن) إلى Cloudflare KV. هل تريد المتابعة؟`, async () => {
           state.data = structuredClone(SEED_DATA);
           renderAll();
           await saveSection("all", document.getElementById("btn-seed-default"));
@@ -3188,6 +4063,13 @@
       document.getElementById("branch-filter-input").addEventListener("input", (e) => {
         state.branchSearch = e.target.value;
         renderShipping();
+      });
+      document.getElementById("branch-delivery-filter").addEventListener("change", (e) => {
+        state.branchDeliveryFilter = e.target.value;
+        renderShipping();
+      });
+      document.getElementById("btn-merge-82-centers").addEventListener("click", (e) => {
+        mergeAndSync82Centers(e.currentTarget);
       });
       document.getElementById("btn-add-branch").addEventListener("click", () => openBranchEditor(-1));
       document.getElementById("btn-save-shipping").addEventListener("click", (e) => saveSection("shipping", e.currentTarget));
@@ -3432,6 +4314,8 @@
               company: companyName,
               gov: govName,
               branch: brName,
+              centerCode: b.centerCode || "",
+              delivery: b.delivery || "",
               address: b.address || "",
               phone: b.phone || "",
               hours: b.hours || ""
