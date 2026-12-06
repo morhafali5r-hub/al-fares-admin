@@ -15,11 +15,7 @@
       src: url('https://cdn.jsdelivr.net/gh/morhafali5r-hub/M.F.L@main/MORHAF-Fonts/thmanyah-family/thmanyahserifdisplay-Bold.otf') format('opentype');
       font-display: swap;
     }
-    @font-face {
-      font-family: 'Window';
-      src: url('https://cdn.jsdelivr.net/gh/morhafali5r-hub/M.F.L@main/MORHAF-Fonts/ghadim/Ghadim.ttf') format('truetype');
-      font-display: swap;
-    }
+    /* Window font removed per design update */
     @font-face {
       font-family: 'Gali';
       src: url('https://cdn.jsdelivr.net/gh/morhafali5r-hub/M.F.L@main/MORHAF-Fonts/gali/Gali.ttf') format('truetype');
@@ -55,7 +51,7 @@
         inset 0 -1px 0.5px rgba(212, 175, 55, 0.15);
 
       --font-display: 'Thmanyah-Bold', 'Cairo', serif;
-      --font-sub: 'Window', 'Cairo', sans-serif;
+      --font-sub: 'Gali', 'Cairo', sans-serif;
       --font-body: 'Gali', 'Cairo', system-ui, sans-serif;
       --font-num: 'Gali', 'Cairo', sans-serif;
       --font-en: 'Cinzel', Georgia, serif;
@@ -1012,6 +1008,137 @@
       .receipt-preview-box { flex-direction: column; align-items: flex-start; }
     }
 
+
+    /* ==================== SCROLL FREEZE FOR ADMIN MODALS ==================== */
+    html.af-scroll-locked {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+    body.af-scroll-locked {
+      position: fixed !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+      touch-action: none !important;
+    }
+    .modal-backdrop,
+    .receipt-lightbox {
+      overscroll-behavior: contain;
+      touch-action: none;
+    }
+    .modal-box {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+
+    /* ==================== MUSIC TOGGLE CARD ==================== */
+    .music-toggle-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(74, 14, 23, 0.55));
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      margin-bottom: 12px;
+    }
+    .music-switch {
+      position: relative;
+      display: inline-flex;
+      width: 52px;
+      height: 28px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .music-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .music-switch-slider {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+    .music-switch-slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #e5d4b3;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .music-switch input:checked + .music-switch-slider {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.72), rgba(170, 124, 17, 0.85));
+      border-color: var(--gold-light);
+    }
+    .music-switch input:checked + .music-switch-slider::before {
+      transform: translateX(24px);
+      background: #1a0408;
+    }
+    .music-status-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+    .music-status-badge.on {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+    }
+    .music-status-badge.off {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+    }
+
+    /* ==================== EXTERNAL ORDER & SHARE LINK MODAL ==================== */
+    .ext-sec-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      margin-bottom: 14px;
+    }
+    .ext-sec-title {
+      font-family: var(--font-sub);
+      color: var(--gold-light);
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .ext-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(15, 2, 4, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+    }
+    .share-link-result-box {
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(34, 197, 94, 0.14), rgba(15, 2, 4, 0.85));
+      border: 1px solid rgba(74, 222, 128, 0.42);
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
@@ -1249,6 +1376,21 @@
           </div>
 
           <div class="field">
+            <div class="music-toggle-card">
+              <div>
+                <div style="font-family:var(--font-sub);font-size:0.92rem;color:var(--gold-light);font-weight:700;">
+                  تشغيل الموسيقى في الموقع
+                  <span id="music-status-badge" class="music-status-badge on">مفعّلة</span>
+                </div>
+                <div style="font-size:0.78rem;color:var(--text-muted);margin-top:3px;">
+                  أوقف هذا الخيار لإلغاء وإخفاء الموسيقى تماماً في المتجر خلال الأوقات التي لا تناسبها الموسيقى.
+                </div>
+              </div>
+              <label class="music-switch" aria-label="تشغيل أو إيقاف موسيقى الموقع">
+                <input id="set-music-enabled" type="checkbox" checked>
+                <span class="music-switch-slider"></span>
+              </label>
+            </div>
             <label>اسم المقطوعة الموسيقية</label>
             <input id="set-track-title" class="inp" type="text" placeholder="Night Window">
             <label style="margin-top:10px;">رابط ملف صوتي MP3 مخصص (اختياري)</label>
@@ -1328,7 +1470,8 @@
       <div class="panel-header">
         <h2 class="panel-title gold-text">إدارة الطلبـــات وإشعـــارات الشـــام كاش</h2>
         <div class="panel-actions">
-          <button id="btn-refresh-orders" type="button" class="btn btn-gold">تحديث الطلبات</button>
+          <button id="btn-create-external-order" type="button" class="btn btn-gold">+ إنشاء حساب وطلب خارجي</button>
+          <button id="btn-refresh-orders" type="button" class="btn btn-glass">تحديث الطلبات</button>
         </div>
       </div>
       <div class="products-filter-bar liquid-glass">
@@ -1401,7 +1544,8 @@
       <div class="panel-header">
         <h2 class="panel-title gold-text">حســـابات العمـــلاء والأكـــواد الخـــاصة</h2>
         <div class="panel-actions">
-          <button id="btn-refresh-customers" type="button" class="btn btn-gold">تحديث القائمة</button>
+          <button id="btn-create-external-customer" type="button" class="btn btn-gold">+ إنشاء حساب وطلب خارجي</button>
+          <button id="btn-refresh-customers" type="button" class="btn btn-glass">تحديث القائمة</button>
         </div>
       </div>
       <div class="products-filter-bar liquid-glass">
@@ -1442,6 +1586,28 @@
         <button id="confirm-cancel" type="button" class="btn btn-glass">تراجع</button>
         <button id="confirm-ok" type="button" class="btn btn-danger">تأكيد</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXTERNAL ACCOUNT & ORDER MODAL ==================== -->
+  <div id="external-order-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:740px;">
+      <div class="modal-head">
+        <h3 id="ext-modal-title">إنشاء حساب وطلب خارجي + رابط مشاركة</h3>
+        <button id="ext-modal-close" class="modal-x" type="button" aria-label="إغلاق">&times;</button>
+      </div>
+      <div id="ext-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== DIRECT SHARE LINK MODAL ==================== -->
+  <div id="share-link-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-head">
+        <h3>رابط الدخول المباشر للعميل</h3>
+        <button id="share-modal-close" class="modal-x" type="button" aria-label="إغلاق">&times;</button>
+      </div>
+      <div id="share-modal-body"></div>
     </div>
   </div>
 
@@ -3743,6 +3909,14 @@
       document.getElementById("set-logo-url").value = s.logoUrl || s.brandLogoUrl || "";
       document.getElementById("set-track-title").value = s.trackTitle || "Night Window";
       document.getElementById("set-audio-url").value = s.audioUrl || "";
+      const musicEl = document.getElementById("set-music-enabled");
+      const musicBadge = document.getElementById("music-status-badge");
+      const isMusicOn = s.musicEnabled !== false;
+      if (musicEl) musicEl.checked = isMusicOn;
+      if (musicBadge) {
+        musicBadge.textContent = isMusicOn ? "مفعّلة" : "موقفة مؤقتاً";
+        musicBadge.className = "music-status-badge " + (isMusicOn ? "on" : "off");
+      }
       document.getElementById("set-hero-pill").value = s.heroPillText || s.heroPill || "";
       document.getElementById("set-hero-tagline").value = s.heroTagline || "";
       document.getElementById("set-hero-desc").value = s.heroDesc || "";
@@ -3788,6 +3962,7 @@
         brandLogoUrl: logoVal,
         trackTitle: document.getElementById("set-track-title").value.trim() || "Night Window",
         audioUrl: document.getElementById("set-audio-url").value.trim(),
+        musicEnabled: document.getElementById("set-music-enabled") ? document.getElementById("set-music-enabled").checked : (existing.musicEnabled !== false),
         heroPillText: heroPillVal,
         heroPill: heroPillVal,
         heroTagline: document.getElementById("set-hero-tagline").value.trim(),
@@ -4380,9 +4555,13 @@
         const waHref = waPhone ? `https://wa.me/${waPhone.startsWith("0") ? "963" + waPhone.slice(1) : waPhone}` : "#";
         const { matched, others } = getShippingBranchesByGov(o.governorate);
         const allOptions = [...matched, ...others];
-        const currentBranch = (o.branchName || "").trim();
+        const noteShipMatch = String(o.customerNote || "").match(/\[الشحن المختار:\s*([^\]]+)\]/);
+        const customerPickedShip = noteShipMatch ? noteShipMatch[1].trim() : "";
+        const cleanCustomerNote = String(o.customerNote || "").replace(/\s*\|?\s*\[الشحن المختار:\s*[^\]]+\]/, "").trim();
+        const currentBranch = (o.branchName || customerPickedShip || "").trim();
         const isPresetMatch = allOptions.some((b) => b.value === currentBranch);
         const selectedBranchObj = allOptions.find((b) => b.value === currentBranch);
+        const isExternalOrder = o.receiptFileId === "external_order" || String(o.receiptUrl || "").startsWith("data:image/svg+xml");
 
         const custConfirmedBadge = o.customerConfirmedDelivery
           ? `<div style="padding:10px 13px;border-radius:12px;background:rgba(34,197,94,0.18);border:1px solid rgba(74,222,128,0.52);color:#bbf7d0;font-size:0.84rem;font-weight:700;">✓ العميل أكد استلام الطلب من جهته — يمكنك الآن اعتماد التسليم النهائي</div>`
@@ -4407,7 +4586,8 @@
               <div><strong>المحافظة:</strong> <span style="color:#F3E5AB;font-weight:700;">${escA(o.governorate)}</span></div>
               <div><strong>الهاتف:</strong> <a href="${waHref}" target="_blank" style="color:#7ee2ca;direction:ltr;display:inline-block;text-decoration:underline;">${escA(o.customerPhone)}</a></div>
               <div class="info-full"><strong>العنوان:</strong> ${escA(o.address)}</div>
-              ${o.customerNote ? `<div class="info-full"><strong>ملاحظة العميل:</strong> ${escA(o.customerNote)}</div>` : ""}
+              ${(customerPickedShip || o.branchName) ? `<div class="info-full" style="color:#F3E5AB;"><strong>شركة وفرع الشحن المختار:</strong> ${escA(o.branchName || customerPickedShip)}</div>` : ""}
+              ${cleanCustomerNote ? `<div class="info-full"><strong>ملاحظة العميل:</strong> ${escA(cleanCustomerNote)}</div>` : ""}
             </div>
 
             <div class="order-items-box">
@@ -4427,17 +4607,26 @@
               </div>
             </div>
 
-            <!-- Google Drive Transfer Receipt Display + Download -->
-            <div class="receipt-preview-box">
-              <img src="${escA(o.receiptUrl)}" alt="إشعار الشام كاش" class="receipt-thumb" data-zoom-receipt="${escA(o.receiptUrl)}">
-              <div style="flex:1;min-width:0;">
-                <div style="font-size:0.86rem;color:#F3E5AB;font-weight:700;margin-bottom:7px;">إشعار تحويل الشام كاش (Google Drive)</div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button type="button" class="btn btn-glass btn-sm" data-zoom-receipt="${escA(o.receiptUrl)}">معاينة مكبّرة</button>
-                  <a href="${escA(o.receiptDownloadUrl || o.receiptUrl)}" target="_blank" rel="noopener" class="btn btn-gold btn-sm">تحميل الإشعار</a>
+            <!-- Google Drive Transfer Receipt Display + Download (or External Order Badge) -->
+            ${isExternalOrder ? `
+              <div class="receipt-preview-box" style="border-color:rgba(212,175,55,0.45);background:rgba(212,175,55,0.08);">
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:0.88rem;color:#F3E5AB;font-weight:700;">✦ طلب خارجي — فاتورة إلكترونية مباشرة من الإدارة</div>
+                  <div style="font-size:0.78rem;color:#d6c6ac;margin-top:3px;">تم إنشاؤه من لوحة التحكم بدون الحاجة لإشعار تحويل شام كاش.</div>
                 </div>
               </div>
-            </div>
+            ` : `
+              <div class="receipt-preview-box">
+                <img src="${escA(o.receiptUrl)}" alt="إشعار الشام كاش" class="receipt-thumb" data-zoom-receipt="${escA(o.receiptUrl)}">
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:0.86rem;color:#F3E5AB;font-weight:700;margin-bottom:7px;">إشعار تحويل الشام كاش (Google Drive)</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-glass btn-sm" data-zoom-receipt="${escA(o.receiptUrl)}">معاينة مكبّرة</button>
+                    <a href="${escA(o.receiptDownloadUrl || o.receiptUrl)}" target="_blank" rel="noopener" class="btn btn-gold btn-sm">تحميل الإشعار</a>
+                  </div>
+                </div>
+              </div>
+            `}
 
             ${custConfirmedBadge}
 
@@ -4490,6 +4679,7 @@
 
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
               <button type="button" class="btn btn-gold btn-sm" style="flex:1;" data-save-order="${escA(o.id)}">حفظ وإرسال إشعار للعميل</button>
+              <button type="button" class="btn btn-glass btn-sm" data-share-order="${escA(o.id)}">رابط مشاركة ↗</button>
               ${o.status !== "delivered" ? `<button type="button" class="btn btn-glass btn-sm" data-confirm-final-order="${escA(o.id)}">تأكيد التسليم ✓</button>` : ""}
               <button type="button" class="btn btn-danger btn-sm" data-del-order="${escA(o.id)}">حذف</button>
             </div>
@@ -4544,8 +4734,9 @@
               <div><strong style="color:var(--gold-light);">العنوان:</strong> ${escA(c.address)}</div>
               <div style="font-size:0.76rem;color:#d6c6ac;">تاريخ التسجيل: ${new Date(c.createdAt).toLocaleDateString("ar-SY")}</div>
             </div>
-            <div style="display:flex;gap:8px;margin-top:4px;">
+            <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;">
               <button type="button" class="btn btn-glass btn-sm" style="flex:1;" data-copy-code="${escA(c.code)}">نسخ الكود</button>
+              <button type="button" class="btn btn-glass btn-sm" data-share-customer="${escA(c.code)}">رابط مباشر ↗</button>
               <a href="${waHref}" target="_blank" class="btn btn-gold btn-sm">واتساب</a>
               <button type="button" class="btn btn-danger btn-sm" data-del-customer="${escA(c.id)}">حذف</button>
             </div>
@@ -4741,6 +4932,682 @@
         };
       }
     }
+
+
+    /* =========================================================================
+       ADMIN SCROLL FREEZE MANAGER (Locks background scroll while any modal is open)
+       ========================================================================= */
+    const adminScrollLock = (() => {
+      let locked = false;
+      let savedY = 0;
+
+      function hasOpen() {
+        return Boolean(document.querySelector(".modal-backdrop.open, .receipt-lightbox.open"));
+      }
+
+      function sync() {
+        if (hasOpen()) {
+          if (locked) return;
+          savedY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+          locked = true;
+          document.documentElement.classList.add("af-scroll-locked");
+          document.body.classList.add("af-scroll-locked");
+          document.body.style.top = `-${savedY}px`;
+        } else {
+          if (!locked) return;
+          locked = false;
+          document.documentElement.classList.remove("af-scroll-locked");
+          document.body.classList.remove("af-scroll-locked");
+          document.body.style.top = "";
+          window.scrollTo({ top: savedY, behavior: "instant" });
+        }
+      }
+
+      function init() {
+        const obs = new MutationObserver(() => sync());
+        document.querySelectorAll(".modal-backdrop, .receipt-lightbox").forEach((el) => {
+          obs.observe(el, { attributes: true, attributeFilter: ["class"] });
+        });
+      }
+
+      return { init, sync };
+    })();
+
+    /* =========================================================================
+       EXTERNAL ACCOUNT & ORDER CREATOR + DIRECT MAGIC SHARE LINK GENERATOR
+       ========================================================================= */
+    const ADMIN_CREDS_KEY = "ALFARES_ADMIN_CUST_CREDS_V1";
+    const ADMIN_STORE_URL_KEY = "ALFARES_STORE_BASE_URL";
+    const DEFAULT_STORE_URL = "https://alfares-company.com/";
+    const EXTERNAL_ORDER_BADGE_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120"><rect width="100%" height="100%" fill="#1d0307" rx="14"/><rect x="6" y="6" width="308" height="108" fill="none" stroke="#D4AF37" stroke-width="2" rx="10"/><text x="160" y="54" fill="#F3E5AB" font-size="18" font-family="sans-serif" text-anchor="middle" font-weight="bold">AL FARES HOROLOGY</text><text x="160" y="84" fill="#d7c5a3" font-size="14" font-family="sans-serif" text-anchor="middle">External Electronic Invoice</text></svg>`
+    );
+
+    function getSavedCustCreds() {
+      try {
+        return JSON.parse(localStorage.getItem(ADMIN_CREDS_KEY) || "{}");
+      } catch (_e) {
+        return {};
+      }
+    }
+
+    function saveCustCreds(code, entry) {
+      if (!code) return;
+      try {
+        const all = getSavedCustCreds();
+        all[code] = { ...(all[code] || {}), ...entry, updatedAt: Date.now() };
+        localStorage.setItem(ADMIN_CREDS_KEY, JSON.stringify(all));
+      } catch (_e) {}
+    }
+
+    function getStoreBaseUrl() {
+      return (localStorage.getItem(ADMIN_STORE_URL_KEY) || DEFAULT_STORE_URL).trim() || DEFAULT_STORE_URL;
+    }
+
+    function encodeSharePayload(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function buildDirectShareUrl(baseUrl, payload) {
+      const cleanBase = (baseUrl || DEFAULT_STORE_URL).trim().split("#")[0].split("?")[0];
+      const encoded = encodeSharePayload(payload);
+      return `${cleanBase}#af_share=${encoded}`;
+    }
+
+    function getCompaniesByGovAdmin(govInput) {
+      const target = normalizeArGov(govInput);
+      const carriers = (state.data.shipping && Array.isArray(state.data.shipping.carriers))
+        ? state.data.shipping.carriers
+        : [];
+      const byComp = new Map();
+      carriers.forEach((carrier) => {
+        const cleanComp = String(carrier.company || "").replace(/\s*\([^)]*\)\s*/g, "").trim() || "شركة شحن";
+        const govs = carrier.governorates || {};
+        Object.entries(govs).forEach(([govName, branchList]) => {
+          const normGov = normalizeArGov(govName);
+          const isMatch = Boolean(
+            target && (
+              normGov === target ||
+              normGov.includes(target) ||
+              target.includes(normGov) ||
+              (target.includes("دمشق") && normGov.includes("دمشق"))
+            )
+          );
+          if (!isMatch) return;
+          const list = Array.isArray(branchList) ? branchList : [];
+          if (!list.length) return;
+          if (!byComp.has(cleanComp)) byComp.set(cleanComp, []);
+          list.forEach((b) => {
+            const brName = b.branch || b.name || "";
+            byComp.get(cleanComp).push({
+              branch: brName,
+              value: `${cleanComp} — ${govName} — ${brName}`,
+              address: b.address || "",
+              phone: b.phone || ""
+            });
+          });
+        });
+      });
+      return Array.from(byComp.entries()).map(([company, branches]) => ({ company, branches }));
+    }
+
+    function openShareLinkModal(orderObj, customerCode) {
+      const modal = document.getElementById("share-link-modal");
+      const body = document.getElementById("share-modal-body");
+      if (!modal || !body) return;
+
+      const code = (orderObj && orderObj.customerCode) || customerCode || "";
+      const saved = getSavedCustCreds()[code] || {};
+      const custObj = commerceAdmin.customers.find((c) => c.code === code) || {};
+      const defaultUser = saved.username || (orderObj && orderObj.customerUsername) || custObj.username || code;
+      const defaultPass = saved.password || "";
+      const defaultToken = saved.token || "";
+      const baseUrl = getStoreBaseUrl();
+      const waPhone = String((orderObj && orderObj.customerPhone) || custObj.phone || "").replace(/[^0-9]/g, "");
+      const waTarget = waPhone ? (waPhone.startsWith("0") ? "963" + waPhone.slice(1) : waPhone) : "";
+
+      body.innerHTML = `
+        <div style="font-size:0.86rem;color:var(--text-champagne);margin-bottom:12px;">
+          أنشئ رابط دخول مباشر يفتح المتجر الرسمي على نفس الدومين ويدخل العميل مباشرة إلى حسابه والصفحة التي تختارها.
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>رابط الموقع الأساسي</label>
+            <input id="shr-base-url" class="inp" dir="ltr" value="${escA(baseUrl)}">
+          </div>
+          <div class="field">
+            <label>الوجهة عند فتح الرابط</label>
+            <select id="shr-dest-tab" class="inp">
+              <option value="orders">صفحة تتبع الطلب (طلباتي النشطة)</option>
+              <option value="invoice">الفاتورة الإلكترونية للطلب مباشرة</option>
+              <option value="purchases">مشترياتي والرسالة الخاصة</option>
+              <option value="profile">ملف العميل وكوده الشخصي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:8px;">
+          <div class="field">
+            <label>اسم المستخدم أو الكود</label>
+            <input id="shr-user" class="inp" dir="ltr" value="${escA(defaultUser)}">
+          </div>
+          <div class="field">
+            <label>كلمة المرور ${defaultToken ? "(اختياري — التوكن محفوظ)" : "(مطلوب للدخول التلقائي)"}</label>
+            <input id="shr-pass" class="inp" dir="ltr" value="${escA(defaultPass)}" placeholder="${defaultToken ? "محفوظ تلقائياً" : "أدخل كلمة مرور العميل"}">
+          </div>
+        </div>
+
+        <div class="share-link-result-box">
+          <label style="display:block;font-size:0.82rem;color:#86efac;font-weight:700;margin-bottom:6px;">الرابط المباشر الجاهز للمشاركة:</label>
+          <input id="shr-output-url" class="inp font-num" dir="ltr" readonly style="font-size:0.78rem;">
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <button type="button" id="shr-copy-btn" class="btn btn-gold btn-sm" style="flex:1;">نسخ الرابط المباشر</button>
+            ${waTarget ? `<a id="shr-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-glass btn-sm">إرسال عبر واتساب</a>` : ""}
+          </div>
+        </div>
+      `;
+
+      const updateLink = () => {
+        const bu = document.getElementById("shr-base-url").value.trim() || DEFAULT_STORE_URL;
+        localStorage.setItem(ADMIN_STORE_URL_KEY, bu);
+        const tab = document.getElementById("shr-dest-tab").value;
+        const u = document.getElementById("shr-user").value.trim();
+        const p = document.getElementById("shr-pass").value;
+        const payload = { tab };
+        if (defaultToken) payload.t = defaultToken;
+        if (u) payload.u = u;
+        if (p) payload.p = p;
+        if (orderObj && orderObj.id) payload.ord = orderObj.id;
+        const url = buildDirectShareUrl(bu, payload);
+        document.getElementById("shr-output-url").value = url;
+        const waBtn = document.getElementById("shr-wa-btn");
+        if (waBtn && waTarget) {
+          const msg = `أهلاً بك في شركة الفارس للساعات ✦\nيمكنك متابعة طلبك وفاتورتك الإلكترونية مباشرة عبر الرابط التالي:\n${url}\nكودك الشخصي: ${code}`;
+          waBtn.href = `https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}`;
+        }
+      };
+
+      ["shr-base-url", "shr-dest-tab", "shr-user", "shr-pass"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("input", updateLink);
+        document.getElementById(id)?.addEventListener("change", updateLink);
+      });
+      document.getElementById("shr-copy-btn")?.addEventListener("click", () => {
+        copyText(document.getElementById("shr-output-url").value);
+      });
+
+      updateLink();
+      modal.classList.add("open");
+    }
+
+    function openExternalOrderModal() {
+      const modal = document.getElementById("external-order-modal");
+      const body = document.getElementById("ext-modal-body");
+      if (!modal || !body) return;
+
+      const products = state.data.products || [];
+      const rate = Number((state.data.settings && state.data.settings.exchangeRate) || 11500);
+      const randSuffix = Math.floor(1000 + Math.random() * 9000);
+      const extItems = [];
+
+      const syrianGovs = [
+        "حلب", "دمشق", "ريف دمشق", "دمشق وريفها", "حمص", "حماة",
+        "اللاذقية", "طرطوس", "إدلب", "درعا", "السويداء",
+        "دير الزور", "الرقة", "الحسكة", "القنيطرة"
+      ];
+
+      body.innerHTML = `
+        <div id="ext-form-container">
+          <div class="ext-sec-box">
+            <div class="ext-sec-title">1. بيانات حساب العميل (يتم إنشاؤه تلقائياً مع كود AF الخاص)</div>
+            <div class="grid-2">
+              <div class="field">
+                <label>الاسم الكامل للعميل *</label>
+                <input id="ext-fullname" class="inp" type="text" placeholder="مثال: أحمد محمد العلي">
+              </div>
+              <div class="field">
+                <label>رقم الهاتف / واتساب *</label>
+                <input id="ext-phone" class="inp font-num" type="tel" dir="ltr" placeholder="09XXXXXXXX">
+              </div>
+              <div class="field">
+                <label>المحافظة *</label>
+                <select id="ext-gov" class="inp">
+                  <option value="">اختر المحافظة...</option>
+                  ${syrianGovs.map((g) => `<option value="${escA(g)}">${escA(g)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field">
+                <label>العنوان التفصيلي</label>
+                <input id="ext-addr" class="inp" type="text" placeholder="المنطقة / الشارع">
+              </div>
+              <div class="field">
+                <label>اسم المستخدم (للدخول)</label>
+                <input id="ext-username" class="inp" dir="ltr" value="client_${randSuffix}">
+              </div>
+              <div class="field">
+                <label>كلمة المرور</label>
+                <input id="ext-password" class="inp" dir="ltr" value="AF${randSuffix}">
+              </div>
+            </div>
+          </div>
+
+          <div class="ext-sec-box">
+            <div class="ext-sec-title">2. الساعات / القطع في الفاتورة والطلب</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <select id="ext-prod-picker" class="inp" style="flex:1;min-width:200px;">
+                <option value="">— اختر ساعة من كتالوج المتجر —</option>
+                ${products.map((p, idx) => `<option value="${idx}">${escA(p.name)} (${escA(p.price || "$0")})</option>`).join("")}
+              </select>
+              <button type="button" id="ext-add-catalog-btn" class="btn btn-gold btn-sm">+ إضافة من المتجر</button>
+            </div>
+            <div style="display:grid;grid-template-columns:2fr 1.2fr 1fr 0.7fr auto;gap:6px;align-items:end;margin-bottom:10px;">
+              <input id="ext-custom-name" class="inp" placeholder="أو اكتب اسم ساعة خارجية...">
+              <input id="ext-custom-color" class="inp" placeholder="اللون / التفاصيل">
+              <input id="ext-custom-usd" class="inp font-num" type="number" min="0" step="0.5" dir="ltr" placeholder="السعر $">
+              <input id="ext-custom-qty" class="inp font-num" type="number" min="1" value="1" dir="ltr" placeholder="الكمية">
+              <button type="button" id="ext-add-custom-btn" class="btn btn-glass btn-sm">+ إضافة</button>
+            </div>
+            <div id="ext-items-list" style="margin-top:8px;">
+              <div style="text-align:center;font-size:0.82rem;color:var(--text-muted);padding:10px;">لم تتم إضافة ساعات بعد — اختر من القائمة أعلاه أو أضف قطعة مخصصة.</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid rgba(212,175,55,0.2);">
+              <span style="color:var(--gold-light);font-weight:700;">الإجمالي المحسوب (سعر الصرف: ${rate.toLocaleString("en-US")} ل.س):</span>
+              <strong id="ext-total-display" class="font-num gold-text" style="font-size:1.1rem;">$0 (0 ل.س)</strong>
+            </div>
+          </div>
+
+          <div class="ext-sec-box">
+            <div class="ext-sec-title">3. الشحن وحالة الطلب ووجهة رابط المشاركة</div>
+            <div class="grid-2">
+              <div class="field">
+                <label>شركة الشحن (حسب المحافظة)</label>
+                <select id="ext-ship-comp" class="inp" disabled>
+                  <option value="">اختر المحافظة أولاً...</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>فرع الشحن</label>
+                <select id="ext-ship-branch" class="inp" disabled>
+                  <option value="">اختر شركة الشحن أولاً...</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>مرحلة الطلب الأولية</label>
+                <select id="ext-status" class="inp">
+                  <option value="verified">2. تم التحقق من الدفع</option>
+                  <option value="preparing" selected>3. قيد التحضير والفحص</option>
+                  <option value="shipped">4. تم الشحن</option>
+                  <option value="ready_for_pickup">5. جاهز للاستلام</option>
+                  <option value="delivered">6. تم الاستلام (نقل إلى مشترياتي)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>الوجهة عند فتح العميل للرابط</label>
+                <select id="ext-share-dest" class="inp">
+                  <option value="orders" selected>صفحة تتبع الطلب (طلباتي النشطة)</option>
+                  <option value="invoice">الفاتورة الإلكترونية للطلب مباشرة</option>
+                  <option value="purchases">مشترياتي والرسالة الخاصة</option>
+                  <option value="profile">حسابي وكودي الشخصي</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>رابط الموقع الأساسي</label>
+                <input id="ext-store-url" class="inp" dir="ltr" value="${escA(getStoreBaseUrl())}">
+              </div>
+              <div class="field">
+                <label>ملاحظة الإدارة للعميل (اختياري)</label>
+                <input id="ext-admin-note" class="inp" placeholder="مثال: فاتورة شراء مباشر / رقم البوليصة">
+              </div>
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <label>رسالة الظرف الخاصة (اختياري)</label>
+              <textarea id="ext-letter" class="inp" style="min-height:60px;" placeholder="اتركها فارغة لاستخدام الرسالة الافتراضية..."></textarea>
+            </div>
+          </div>
+
+          <div id="ext-err" style="color:#fca5a5;font-size:0.86rem;margin-bottom:10px;"></div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button type="button" id="ext-cancel-btn" class="btn btn-glass">إلغاء</button>
+            <button type="button" id="ext-submit-btn" class="btn btn-gold">إنشاء الحساب والطلب وتوليد الرابط ✦</button>
+          </div>
+        </div>
+        <div id="ext-success-container" style="display:none;"></div>
+      `;
+
+      const renderExtItems = () => {
+        const listEl = document.getElementById("ext-items-list");
+        const totEl = document.getElementById("ext-total-display");
+        if (!extItems.length) {
+          listEl.innerHTML = `<div style="text-align:center;font-size:0.82rem;color:var(--text-muted);padding:10px;">لم تتم إضافة ساعات بعد.</div>`;
+          totEl.textContent = "$0 (0 ل.س)";
+          return;
+        }
+        listEl.innerHTML = extItems.map((it, idx) => `
+          <div class="ext-item-row">
+            <div>
+              <strong style="color:var(--gold-light);">${escA(it.name)}</strong> × ${it.qty}
+              ${it.colorName ? `<span style="color:var(--text-muted);">(${escA(it.colorName)})</span>` : ""}
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="font-num" style="color:#fff;font-weight:700;">$${(it.unitUsd * it.qty).toLocaleString("en-US")}</span>
+              <button type="button" class="btn btn-danger btn-sm" style="padding:3px 9px;" data-ext-del-item="${idx}">✕</button>
+            </div>
+          </div>
+        `).join("");
+        const totalUsd = Math.round(extItems.reduce((s, it) => s + it.unitUsd * it.qty, 0) * 100) / 100;
+        const totalSyp = Math.round(totalUsd * rate);
+        totEl.textContent = `$${totalUsd.toLocaleString("en-US")} (${totalSyp.toLocaleString("en-US")} ل.س)`;
+
+        listEl.querySelectorAll("[data-ext-del-item]").forEach((b) => {
+          b.addEventListener("click", () => {
+            extItems.splice(Number(b.dataset.extDelItem), 1);
+            renderExtItems();
+          });
+        });
+      };
+
+      document.getElementById("ext-add-catalog-btn")?.addEventListener("click", () => {
+        const sel = document.getElementById("ext-prod-picker");
+        if (sel.value === "") return;
+        const p = products[Number(sel.value)];
+        if (!p) return;
+        const usdMatch = String(p.price || "0").replace(/,/g, "").match(/[0-9]+(\.[0-9]+)?/);
+        const unitUsd = usdMatch ? Number(usdMatch[0]) : 0;
+        extItems.push({
+          cartKey: `${p.id}||catalog`,
+          productId: p.id || "",
+          name: p.name,
+          nameEn: p.nameEn || "",
+          ref: p.ref || "",
+          image: p.image || "",
+          colorName: "",
+          optionsText: "",
+          unitUsd,
+          unitPriceLabel: p.price || `$${unitUsd}`,
+          qty: 1
+        });
+        sel.value = "";
+        renderExtItems();
+      });
+
+      document.getElementById("ext-add-custom-btn")?.addEventListener("click", () => {
+        const name = document.getElementById("ext-custom-name").value.trim();
+        const colorName = document.getElementById("ext-custom-color").value.trim();
+        const unitUsd = Number(document.getElementById("ext-custom-usd").value) || 0;
+        const qty = Math.max(1, Number(document.getElementById("ext-custom-qty").value) || 1);
+        if (!name) return showToast("أدخل اسم الساعة أو القطعة", "error");
+        extItems.push({
+          cartKey: `custom_${Date.now()}`,
+          productId: "",
+          name,
+          nameEn: "",
+          ref: "EXT",
+          image: "",
+          colorName,
+          optionsText: "طلب خارجي",
+          unitUsd,
+          unitPriceLabel: `$${unitUsd}`,
+          qty
+        });
+        document.getElementById("ext-custom-name").value = "";
+        document.getElementById("ext-custom-color").value = "";
+        document.getElementById("ext-custom-usd").value = "";
+        document.getElementById("ext-custom-qty").value = "1";
+        renderExtItems();
+      });
+
+      // Governorate -> Company -> Branch cascade inside External Order Modal
+      const govSel = document.getElementById("ext-gov");
+      const compSel = document.getElementById("ext-ship-comp");
+      const branchSel = document.getElementById("ext-ship-branch");
+      govSel.addEventListener("change", () => {
+        const comps = getCompaniesByGovAdmin(govSel.value);
+        if (!comps.length) {
+          compSel.innerHTML = `<option value="">لا توجد شركات لهذه المحافظة</option>`;
+          compSel.disabled = true;
+          branchSel.innerHTML = `<option value="">بدون فرع محدد</option>`;
+          branchSel.disabled = true;
+          return;
+        }
+        compSel.disabled = false;
+        compSel.innerHTML = `<option value="">يرجى اختيار شركة الشحن...</option>` + comps.map((c) =>
+          `<option value="${escA(c.company)}">${escA(c.company)} (${c.branches.length})</option>`
+        ).join("");
+        branchSel.innerHTML = `<option value="">يرجى اختيار الفرع...</option>`;
+        branchSel.disabled = true;
+
+        compSel.onchange = () => {
+          const found = comps.find((c) => c.company === compSel.value);
+          if (!found) {
+            branchSel.innerHTML = `<option value="">يرجى اختيار الفرع...</option>`;
+            branchSel.disabled = true;
+            return;
+          }
+          branchSel.disabled = false;
+          branchSel.innerHTML = `<option value="">يرجى اختيار الفرع...</option>` + found.branches.map((b) =>
+            `<option value="${escA(b.value)}">${escA(b.branch)}</option>`
+          ).join("");
+        };
+      });
+
+      document.getElementById("ext-cancel-btn")?.addEventListener("click", () => modal.classList.remove("open"));
+
+      document.getElementById("ext-submit-btn")?.addEventListener("click", async () => {
+        const errEl = document.getElementById("ext-err");
+        errEl.textContent = "";
+        const fullName = document.getElementById("ext-fullname").value.trim();
+        const phone = document.getElementById("ext-phone").value.trim();
+        const governorate = govSel.value.trim();
+        const address = document.getElementById("ext-addr").value.trim() || governorate;
+        const username = document.getElementById("ext-username").value.trim();
+        const password = document.getElementById("ext-password").value;
+        const branchName = (!branchSel.disabled && branchSel.value) ? branchSel.value.trim() : "";
+        const status = document.getElementById("ext-status").value;
+        const destTab = document.getElementById("ext-share-dest").value;
+        const storeUrl = document.getElementById("ext-store-url").value.trim() || DEFAULT_STORE_URL;
+        const adminNote = document.getElementById("ext-admin-note").value.trim();
+        const thankYouMessage = document.getElementById("ext-letter").value.trim();
+
+        if (!fullName || !phone || !governorate) {
+          errEl.textContent = "يرجى إدخال الاسم الكامل، رقم الهاتف، والمحافظة.";
+          return;
+        }
+        if (!username || password.length < 4) {
+          errEl.textContent = "يرجى إدخال اسم مستخدم وكلمة مرور (4 محارف على الأقل).";
+          return;
+        }
+        if (!extItems.length) {
+          errEl.textContent = "يرجى إضافة ساعة واحدة على الأقل إلى الطلب.";
+          return;
+        }
+
+        localStorage.setItem(ADMIN_STORE_URL_KEY, storeUrl);
+        const submitBtn = document.getElementById("ext-submit-btn");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "جاري إنشاء الحساب والطلب...";
+
+        try {
+          // 1. Register Customer via Worker
+          const regRes = await fetch(`${WORKER_BASE}/api/customers/register`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password, fullName, phone, governorate, address })
+          });
+          const regData = await regRes.json().catch(() => ({}));
+          if (!regRes.ok || !regData.token || !regData.customer) {
+            throw new Error(regData.error || "تعذر إنشاء حساب العميل (ربما اسم المستخدم مستخدم مسبقاً)");
+          }
+
+          const custToken = regData.token;
+          const customer = regData.customer;
+          saveCustCreds(customer.code, { username, password, token: custToken });
+
+          // 2. Create Order using Customer Token
+          const totalUsd = Math.round(extItems.reduce((s, it) => s + it.unitUsd * it.qty, 0) * 100) / 100;
+          const totalSyp = Math.round(totalUsd * rate);
+          const orderRes = await fetch(`${WORKER_BASE}/api/orders`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Customer-Token": custToken
+            },
+            body: JSON.stringify({
+              items: extItems,
+              totalUsd,
+              exchangeRate: rate,
+              totalSyp,
+              governorate,
+              branchName,
+              customerPhone: phone,
+              address,
+              customerNote: branchName ? `[الشحن المختار: ${branchName}]` : "طلب خارجي مباشر",
+              receiptUrl: EXTERNAL_ORDER_BADGE_SVG,
+              receiptDownloadUrl: "",
+              receiptFileId: "external_order"
+            })
+          });
+          const orderData = await orderRes.json().catch(() => ({}));
+          if (!orderRes.ok || !orderData.order) {
+            throw new Error(orderData.error || "تم إنشاء الحساب ولكن تعذر تسجيل الطلب");
+          }
+
+          const createdOrder = orderData.order;
+
+          // 3. Update Order Status, Branch, Note & Letter via Admin API
+          await apiRequest(`/api/admin/orders/${encodeURIComponent(createdOrder.id)}`, "PUT", {
+            status,
+            adminConfirmedDelivery: status === "delivered",
+            branchName,
+            adminNote,
+            thankYouMessage
+          });
+
+          await Promise.all([fetchAdminOrders(), fetchAdminCustomers()]);
+          showToast("تم إنشاء الحساب والطلب وتوليد رابط المشاركة بنجاح ✦", "success");
+
+          // 4. Show Share Link Result Box
+          document.getElementById("ext-form-container").style.display = "none";
+          const succ = document.getElementById("ext-success-container");
+          succ.style.display = "block";
+          const waClean = phone.replace(/[^0-9]/g, "");
+          const waNum = waClean.startsWith("0") ? "963" + waClean.slice(1) : waClean;
+
+          succ.innerHTML = `
+            <div class="share-link-result-box">
+              <div style="font-family:var(--font-display);font-size:1.25rem;color:#86efac;margin-bottom:8px;">✓ تم إنشاء الحساب والطلب بنجاح!</div>
+              <div style="font-size:0.86rem;color:#f5ede0;line-height:1.8;margin-bottom:12px;">
+                <div><strong>العميل:</strong> ${escA(customer.fullName)} • <strong>الكود:</strong> <span class="font-num" style="color:var(--gold-light);">${escA(customer.code)}</span></div>
+                <div><strong>رقم الطلب:</strong> <span class="font-num" style="color:var(--gold-light);">#${escA(createdOrder.orderNumber)}</span></div>
+                <div><strong>بيانات الدخول:</strong> <span dir="ltr">${escA(username)}</span> / <span dir="ltr">${escA(password)}</span></div>
+              </div>
+
+              <div class="field">
+                <label>اختر وجهة الرابط قبل النسخ:</label>
+                <select id="ext-res-dest" class="inp">
+                  <option value="orders" ${destTab === "orders" ? "selected" : ""}>صفحة تتبع الطلب (طلباتي النشطة)</option>
+                  <option value="invoice" ${destTab === "invoice" ? "selected" : ""}>الفاتورة الإلكترونية للطلب مباشرة</option>
+                  <option value="purchases" ${destTab === "purchases" ? "selected" : ""}>مشترياتي والرسالة الخاصة</option>
+                  <option value="profile" ${destTab === "profile" ? "selected" : ""}>حسابي وكودي الشخصي</option>
+                </select>
+              </div>
+
+              <div class="field" style="margin-top:8px;">
+                <label>الرابط المباشر للعميل (نفس الموقع والدومين):</label>
+                <input id="ext-res-link" class="inp font-num" dir="ltr" readonly style="font-size:0.78rem;">
+              </div>
+
+              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                <button type="button" id="ext-res-copy" class="btn btn-gold" style="flex:1;">نسخ الرابط المباشر</button>
+                ${waNum ? `<a id="ext-res-wa" href="#" target="_blank" rel="noopener" class="btn btn-glass">إرسال للعميل عبر واتساب</a>` : ""}
+                <button type="button" id="ext-res-done" class="btn btn-glass">إغلاق</button>
+              </div>
+            </div>
+          `;
+
+          const refreshResLink = () => {
+            const tab = document.getElementById("ext-res-dest").value;
+            const url = buildDirectShareUrl(storeUrl, {
+              t: custToken,
+              u: username,
+              p: password,
+              tab,
+              ord: createdOrder.id
+            });
+            document.getElementById("ext-res-link").value = url;
+            const waA = document.getElementById("ext-res-wa");
+            if (waA && waNum) {
+              const msg = `أهلاً بك يا ${customer.fullName} في شركة الفارس للساعات ✦\nتم إصدار فاتورتك الإلكترونية وحسابك الخاص لمتابعة طلبك #${createdOrder.orderNumber}:\n${url}\nكودك الشخصي: ${customer.code}`;
+              waA.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+            }
+          };
+
+          document.getElementById("ext-res-dest").addEventListener("change", refreshResLink);
+          document.getElementById("ext-res-copy").addEventListener("click", () => {
+            copyText(document.getElementById("ext-res-link").value);
+          });
+          document.getElementById("ext-res-done").addEventListener("click", () => modal.classList.remove("open"));
+          refreshResLink();
+        } catch (err) {
+          errEl.textContent = err.message || "حدث خطأ غير متوقع";
+          submitBtn.disabled = false;
+          submitBtn.textContent = "إنشاء الحساب والطلب وتوليد الرابط ✦";
+        }
+      });
+
+      modal.classList.add("open");
+    }
+
+    // Wire new Admin buttons, Music Toggle instant-save, Share buttons & Scroll Lock on DOMContentLoaded
+    window.addEventListener("DOMContentLoaded", () => {
+      adminScrollLock.init();
+
+      document.getElementById("ext-modal-close")?.addEventListener("click", () => {
+        document.getElementById("external-order-modal")?.classList.remove("open");
+      });
+      document.getElementById("share-modal-close")?.addEventListener("click", () => {
+        document.getElementById("share-link-modal")?.classList.remove("open");
+      });
+      document.getElementById("btn-create-external-order")?.addEventListener("click", openExternalOrderModal);
+      document.getElementById("btn-create-external-customer")?.addEventListener("click", openExternalOrderModal);
+
+      // Instant-save Global Music Toggle
+      document.getElementById("set-music-enabled")?.addEventListener("change", async (e) => {
+        const enabled = e.target.checked;
+        const badge = document.getElementById("music-status-badge");
+        if (badge) {
+          badge.textContent = enabled ? "مفعّلة" : "موقفة مؤقتاً";
+          badge.className = "music-status-badge " + (enabled ? "on" : "off");
+        }
+        collectSettingsFromDOM();
+        state.data.settings.musicEnabled = enabled;
+        try {
+          await apiRequest("/api/admin/settings", "PUT", state.data.settings);
+          showToast(enabled ? "تم تفعيل موسيقى الموقع للزوار ✦" : "تم إيقاف وإخفاء موسيقى الموقع مؤقتاً", "success");
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      });
+
+      // Share link delegation on orders & customers lists
+      document.getElementById("orders-list")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-share-order]");
+        if (!btn) return;
+        const ord = commerceAdmin.orders.find((o) => o.id === btn.dataset.shareOrder);
+        if (ord) openShareLinkModal(ord, ord.customerCode);
+      });
+
+      document.getElementById("customers-list")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-share-customer]");
+        if (!btn) return;
+        const code = btn.dataset.shareCustomer;
+        const latestOrd = commerceAdmin.orders.find((o) => o.customerCode === code) || null;
+        openShareLinkModal(latestOrd, code);
+      });
+    });
 
   </script>
 </body>
