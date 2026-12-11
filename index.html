@@ -1139,6 +1139,155 @@
       border: 1px solid rgba(74, 222, 128, 0.42);
       margin-top: 10px;
     }
+  
+    /* ==================== SITE LOCK ADMIN PANEL ==================== */
+    .tab-lock-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
+      vertical-align: middle;
+    }
+    .tab-lock-dot.locked {
+      background: #f87171;
+      box-shadow: 0 0 10px rgba(248, 113, 113, 0.85);
+    }
+    .lock-status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 18px;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      background: linear-gradient(135deg, rgba(20, 83, 45, 0.25), rgba(15, 2, 4, 0.78));
+    }
+    .lock-status-banner.is-locked {
+      border-color: rgba(248, 113, 113, 0.55);
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.42), rgba(15, 2, 4, 0.85));
+    }
+    .lock-status-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lock-status-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .lock-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .lock-mode-card {
+      position: relative;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .lock-mode-card:hover {
+      border-color: rgba(243, 229, 171, 0.55);
+    }
+    .lock-mode-card.active {
+      border-color: var(--gold-light);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(74, 14, 23, 0.48));
+    }
+    .lock-mode-card input[type="radio"] {
+      accent-color: var(--gold-primary);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .lock-rule-card {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(15, 2, 4, 0.52);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      margin-bottom: 12px;
+    }
+    .lock-rule-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .lock-days-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 12px;
+    }
+    .lock-day-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-champagne);
+      font-family: var(--font-sub);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lock-day-pill.selected {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.82), rgba(170, 124, 17, 0.92));
+      color: #1a0408;
+      border-color: var(--gold-light);
+      font-weight: 700;
+    }
+    .lock-quick-days {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .lock-quick-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px dashed rgba(212, 175, 55, 0.35);
+      background: transparent;
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .lock-quick-btn:hover {
+      background: rgba(212, 175, 55, 0.12);
+    }
+    .lock-time-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .lock-time-pair {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lock-time-pair input[type="time"] {
+      max-width: 145px;
+      direction: ltr;
+    }
+
   </style>
 </head>
 <body>
@@ -1210,6 +1359,7 @@
       <button type="button" class="tab-btn" data-tab="reviews">آراء العملاء <span class="tab-count" id="cnt-reviews">0</span></button>
       <button type="button" class="tab-btn" data-tab="shipping">فروع الشحن <span class="tab-count" id="cnt-shipping">0</span></button>
       <button type="button" class="tab-btn" data-tab="settings">الإعدادات والنصوص</button>
+      <button type="button" class="tab-btn" data-tab="sitelock">قفل الموقع <span id="tab-lock-dot" class="tab-lock-dot" title="حالة الموقع"></span></button>
       <button type="button" class="tab-btn" data-tab="media">مكتبة الصور <span class="tab-count" id="cnt-media">0</span></button>
     </nav>
 
@@ -1440,6 +1590,168 @@
         <h3>حكايات ونصائح شاشة التحميل (كل سطر = نصيحة تظهر كل 10 ثوانٍ)</h3>
         <div class="field">
           <textarea id="set-trivia" class="inp" style="min-height:160px;"></textarea>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SITE LOCK TAB -->
+    <section id="tab-sitelock" class="tab-panel">
+      <div class="panel-header">
+        <h2 class="panel-title gold-text">قفـــل الموقـــع والجدولـــة التلقائيـــة</h2>
+        <div class="panel-actions">
+          <button id="btn-quick-unlock" type="button" class="btn btn-glass" style="display:none;">فتح الموقع فوراً</button>
+          <button id="btn-save-sitelock" type="button" class="btn btn-gold">حفظ وتطبيق إعدادات القفل</button>
+        </div>
+      </div>
+
+      <!-- Live Status Banner -->
+      <div id="lock-status-banner" class="lock-status-banner liquid-glass">
+        <div>
+          <div class="lock-status-title">
+            <span id="lock-live-badge" class="music-status-badge on">مفتوح الآن</span>
+            <span id="lock-live-heading">الموقع مفتوح ويعمل بشكل طبيعي للزوار</span>
+          </div>
+          <div id="lock-live-sub" class="lock-status-sub">الوقت الحالي حسب التوقيت المختار: —</div>
+        </div>
+        <div style="font-size:0.8rem;color:var(--text-muted);max-width:300px;">
+          بعد أي تعديل اضغط <strong style="color:var(--gold-light);">حفظ وتطبيق إعدادات القفل</strong> لتفعيله مباشرة على الموقع.
+        </div>
+      </div>
+
+      <!-- 1. Manual Lock & Custom Screen Message -->
+      <div class="settings-section liquid-glass">
+        <h3>1. القفل اليدوي والرسالة الظاهرة على الشاشة</h3>
+        <div class="music-toggle-card" style="margin-bottom:16px;">
+          <div>
+            <div style="font-family:var(--font-sub);font-size:0.95rem;color:var(--gold-light);font-weight:700;">
+              قفل الموقع يدوياً الآن
+              <span id="lock-manual-badge" class="music-status-badge off">غير مفعّل</span>
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:3px;">
+              عند تفعيل هذا الخيار، يُقفل الموقع فوراً لجميع الزوار وتظهر لهم الرسالة أدناه حتى تقوم بإيقافه لاحقاً.
+            </div>
+          </div>
+          <label class="music-switch" aria-label="قفل الموقع يدوياً">
+            <input id="lock-manual-enabled" type="checkbox">
+            <span class="music-switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>عنوان شاشة القفل</label>
+            <input id="lock-title" class="inp" type="text" placeholder="المعـــرض مغلـــق مؤقتـــاً">
+          </div>
+          <div class="field" style="display:flex;flex-direction:column;justify-content:flex-end;gap:10px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:0;">
+              <input id="lock-show-contacts" type="checkbox" checked style="accent-color:var(--gold-primary);width:17px;height:17px;">
+              <span>إظهار أزرار التواصل (واتساب وإنستغرام) على شاشة القفل</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:0;">
+              <input id="lock-show-schedule-badge" type="checkbox" checked style="accent-color:var(--gold-primary);width:17px;height:17px;">
+              <span>إظهار تلميح أوقات الفتح/الإغلاق عند القفل المجدول</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;">
+            <label style="margin-bottom:0;">نص الرسالة التي تظهر على الشاشة</label>
+            <button id="btn-clear-lock-msg" type="button" class="lock-quick-btn">مسح نص الرسالة</button>
+          </div>
+          <textarea id="lock-message" class="inp" style="min-height:105px;" placeholder="اكتب الرسالة التي تريد عرضها للزوار أثناء إغلاق الموقع..."></textarea>
+        </div>
+      </div>
+
+      <!-- 2. Optional Password Protection -->
+      <div class="settings-section liquid-glass">
+        <h3>2. الدخول بكلمة سر (اختياري)</h3>
+        <div class="music-toggle-card" style="margin-bottom:14px;">
+          <div>
+            <div style="font-family:var(--font-sub);font-size:0.95rem;color:var(--gold-light);font-weight:700;">
+              السماح بفتح الموقع عبر كلمة سر
+              <span id="lock-pass-badge" class="music-status-badge off">معطّل</span>
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:3px;">
+              عند التفعيل، سيظهر حقل كلمة مرور على شاشة القفل لتمكين من يملك كلمة السر من الدخول للموقع. تُحفظ كلمة السر مشفّرة (SHA-256).
+            </div>
+          </div>
+          <label class="music-switch" aria-label="تفعيل كلمة سر الدخول">
+            <input id="lock-pass-enabled" type="checkbox">
+            <span class="music-switch-slider"></span>
+          </label>
+        </div>
+
+        <div id="lock-pass-controls" class="grid-2" style="align-items:end;">
+          <div class="field">
+            <label>كلمة السر الجديدة للدخول <span id="lock-pass-state-hint" style="color:var(--gold-light);font-size:0.78rem;"></span></label>
+            <div style="display:flex;gap:8px;">
+              <input id="lock-pass-input" class="inp" type="password" placeholder="أدخل كلمة سر جديدة (أو اتركه فارغاً للإبقاء على الحالية)" autocomplete="new-password">
+              <button id="btn-toggle-lock-pass-vis" type="button" class="btn btn-glass btn-sm">إظهار</button>
+            </div>
+          </div>
+          <div class="field" style="display:flex;align-items:center;gap:10px;">
+            <button id="btn-clear-lock-pass" type="button" class="btn btn-danger btn-sm">إلغاء كلمة السر المحفوظة</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Automatic Schedule Program -->
+      <div class="settings-section liquid-glass">
+        <h3>3. برنامج القفل والفتح التلقائي (الأيام والأوقات)</h3>
+        <div class="music-toggle-card" style="margin-bottom:16px;">
+          <div>
+            <div style="font-family:var(--font-sub);font-size:0.95rem;color:var(--gold-light);font-weight:700;">
+              تفعيل الجدولة التلقائية للموقع
+              <span id="lock-sched-badge" class="music-status-badge off">معطّلة</span>
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:3px;">
+              يقوم الموقع بالإغلاق أو الفتح تلقائياً حسب الأيام والأوقات التي تحددها أدناه (مع ملاحظة أن القفل اليدوي له الأولوية دائماً).
+            </div>
+          </div>
+          <label class="music-switch" aria-label="تفعيل الجدولة التلقائية">
+            <input id="lock-sched-enabled" type="checkbox">
+            <span class="music-switch-slider"></span>
+          </label>
+        </div>
+
+        <div id="lock-sched-controls">
+          <div class="lock-mode-grid">
+            <label id="lock-mode-card-lock" class="lock-mode-card active">
+              <input type="radio" name="lock-sched-mode" value="lock_during" checked>
+              <div>
+                <div style="font-family:var(--font-sub);color:var(--gold-light);font-weight:700;font-size:0.92rem;">قفل في الأيام والأوقات المحددة</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);margin-top:3px;">الموقع مفتوح دائماً، ويُقفل تلقائياً خلال الفترات التي تضيفها أدناه (مثلاً: كل جمعة أو كل ليلة).</div>
+              </div>
+            </label>
+            <label id="lock-mode-card-open" class="lock-mode-card">
+              <input type="radio" name="lock-sched-mode" value="open_during">
+              <div>
+                <div style="font-family:var(--font-sub);color:var(--gold-light);font-weight:700;font-size:0.92rem;">فتح فقط في الأيام والأوقات المحددة</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);margin-top:3px;">الموقع مقفل دائماً، ويُفتح تلقائياً فقط خلال أوقات العمل والأيام التي تحددها أدناه.</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:14px;align-items:end;">
+            <div class="field" style="margin-bottom:0;">
+              <label>المنطقة الزمنية للجدول</label>
+              <select id="lock-timezone" class="inp">
+                <option value="Asia/Damascus">توقيت سوريا (دمشق / حلب)</option>
+                <option value="Asia/Riyadh">توقيت السعودية (الرياض)</option>
+                <option value="Asia/Dubai">توقيت الإمارات (دبي)</option>
+                <option value="Europe/Istanbul">توقيت تركيا (إسطنبول)</option>
+                <option value="UTC">التوقيت العالمي (UTC)</option>
+                <option value="local">توقيت جهاز الزائر المحلي</option>
+              </select>
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button id="btn-add-lock-rule" type="button" class="btn btn-glass btn-sm">+ إضافة فترة / قاعدة جديدة</button>
+            </div>
+          </div>
+
+          <div id="lock-rules-list"></div>
         </div>
       </div>
     </section>
@@ -2876,7 +3188,7 @@
       const orig = btnEl ? btnEl.textContent : "";
       if (btnEl) { btnEl.disabled = true; btnEl.textContent = "جاري الحفظ..."; }
       try {
-        if (section === "settings") collectSettingsFromDOM();
+        if (section === "settings" || section === "all") collectSettingsFromDOM();
         const payload = section === "all" ? state.data : state.data[section];
         await apiRequest(`/api/admin/${section}`, "PUT", payload);
         showToast("تم الحفظ بنجاح على Cloudflare KV", "success");
@@ -3937,6 +4249,7 @@
       if (scAddrEl) scAddrEl.value = s.shamcashAddress || "846173c744e301172ef589d6fe12629e";
       const tyEl = document.getElementById("set-default-thankyou");
       if (tyEl) tyEl.value = s.defaultThankYouMessage || "عميلنا العزيز،\nشكراً لاختيارك شركة الفارس لتكون جزءاً من أناقتك ولحظاتك المميزة.\nنتمنى أن ترافقك هذه الساعة في أجمل أوقاتك وتضيف لحضورك فخامة تليق بك.\n\nمع خالص التقدير والمحبة،\nفريق شركة الفارس للساعات";
+      if (typeof renderSiteLockAdmin === "function") renderSiteLockAdmin();
     }
 
     function collectSettingsFromDOM() {
@@ -3974,7 +4287,8 @@
         footerTagline: (document.getElementById("set-footer-tagline")?.value || "").trim(),
         categories: getCategories(),
         showOffersFilter: showOffersEl ? showOffersEl.checked : (existing.showOffersFilter !== false),
-        trivia: document.getElementById("set-trivia").value.split("\n").map((x) => x.trim()).filter(Boolean)
+        trivia: document.getElementById("set-trivia").value.split("\n").map((x) => x.trim()).filter(Boolean),
+        siteLock: (typeof collectSiteLockSync === "function") ? collectSiteLockSync() : (existing.siteLock || null)
       };
     }
 
@@ -5607,6 +5921,555 @@
         const latestOrd = commerceAdmin.orders.find((o) => o.customerCode === code) || null;
         openShareLinkModal(latestOrd, code);
       });
+    });
+
+
+    /* =========================================================================
+       SITE LOCK ADMIN CONTROLLER
+       ========================================================================= */
+    const ADMIN_DEFAULT_SITE_LOCK = {
+      manualLocked: false,
+      title: "المعـــرض مغلـــق مؤقتـــاً",
+      message: "نعمل حالياً على تحديث تشكيلة الساعات الفاخرة وتجهيز عروض مميزة لكم.\nنعود إليكم قريباً — ويسعدنا تواصلكم عبر واتساب في أي وقت.",
+      showContactButtons: true,
+      showScheduleBadge: true,
+      passwordEnabled: false,
+      passwordHash: "",
+      passwordSalt: "",
+      passwordVersion: 0,
+      scheduleEnabled: false,
+      scheduleMode: "lock_during",
+      timezone: "Asia/Damascus",
+      scheduleRules: [
+        {
+          id: "rule-1",
+          label: "إغلاق يوم الجمعة",
+          enabled: true,
+          days: [5],
+          allDay: true,
+          startTime: "00:00",
+          endTime: "23:59"
+        }
+      ]
+    };
+
+    const ADMIN_LOCK_DAYS = [
+      { idx: 6, label: "السبت" },
+      { idx: 0, label: "الأحد" },
+      { idx: 1, label: "الإثنين" },
+      { idx: 2, label: "الثلاثاء" },
+      { idx: 3, label: "الأربعاء" },
+      { idx: 4, label: "الخميس" },
+      { idx: 5, label: "الجمعة" }
+    ];
+
+    let adminSiteLockDraft = structuredClone(ADMIN_DEFAULT_SITE_LOCK);
+    let adminLockClockTimer = null;
+
+    function adminSha256Pure(ascii) {
+      const rightRotate = (value, amount) => (value >>> amount) | (value << (32 - amount));
+      const maxWord = Math.pow(2, 32);
+      let result = "";
+      const words = [];
+      const bytes = Array.from(new TextEncoder().encode(String(ascii)));
+      const bitLen = bytes.length * 8;
+      const hash = [];
+      const k = [];
+      let primeCounter = 0;
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      bytes.push(0x80);
+      while (bytes.length % 64 !== 56) bytes.push(0);
+      for (let i = 0; i < bytes.length; i++) {
+        words[i >> 2] |= bytes[i] << ((3 - (i % 4)) * 8);
+      }
+      words[words.length] = (bitLen / maxWord) | 0;
+      words[words.length] = bitLen | 0;
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = (hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ (~e & hash[6])) + k[i] + (w[i] = i < 16 ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0)) | 0;
+          const temp2 = ((rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]))) | 0;
+          hash.unshift((temp1 + temp2) | 0);
+          hash[4] = (hash[4] + temp1) | 0;
+          hash.pop();
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j >= 0; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? "0" : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function adminHashLockPassword(password, salt) {
+      const payload = `AF_LOCK_V1:${String(salt || "")}:${String(password || "")}`;
+      if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === "function") {
+        try {
+          const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(payload));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        } catch (_e) {}
+      }
+      return adminSha256Pure(payload);
+    }
+
+    function adminGenerateSalt() {
+      const arr = new Uint8Array(12);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(arr);
+      } else {
+        for (let i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
+      }
+      return Array.from(arr).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function adminEvalTimeInZone(dateObj, tz) {
+      const weekMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      if (tz && tz !== "local") {
+        try {
+          const parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: tz,
+            weekday: "short",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23"
+          }).formatToParts(dateObj);
+          const getP = (t) => (parts.find((p) => p.type === t) || {}).value;
+          const dayIdx = weekMap[getP("weekday")];
+          let hh = parseInt(getP("hour"), 10);
+          const mm = parseInt(getP("minute"), 10);
+          if (hh === 24) hh = 0;
+          if (Number.isFinite(dayIdx) && Number.isFinite(hh) && Number.isFinite(mm)) {
+            return { dayIdx, hour: hh, minute: mm, totalMin: hh * 60 + mm };
+          }
+        } catch (_e) {}
+      }
+      const hh = dateObj.getHours();
+      const mm = dateObj.getMinutes();
+      return { dayIdx: dateObj.getDay(), hour: hh, minute: mm, totalMin: hh * 60 + mm };
+    }
+
+    function adminParseHHMM(str) {
+      const m = /^(\d{1,2}):(\d{2})$/.exec(String(str || "").trim());
+      if (!m) return null;
+      const h = parseInt(m[1], 10);
+      const min = parseInt(m[2], 10);
+      if (h < 0 || h > 23 || min < 0 || min > 59) return null;
+      return h * 60 + min;
+    }
+
+    function adminEvaluateSiteLock(cfg, now = new Date()) {
+      const timeInfo = adminEvalTimeInZone(now, cfg.timezone || "Asia/Damascus");
+      if (cfg.manualLocked) return { locked: true, reason: "manual", timeInfo };
+      if (cfg.scheduleEnabled) {
+        const rules = (cfg.scheduleRules || []).filter((r) => r && r.enabled !== false && Array.isArray(r.days) && r.days.length > 0);
+        if (rules.length > 0) {
+          const matched = rules.find((rule) => {
+            const days = rule.days.map(Number);
+            if (rule.allDay) return days.includes(timeInfo.dayIdx);
+            const start = adminParseHHMM(rule.startTime);
+            const end = adminParseHHMM(rule.endTime);
+            if (start === null || end === null || start === end) return days.includes(timeInfo.dayIdx);
+            if (start < end) return days.includes(timeInfo.dayIdx) && timeInfo.totalMin >= start && timeInfo.totalMin < end;
+            const prevDay = (timeInfo.dayIdx + 6) % 7;
+            return (days.includes(timeInfo.dayIdx) && timeInfo.totalMin >= start) || (days.includes(prevDay) && timeInfo.totalMin < end);
+          });
+          if (cfg.scheduleMode === "open_during") {
+            return matched ? { locked: false, reason: "schedule_open", timeInfo } : { locked: true, reason: "schedule_closed", timeInfo };
+          }
+          return matched ? { locked: true, reason: "schedule_locked", timeInfo } : { locked: false, reason: "open", timeInfo };
+        }
+      }
+      return { locked: false, reason: "open", timeInfo };
+    }
+
+    function updateSiteLockPreviewBanner() {
+      const cfg = collectSiteLockSync();
+      const res = adminEvaluateSiteLock(cfg, new Date());
+      const banner = document.getElementById("lock-status-banner");
+      const badge = document.getElementById("lock-live-badge");
+      const heading = document.getElementById("lock-live-heading");
+      const sub = document.getElementById("lock-live-sub");
+      const tabDot = document.getElementById("tab-lock-dot");
+      const quickUnlock = document.getElementById("btn-quick-unlock");
+
+      if (banner) banner.classList.toggle("is-locked", res.locked);
+      if (tabDot) tabDot.classList.toggle("locked", res.locked);
+      if (quickUnlock) quickUnlock.style.display = res.locked ? "" : "none";
+
+      if (badge) {
+        badge.className = "music-status-badge " + (res.locked ? "off" : "on");
+        badge.textContent = res.locked ? "مقفل الآن" : "مفتوح الآن";
+      }
+      if (heading) {
+        if (res.reason === "manual") heading.textContent = "الموقع مقفل يدوياً — تظهر رسالة القفل للزوار";
+        else if (res.reason === "schedule_locked" || res.reason === "schedule_closed") heading.textContent = "الموقع مقفل حالياً حسب برنامج الجدولة التلقائي";
+        else if (res.reason === "schedule_open") heading.textContent = "الموقع مفتوح حالياً ضمن أوقات العمل المحددة";
+        else heading.textContent = "الموقع مفتوح ويعمل بشكل طبيعي للزوار";
+      }
+      if (sub) {
+        const dayObj = ADMIN_LOCK_DAYS.find((d) => d.idx === res.timeInfo.dayIdx);
+        const hh = String(res.timeInfo.hour).padStart(2, "0");
+        const mm = String(res.timeInfo.minute).padStart(2, "0");
+        const passTxt = (cfg.passwordEnabled && cfg.passwordHash) ? " • الدخول بكلمة سر مفعّل" : "";
+        sub.textContent = `الوقت الحالي حسب التوقيت المختار: ${dayObj ? dayObj.label : ""} ${hh}:${mm}${passTxt}`;
+      }
+
+      // Sync small badges
+      const mBadge = document.getElementById("lock-manual-badge");
+      if (mBadge) {
+        mBadge.textContent = cfg.manualLocked ? "مفعّل (مقفل)" : "غير مفعّل";
+        mBadge.className = "music-status-badge " + (cfg.manualLocked ? "off" : "on");
+      }
+      const pBadge = document.getElementById("lock-pass-badge");
+      if (pBadge) {
+        pBadge.textContent = cfg.passwordEnabled ? "مفعّل" : "معطّل";
+        pBadge.className = "music-status-badge " + (cfg.passwordEnabled ? "on" : "off");
+      }
+      const sBadge = document.getElementById("lock-sched-badge");
+      if (sBadge) {
+        sBadge.textContent = cfg.scheduleEnabled ? "مفعّلة" : "معطّلة";
+        sBadge.className = "music-status-badge " + (cfg.scheduleEnabled ? "on" : "off");
+      }
+      const pHint = document.getElementById("lock-pass-state-hint");
+      if (pHint) {
+        pHint.textContent = cfg.passwordHash ? "(توجد كلمة سر محفوظة حالياً)" : "(لم يتم تعيين كلمة سر بعد)";
+      }
+
+      const modeLockCard = document.getElementById("lock-mode-card-lock");
+      const modeOpenCard = document.getElementById("lock-mode-card-open");
+      if (modeLockCard) modeLockCard.classList.toggle("active", cfg.scheduleMode !== "open_during");
+      if (modeOpenCard) modeOpenCard.classList.toggle("active", cfg.scheduleMode === "open_during");
+
+      const passControls = document.getElementById("lock-pass-controls");
+      if (passControls) passControls.style.opacity = cfg.passwordEnabled ? "1" : "0.52";
+      const schedControls = document.getElementById("lock-sched-controls");
+      if (schedControls) schedControls.style.opacity = cfg.scheduleEnabled ? "1" : "0.52";
+    }
+
+    function renderLockRulesList() {
+      const wrap = document.getElementById("lock-rules-list");
+      if (!wrap) return;
+      const rules = adminSiteLockDraft.scheduleRules || [];
+      if (!rules.length) {
+        wrap.innerHTML = `<div style="text-align:center;padding:18px;color:var(--text-muted);border:1px dashed rgba(212,175,55,0.28);border-radius:14px;">لا توجد فترات مجدولة بعد — اضغط «+ إضافة فترة / قاعدة جديدة» للبدء</div>`;
+        return;
+      }
+      wrap.innerHTML = rules.map((rule, idx) => {
+        const days = Array.isArray(rule.days) ? rule.days.map(Number) : [];
+        const dayPills = ADMIN_LOCK_DAYS.map((d) => `
+          <button type="button" class="lock-day-pill ${days.includes(d.idx) ? "selected" : ""}" data-lock-day="${idx}:${d.idx}">${d.label}</button>
+        `).join("");
+        return `
+          <div class="lock-rule-card" data-rule-idx="${idx}">
+            <div class="lock-rule-head">
+              <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:210px;">
+                <input type="checkbox" data-rule-enabled="${idx}" ${rule.enabled !== false ? "checked" : ""} style="accent-color:var(--gold-primary);width:17px;height:17px;" title="تفعيل أو تعطيل هذه القاعدة">
+                <input type="text" class="inp" data-rule-label="${idx}" value="${escapeHtml(rule.label || "")}" placeholder="اسم الفترة (مثلاً: إغلاق الجمعة أو الدوام المسائي)" style="padding:7px 11px;">
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" data-rule-del="${idx}">حذف</button>
+            </div>
+
+            <div class="lock-quick-days">
+              <button type="button" class="lock-quick-btn" data-rule-preset="${idx}:all">كل الأيام</button>
+              <button type="button" class="lock-quick-btn" data-rule-preset="${idx}:work">السبت - الخميس</button>
+              <button type="button" class="lock-quick-btn" data-rule-preset="${idx}:fri">الجمعة فقط</button>
+              <button type="button" class="lock-quick-btn" data-rule-preset="${idx}:none">إلغاء التحديد</button>
+            </div>
+
+            <div class="lock-days-row">${dayPills}</div>
+
+            <div class="lock-time-row">
+              <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:0.86rem;color:var(--gold-light);">
+                <input type="checkbox" data-rule-allday="${idx}" ${rule.allDay ? "checked" : ""} style="accent-color:var(--gold-primary);width:16px;height:16px;">
+                <span>طوال اليوم (24 ساعة)</span>
+              </label>
+
+              <div class="lock-time-pair" style="${rule.allDay ? "display:none;" : ""}">
+                <span style="font-size:0.84rem;color:var(--text-muted);">من الساعة:</span>
+                <input type="time" class="inp" data-rule-start="${idx}" value="${escapeHtml(rule.startTime || "22:00")}">
+                <span style="font-size:0.84rem;color:var(--text-muted);">إلى الساعة:</span>
+                <input type="time" class="inp" data-rule-end="${idx}" value="${escapeHtml(rule.endTime || "09:00")}">
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderSiteLockAdmin() {
+      const saved = (state.data.settings && state.data.settings.siteLock && typeof state.data.settings.siteLock === "object")
+        ? state.data.settings.siteLock
+        : {};
+      adminSiteLockDraft = {
+        ...structuredClone(ADMIN_DEFAULT_SITE_LOCK),
+        ...structuredClone(saved),
+        scheduleRules: Array.isArray(saved.scheduleRules)
+          ? structuredClone(saved.scheduleRules)
+          : structuredClone(ADMIN_DEFAULT_SITE_LOCK.scheduleRules)
+      };
+
+      const manualEl = document.getElementById("lock-manual-enabled");
+      if (manualEl) manualEl.checked = Boolean(adminSiteLockDraft.manualLocked);
+      const titleEl = document.getElementById("lock-title");
+      if (titleEl) titleEl.value = adminSiteLockDraft.title || "";
+      const msgEl = document.getElementById("lock-message");
+      if (msgEl) msgEl.value = adminSiteLockDraft.message || "";
+      const contactsEl = document.getElementById("lock-show-contacts");
+      if (contactsEl) contactsEl.checked = adminSiteLockDraft.showContactButtons !== false;
+      const badgeEl = document.getElementById("lock-show-schedule-badge");
+      if (badgeEl) badgeEl.checked = adminSiteLockDraft.showScheduleBadge !== false;
+      const passEnEl = document.getElementById("lock-pass-enabled");
+      if (passEnEl) passEnEl.checked = Boolean(adminSiteLockDraft.passwordEnabled);
+      const passInp = document.getElementById("lock-pass-input");
+      if (passInp) passInp.value = "";
+      const schedEnEl = document.getElementById("lock-sched-enabled");
+      if (schedEnEl) schedEnEl.checked = Boolean(adminSiteLockDraft.scheduleEnabled);
+      const tzEl = document.getElementById("lock-timezone");
+      if (tzEl) tzEl.value = adminSiteLockDraft.timezone || "Asia/Damascus";
+
+      const modeRadios = document.querySelectorAll('input[name="lock-sched-mode"]');
+      modeRadios.forEach((r) => {
+        r.checked = r.value === (adminSiteLockDraft.scheduleMode || "lock_during");
+      });
+
+      renderLockRulesList();
+      updateSiteLockPreviewBanner();
+    }
+
+    function collectSiteLockSync() {
+      const manualEl = document.getElementById("lock-manual-enabled");
+      const titleEl = document.getElementById("lock-title");
+      const msgEl = document.getElementById("lock-message");
+      const contactsEl = document.getElementById("lock-show-contacts");
+      const badgeEl = document.getElementById("lock-show-schedule-badge");
+      const passEnEl = document.getElementById("lock-pass-enabled");
+      const schedEnEl = document.getElementById("lock-sched-enabled");
+      const tzEl = document.getElementById("lock-timezone");
+      const modeChecked = document.querySelector('input[name="lock-sched-mode"]:checked');
+
+      adminSiteLockDraft = {
+        ...adminSiteLockDraft,
+        manualLocked: manualEl ? manualEl.checked : Boolean(adminSiteLockDraft.manualLocked),
+        title: titleEl ? titleEl.value.trim() : (adminSiteLockDraft.title || ""),
+        message: msgEl ? msgEl.value.trim() : (adminSiteLockDraft.message || ""),
+        showContactButtons: contactsEl ? contactsEl.checked : (adminSiteLockDraft.showContactButtons !== false),
+        showScheduleBadge: badgeEl ? badgeEl.checked : (adminSiteLockDraft.showScheduleBadge !== false),
+        passwordEnabled: passEnEl ? passEnEl.checked : Boolean(adminSiteLockDraft.passwordEnabled),
+        scheduleEnabled: schedEnEl ? schedEnEl.checked : Boolean(adminSiteLockDraft.scheduleEnabled),
+        scheduleMode: modeChecked ? modeChecked.value : (adminSiteLockDraft.scheduleMode || "lock_during"),
+        timezone: tzEl ? tzEl.value : (adminSiteLockDraft.timezone || "Asia/Damascus")
+      };
+      return structuredClone(adminSiteLockDraft);
+    }
+
+    async function saveSiteLockSettings(btnEl) {
+      const orig = btnEl ? btnEl.textContent : "";
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = "جاري الحفظ..."; }
+      try {
+        collectSiteLockSync();
+        const passInp = document.getElementById("lock-pass-input");
+        const newPass = passInp ? passInp.value : "";
+
+        if (newPass) {
+          const salt = adminGenerateSalt();
+          adminSiteLockDraft.passwordSalt = salt;
+          adminSiteLockDraft.passwordHash = await adminHashLockPassword(newPass, salt);
+          adminSiteLockDraft.passwordVersion = Date.now();
+          if (passInp) passInp.value = "";
+        }
+
+        if (adminSiteLockDraft.passwordEnabled && !adminSiteLockDraft.passwordHash) {
+          showToast("فعّلت الدخول بكلمة سر لكن لم تكتب كلمة سر بعد — يرجى إدخال كلمة سر أولاً", "error");
+          return;
+        }
+
+        collectSettingsFromDOM();
+        state.data.settings.siteLock = structuredClone(adminSiteLockDraft);
+        await apiRequest("/api/admin/settings", "PUT", state.data.settings);
+        updateSiteLockPreviewBanner();
+        showToast("تم حفظ وتطبيق إعدادات قفل الموقع بنجاح ✦", "success");
+      } catch (err) {
+        showToast(`فشل حفظ إعدادات القفل: ${err.message}`, "error");
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = orig; }
+      }
+    }
+
+    function wireSiteLockAdminEvents() {
+      const liveIds = [
+        "lock-manual-enabled",
+        "lock-title",
+        "lock-message",
+        "lock-show-contacts",
+        "lock-show-schedule-badge",
+        "lock-pass-enabled",
+        "lock-sched-enabled",
+        "lock-timezone"
+      ];
+      liveIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("change", updateSiteLockPreviewBanner);
+      });
+
+      document.querySelectorAll('input[name="lock-sched-mode"]').forEach((r) => {
+        r.addEventListener("change", updateSiteLockPreviewBanner);
+      });
+
+      document.getElementById("btn-save-sitelock")?.addEventListener("click", (e) => {
+        saveSiteLockSettings(e.currentTarget);
+      });
+
+      document.getElementById("btn-quick-unlock")?.addEventListener("click", async (e) => {
+        const manualEl = document.getElementById("lock-manual-enabled");
+        const schedEl = document.getElementById("lock-sched-enabled");
+        if (manualEl) manualEl.checked = false;
+        const evalAfterManual = adminEvaluateSiteLock(collectSiteLockSync(), new Date());
+        if (evalAfterManual.locked && schedEl) {
+          schedEl.checked = false;
+        }
+        await saveSiteLockSettings(e.currentTarget);
+      });
+
+      document.getElementById("btn-clear-lock-msg")?.addEventListener("click", () => {
+        const msgEl = document.getElementById("lock-message");
+        if (msgEl) msgEl.value = "";
+        updateSiteLockPreviewBanner();
+      });
+
+      document.getElementById("btn-toggle-lock-pass-vis")?.addEventListener("click", (e) => {
+        const inp = document.getElementById("lock-pass-input");
+        if (!inp) return;
+        const isPass = inp.type === "password";
+        inp.type = isPass ? "text" : "password";
+        e.currentTarget.textContent = isPass ? "إخفاء" : "إظهار";
+      });
+
+      document.getElementById("btn-clear-lock-pass")?.addEventListener("click", () => {
+        adminSiteLockDraft.passwordHash = "";
+        adminSiteLockDraft.passwordSalt = "";
+        adminSiteLockDraft.passwordEnabled = false;
+        const passEnEl = document.getElementById("lock-pass-enabled");
+        const passInp = document.getElementById("lock-pass-input");
+        if (passEnEl) passEnEl.checked = false;
+        if (passInp) passInp.value = "";
+        updateSiteLockPreviewBanner();
+        showToast("تم مسح كلمة السر — اضغط «حفظ وتطبيق إعدادات القفل» لتثبيت التعديل", "info");
+      });
+
+      document.getElementById("btn-add-lock-rule")?.addEventListener("click", () => {
+        if (!Array.isArray(adminSiteLockDraft.scheduleRules)) adminSiteLockDraft.scheduleRules = [];
+        adminSiteLockDraft.scheduleRules.push({
+          id: `rule-${Date.now()}`,
+          label: `فترة رقم ${adminSiteLockDraft.scheduleRules.length + 1}`,
+          enabled: true,
+          days: [6, 0, 1, 2, 3, 4],
+          allDay: false,
+          startTime: "22:00",
+          endTime: "09:00"
+        });
+        renderLockRulesList();
+        updateSiteLockPreviewBanner();
+      });
+
+      const rulesWrap = document.getElementById("lock-rules-list");
+      if (rulesWrap) {
+        rulesWrap.addEventListener("click", (e) => {
+          const dayBtn = e.target.closest("[data-lock-day]");
+          if (dayBtn) {
+            const [rIdx, dIdx] = dayBtn.dataset.lockDay.split(":").map(Number);
+            const rule = adminSiteLockDraft.scheduleRules[rIdx];
+            if (!rule) return;
+            const set = new Set((rule.days || []).map(Number));
+            if (set.has(dIdx)) set.delete(dIdx); else set.add(dIdx);
+            rule.days = Array.from(set);
+            renderLockRulesList();
+            updateSiteLockPreviewBanner();
+            return;
+          }
+
+          const presetBtn = e.target.closest("[data-rule-preset]");
+          if (presetBtn) {
+            const [rIdxStr, preset] = presetBtn.dataset.rulePreset.split(":");
+            const rule = adminSiteLockDraft.scheduleRules[Number(rIdxStr)];
+            if (!rule) return;
+            if (preset === "all") rule.days = [6, 0, 1, 2, 3, 4, 5];
+            else if (preset === "work") rule.days = [6, 0, 1, 2, 3, 4];
+            else if (preset === "fri") rule.days = [5];
+            else rule.days = [];
+            renderLockRulesList();
+            updateSiteLockPreviewBanner();
+            return;
+          }
+
+          const delBtn = e.target.closest("[data-rule-del]");
+          if (delBtn) {
+            const rIdx = Number(delBtn.dataset.ruleDel);
+            adminSiteLockDraft.scheduleRules.splice(rIdx, 1);
+            renderLockRulesList();
+            updateSiteLockPreviewBanner();
+          }
+        });
+
+        rulesWrap.addEventListener("input", (e) => {
+          const lbl = e.target.closest("[data-rule-label]");
+          if (lbl) {
+            const rIdx = Number(lbl.dataset.ruleLabel);
+            if (adminSiteLockDraft.scheduleRules[rIdx]) adminSiteLockDraft.scheduleRules[rIdx].label = lbl.value;
+          }
+        });
+
+        rulesWrap.addEventListener("change", (e) => {
+          const en = e.target.closest("[data-rule-enabled]");
+          if (en) {
+            const rIdx = Number(en.dataset.ruleEnabled);
+            if (adminSiteLockDraft.scheduleRules[rIdx]) adminSiteLockDraft.scheduleRules[rIdx].enabled = en.checked;
+            updateSiteLockPreviewBanner();
+            return;
+          }
+          const ad = e.target.closest("[data-rule-allday]");
+          if (ad) {
+            const rIdx = Number(ad.dataset.ruleAllday);
+            if (adminSiteLockDraft.scheduleRules[rIdx]) adminSiteLockDraft.scheduleRules[rIdx].allDay = ad.checked;
+            renderLockRulesList();
+            updateSiteLockPreviewBanner();
+            return;
+          }
+          const st = e.target.closest("[data-rule-start]");
+          if (st) {
+            const rIdx = Number(st.dataset.ruleStart);
+            if (adminSiteLockDraft.scheduleRules[rIdx]) adminSiteLockDraft.scheduleRules[rIdx].startTime = st.value;
+            updateSiteLockPreviewBanner();
+            return;
+          }
+          const et = e.target.closest("[data-rule-end]");
+          if (et) {
+            const rIdx = Number(et.dataset.ruleEnd);
+            if (adminSiteLockDraft.scheduleRules[rIdx]) adminSiteLockDraft.scheduleRules[rIdx].endTime = et.value;
+            updateSiteLockPreviewBanner();
+          }
+        });
+      }
+
+      if (adminLockClockTimer) clearInterval(adminLockClockTimer);
+      adminLockClockTimer = setInterval(updateSiteLockPreviewBanner, 15000);
+      renderSiteLockAdmin();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      wireSiteLockAdminEvents();
     });
 
   </script>
